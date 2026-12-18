@@ -270,6 +270,12 @@
   --word-spacing-extra: 0.16em;
 }
 
+:root[data-font="readable"] {
+  /* Okunabilir yazı tipi: geniş harf aralıklı, ayırt edilebilir glifler */
+  --font-sans: Verdana, Tahoma, "Segoe UI", system-ui, sans-serif;
+  --letter-spacing-extra: 0.02em;
+}
+
 :root[data-focus="strong"] {
   --focus-width: 4px;
   --focus-offset: 3px;

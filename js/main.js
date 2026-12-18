@@ -470,6 +470,12 @@
       if (summary) summary.hidden = true;
       var btn = $('[type="submit"]', form);
       var target = form.getAttribute("data-success");
+      /* Giriş ekranı: yönetici hesabı örneği yönetici paneline gider
+         (gerçek sistemde rol sunucudan gelir; burada yalnız gösterim amaçlıdır) */
+      var adminField = $("[data-admin-match]", form);
+      if (adminField && new RegExp(adminField.getAttribute("data-admin-match"), "i").test(adminField.value)) {
+        target = form.getAttribute("data-success-admin") || target;
+      }
       if (btn) {
         btn.classList.add("is-loading");
         btn.setAttribute("aria-disabled", "true");
@@ -638,9 +644,10 @@
     spacing: "data-spacing",
     motion: "data-motion",
     focus: "data-focus",
-    links: "data-links"
+    links: "data-links",
+    font: "data-font"
   };
-  var DEFAULTS = { theme: "", textSize: "100", spacing: "normal", motion: "normal", focus: "normal", links: "normal" };
+  var DEFAULTS = { theme: "", textSize: "100", spacing: "normal", motion: "normal", focus: "normal", links: "normal", font: "normal" };
   var LABELS = {
     theme: { light: "Açık tema", dark: "Koyu tema", contrast: "Yüksek kontrast teması", "": "Sistem teması" },
     textSize: { "100": "Yazı boyutu %100", "125": "Yazı boyutu %125", "150": "Yazı boyutu %150", "200": "Yazı boyutu %200" }
@@ -694,11 +701,12 @@
   $$("[data-pref]").forEach(function (input) {
     input.addEventListener("change", function () {
       var key = input.getAttribute("data-pref");
-      prefs[key] = input.value;
+      var on = input.type !== "checkbox" || input.checked;
+      prefs[key] = on ? input.value : DEFAULTS[key];
       writePrefs(prefs);
       applyPrefs(prefs);
       var lbl = (LABELS[key] && LABELS[key][input.value]) || input.closest("label").textContent.trim();
-      announce(lbl + " uygulandı.");
+      announce(lbl + (input.type === "checkbox" ? (on ? " açıldı." : " kapatıldı.") : " uygulandı."));
     });
   });
 
@@ -746,6 +754,31 @@
       if (dlg) dlg.close();
     });
   });
+
+  /* Alt + 1: içeriğe atla (Erişilebilirlik beyanındaki kısayol) */
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey && e.key === "1") {
+      var main = document.getElementById("icerik");
+      if (main) {
+        e.preventDefault();
+        main.setAttribute("tabindex", "-1");
+        main.focus();
+      }
+    }
+  });
+
+  /* Adres satırındaki değerle alan doldurma: ?kategori=..., ?q=...
+     <select data-query="kategori">, <input data-query="q"> */
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    $$("[data-query]").forEach(function (el) {
+      var v = params.get(el.getAttribute("data-query"));
+      if (v === null) return;
+      if (el.tagName === "SELECT" && !$$("option", el).some(function (o) { return o.value === v; })) return;
+      el.value = v;
+      el.dispatchEvent(new Event(el.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
+    });
+  })();
 
   window.SAMU = { toast: toast, announce: announce };
 })();

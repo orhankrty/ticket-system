@@ -13,7 +13,8 @@
     spacing: ["normal", "wide", "wider"],
     motion: ["normal", "reduce"],
     focus: ["normal", "strong"],
-    links: ["normal", "underline"]
+    links: ["normal", "underline"],
+    font: ["normal", "readable"]
   };
   var ATTR = {
     theme: "data-theme",
@@ -21,7 +22,8 @@
     spacing: "data-spacing",
     motion: "data-motion",
     focus: "data-focus",
-    links: "data-links"
+    links: "data-links",
+    font: "data-font"
   };
   var prefs = {};
   try {
