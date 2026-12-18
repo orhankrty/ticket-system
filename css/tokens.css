@@ -1,0 +1,289 @@
+/* ==========================================================================
+   tokens.css · Tasarım belirteçleri
+   Kaynak: Figma "01 · Temeller" değişkenleri (Color, Spacing, Radius) ve metin stilleri.
+   Temalar: açık (varsayılan), koyu, yüksek kontrast.
+   Tema seçimi <html data-theme="light|dark|contrast"> ile yapılır; seçim yoksa
+   işletim sistemi tercihi (prefers-color-scheme / prefers-contrast) izlenir.
+   ========================================================================== */
+
+/* Inter (SIL Open Font License, assets/fonts/OFL-Inter.txt) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* ---- Renk · Açık tema ---- */
+  --color-bg-canvas: #f7f7f8;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #eeeff1;
+  --color-bg-inverse: #14171c;
+  --color-bg-brand: #b3262e;
+  --color-bg-brand-hover: #931e25;
+  --color-bg-brand-subtle: #fdf2f2;
+
+  --color-text-primary: #14171c;
+  --color-text-secondary: #4b5260;
+  --color-text-muted: #646b78;
+  --color-text-on-brand: #ffffff;
+  --color-text-brand: #931e25;
+  --color-text-link: #931e25;
+
+  --color-border-default: #dee0e4;
+  --color-border-strong: #646b78;
+  --color-border-brand: #b3262e;
+  --color-border-focus: #1d4ed8;
+
+  --color-icon-default: #4b5260;
+  --color-icon-brand: #b3262e;
+
+  --color-status-pending-bg: #fffbeb;
+  --color-status-pending-fg: #b45309;
+  --color-status-progress-bg: #eff6ff;
+  --color-status-progress-fg: #1d4ed8;
+  --color-status-success-bg: #ecfdf3;
+  --color-status-success-fg: #15803d;
+  --color-status-danger-bg: #fdf2f2;
+  --color-status-danger-fg: #931e25;
+  --color-status-info-bg: #f5f3ff;
+  --color-status-info-fg: #6d28d9;
+  --color-status-neutral-bg: #eeeff1;
+  --color-status-neutral-fg: #4b5260;
+
+  --shadow-sm: 0 1px 2px rgb(20 23 28 / 0.06);
+  --shadow-md: 0 8px 24px rgb(20 23 28 / 0.12);
+  --shadow-lg: 0 16px 48px rgb(20 23 28 / 0.18);
+  --overlay: rgb(20 23 28 / 0.5);
+
+  /* ---- Boşluk (4 px tabanlı) ---- */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-10: 2.5rem; /* 40 */
+  --space-12: 3rem; /* 48 */
+  --space-16: 4rem; /* 64 */
+
+  /* ---- Köşe yarıçapı ---- */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
+  /* ---- Tipografi ---- */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Metin stilleri: boyut / satır yüksekliği (Figma metin stilleriyle aynı) */
+  --text-display: 2.5rem; --leading-display: 3rem; /* 40/48 */
+  --text-h1: 2rem; --leading-h1: 2.5rem; /* 32/40 */
+  --text-h2: 1.5rem; --leading-h2: 2rem; /* 24/32 */
+  --text-h3: 1.25rem; --leading-h3: 1.75rem; /* 20/28 */
+  --text-lg: 1.125rem; --leading-lg: 1.75rem; /* 18/28 */
+  --text-md: 1rem; --leading-md: 1.5rem; /* 16/24 */
+  --text-sm: 0.875rem; --leading-sm: 1.25rem; /* 14/20 */
+  --text-xs: 0.75rem; --leading-xs: 1rem; /* 12/16 */
+
+  /* Erişilebilirlik ayarlarıyla değişen çarpanlar */
+  --leading-scale: 1;
+  --letter-spacing-extra: 0em;
+  --word-spacing-extra: 0em;
+
+  /* ---- Bileşen ölçüleri ---- */
+  --control-height: 2.75rem; /* 44 px dokunma hedefi */
+  --control-height-sm: 2.25rem;
+  --sidebar-width: 16.5rem; /* 264 */
+  --topbar-height: 4rem; /* 64 */
+  --content-max: 82rem;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-ring: 0 0 0 var(--focus-offset) var(--color-bg-surface),
+    0 0 0 calc(var(--focus-offset) + var(--focus-width)) var(--color-border-focus);
+
+  /* ---- Hareket ---- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+}
+
+/* ---- Koyu tema ---- */
+:root[data-theme="dark"] {
+  --color-bg-canvas: #14171c;
+  --color-bg-surface: #23272f;
+  --color-bg-subtle: #363b45;
+  --color-bg-inverse: #f7f7f8;
+  --color-bg-brand: #cc3a40;
+  --color-bg-brand-hover: #b3262e;
+  --color-bg-brand-subtle: #2a0a0c;
+  --color-text-primary: #f7f7f8;
+  --color-text-secondary: #c4c8cf;
+  --color-text-muted: #9aa0aa;
+  --color-text-on-brand: #ffffff;
+  --color-text-brand: #f5c2c4;
+  --color-text-link: #f5c2c4;
+  --color-border-default: #363b45;
+  --color-border-strong: #9aa0aa;
+  --color-border-brand: #e0646a;
+  --color-border-focus: #93c5fd;
+  --color-icon-default: #c4c8cf;
+  --color-icon-brand: #e0646a;
+  --color-status-pending-bg: #2b1605;
+  --color-status-pending-fg: #fcd34d;
+  --color-status-progress-bg: #0d1a3a;
+  --color-status-progress-fg: #93c5fd;
+  --color-status-success-bg: #06271a;
+  --color-status-success-fg: #86efac;
+  --color-status-danger-bg: #2a0a0c;
+  --color-status-danger-fg: #f5c2c4;
+  --color-status-info-bg: #1f0f3d;
+  --color-status-info-fg: #c4b5fd;
+  --color-status-neutral-bg: #363b45;
+  --color-status-neutral-fg: #c4c8cf;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 16px 48px rgb(0 0 0 / 0.6);
+  --overlay: rgb(0 0 0 / 0.65);
+  color-scheme: dark;
+}
+
+/* ---- Yüksek kontrast teması ---- */
+:root[data-theme="contrast"] {
+  --color-bg-canvas: #ffffff;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #ffffff;
+  --color-bg-inverse: #000000;
+  --color-bg-brand: #74181d;
+  --color-bg-brand-hover: #000000;
+  --color-bg-brand-subtle: #ffffff;
+  --color-text-primary: #000000;
+  --color-text-secondary: #14171c;
+  --color-text-muted: #23272f;
+  --color-text-on-brand: #ffffff;
+  --color-text-brand: #4f1014;
+  --color-text-link: #4f1014;
+  --color-border-default: #000000;
+  --color-border-strong: #000000;
+  --color-border-brand: #4f1014;
+  --color-border-focus: #1e3a8a;
+  --color-icon-default: #000000;
+  --color-icon-brand: #4f1014;
+  --color-status-pending-bg: #ffffff;
+  --color-status-pending-fg: #7a3606;
+  --color-status-progress-bg: #ffffff;
+  --color-status-progress-fg: #1e3a8a;
+  --color-status-success-bg: #ffffff;
+  --color-status-success-fg: #0b4d25;
+  --color-status-danger-bg: #ffffff;
+  --color-status-danger-fg: #4f1014;
+  --color-status-info-bg: #ffffff;
+  --color-status-info-fg: #4c1d95;
+  --color-status-neutral-bg: #ffffff;
+  --color-status-neutral-fg: #000000;
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 2px #000000;
+  --shadow-lg: 0 0 0 2px #000000;
+  --focus-width: 3px;
+  color-scheme: light;
+}
+
+/* Kullanıcı tema seçmediyse işletim sistemi tercihi uygulanır */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg-canvas: #14171c;
+    --color-bg-surface: #23272f;
+    --color-bg-subtle: #363b45;
+    --color-bg-inverse: #f7f7f8;
+    --color-bg-brand: #cc3a40;
+    --color-bg-brand-hover: #b3262e;
+    --color-bg-brand-subtle: #2a0a0c;
+    --color-text-primary: #f7f7f8;
+    --color-text-secondary: #c4c8cf;
+    --color-text-muted: #9aa0aa;
+    --color-text-brand: #f5c2c4;
+    --color-text-link: #f5c2c4;
+    --color-border-default: #363b45;
+    --color-border-strong: #9aa0aa;
+    --color-border-brand: #e0646a;
+    --color-border-focus: #93c5fd;
+    --color-icon-default: #c4c8cf;
+    --color-icon-brand: #e0646a;
+    --color-status-pending-bg: #2b1605;
+    --color-status-pending-fg: #fcd34d;
+    --color-status-progress-bg: #0d1a3a;
+    --color-status-progress-fg: #93c5fd;
+    --color-status-success-bg: #06271a;
+    --color-status-success-fg: #86efac;
+    --color-status-danger-bg: #2a0a0c;
+    --color-status-danger-fg: #f5c2c4;
+    --color-status-info-bg: #1f0f3d;
+    --color-status-info-fg: #c4b5fd;
+    --color-status-neutral-bg: #363b45;
+    --color-status-neutral-fg: #c4c8cf;
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 16px 48px rgb(0 0 0 / 0.6);
+    --overlay: rgb(0 0 0 / 0.65);
+    color-scheme: dark;
+  }
+}
+
+/* ---- Erişilebilirlik ayarları (js/main.js, localStorage "samu.a11y") ---- */
+:root[data-text-size="125"] { font-size: 125%; }
+:root[data-text-size="150"] { font-size: 150%; }
+:root[data-text-size="200"] { font-size: 200%; }
+
+:root[data-spacing="wide"] {
+  --leading-scale: 1.25;
+  --letter-spacing-extra: 0.04em;
+  --word-spacing-extra: 0.08em;
+}
+:root[data-spacing="wider"] {
+  --leading-scale: 1.5;
+  --letter-spacing-extra: 0.12em;
+  --word-spacing-extra: 0.16em;
+}
+
+:root[data-focus="strong"] {
+  --focus-width: 4px;
+  --focus-offset: 3px;
+}
+
+:root[data-motion="reduce"] {
+  --duration-fast: 0ms;
+  --duration-base: 0ms;
+  --duration-slow: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
