@@ -468,8 +468,10 @@
       }
 
       if (summary) summary.hidden = true;
-      var btn = $('[type="submit"]', form);
-      var target = form.getAttribute("data-success");
+      /* Birden çok gönder düğmesi olabilir (ör. "Önizle" ve "Talebi Gönder"):
+         basılan düğmenin data-success değeri öncelikli */
+      var btn = e.submitter && e.submitter.type === "submit" ? e.submitter : $('[type="submit"]', form);
+      var target = (btn && btn.getAttribute("data-success")) || form.getAttribute("data-success");
       /* Giriş ekranı: yönetici hesabı örneği yönetici paneline gider
          (gerçek sistemde rol sunucudan gelir; burada yalnız gösterim amaçlıdır) */
       var adminField = $("[data-admin-match]", form);

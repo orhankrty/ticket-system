@@ -187,3 +187,13 @@
   background: var(--color-bg-subtle);
   color: var(--color-text-secondary);
 }
+
+.form-summary {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.form-summary > .icon {
+  flex: none;
+  margin-top: 2px;
+}
