@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş · SAMÜ Talep</title>
+  <meta name="description" content="Samsun Üniversitesi Talep Yönetim Sistemi giriş sayfası.">
+  <meta name="theme-color" content="#b3262e">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/prefs.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe atla</a>
+  <div class="auth">
+    <header class="auth-brand">
+      <img src="assets/img/logo.png" alt="Samsun Üniversitesi logosu" width="96" height="96">
+      <p class="uni">Samsun Üniversitesi</p>
+      <p class="display">Talep Yönetim Sistemi</p>
+      <p>Akademik ve idari tüm taleplerinizi tek bir merkezden kolayca iletin, süreçleri şeffaf bir şekilde takip edin.</p>
+    </header>
+    <main class="auth-main" id="icerik">
+      <div class="auth-tools">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Koyu tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 3V21C14.38 21 16.67 20.05 18.36 18.36C20.05 16.67 21 14.38 21 12C21 9.61 20.05 7.32 18.36 5.63C16.67 3.94 14.38 3 12 3Z" fill="currentColor"/></svg></button>
+          <button type="button" class="icon-btn" data-dialog-open="erisilebilirlik-ayarlari" aria-label="Erişilebilirlik ayarları"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg></button>
+      </div>
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <img src="assets/img/logo.png" alt="" width="48" height="48">
+          <span><span class="brand-name">Samsun Üniversitesi</span><span class="brand-sub">Talep Yönetim Sistemi</span></span>
+        </div>
+        <header>
+          <h1>Hoş Geldiniz</h1>
+          <p>Sisteme giriş yapmak için bilgilerinizi girin.</p>
+        </header>
+        <form class="form" action="panel/genel-bakis.html" method="get" data-validate data-success="panel/genel-bakis.html" data-success-admin="yonetim/panel.html">
+          <div class="form-summary" tabindex="-1" hidden data-intro="Giriş yapılamadı. Lütfen bilgilerinizi kontrol edin."></div>
+          <div class="field">
+            <label class="label" for="eposta">Üniversite E-postası <span class="req" aria-hidden="true">*</span></label>
+            <div class="input-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4H20C21.10 4 22 4.89 22 6V18C22 19.10 21.10 20 20 20H4C2.89 20 2 19.10 2 18V6C2 4.89 2.89 4 4 4Z"/><path d="M22 7L12 13L2 7"/></svg>
+              <input class="input" type="email" id="eposta" name="eposta" required autocomplete="email" placeholder="ornek@samsun.edu.tr" data-uni-email data-admin-match="^(selin\.arslan|yonetici)@">
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="sifre">Şifre <span class="req" aria-hidden="true">*</span></label>
+            <div class="input-wrap">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 11H19C20.10 11 21 11.89 21 13V20C21 21.10 20.10 22 19 22H5C3.89 22 3 21.10 3 20V13C3 11.89 3.89 11 5 11Z"/><path d="M7 11V7C7 5.67 7.52 4.40 8.46 3.46C9.40 2.52 10.67 2 12 2C13.32 2 14.59 2.52 15.53 3.46C16.47 4.40 17 5.67 17 7V11"/></svg>
+              <input class="input" type="password" id="sifre" name="sifre" required minlength="6" autocomplete="current-password">
+              <button type="button" class="icon-btn input-action" data-password-toggle aria-controls="sifre" aria-pressed="false" aria-label="Şifreyi göster"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12C2 12 5.5 5 12 5C18.5 5 22 12 22 12C22 12 18.5 19 12 19C5.5 19 2 12 2 12Z"/><path d="M15 12C15 13.65 13.65 15 12 15C10.34 15 9 13.65 9 12C9 10.34 10.34 9 12 9C13.65 9 15 10.34 15 12Z"/></svg></button>
+            </div>
+
+          </div>
+          <button type="submit" class="btn btn-block" data-busy="Giriş yapılıyor…"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3H19C19.53 3 20.03 3.21 20.41 3.58C20.78 3.96 21 4.46 21 5V19C21 19.53 20.78 20.03 20.41 20.41C20.03 20.78 19.53 21 19 21H15"/><path d="M10 7L15 12L10 17M15 12H3"/></svg>Giriş Yap</button>
+          <p class="divider">veya</p>
+          <a class="btn btn-secondary btn-block" href="misafir-talep.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8C16 10.20 14.20 12 12 12C9.79 12 8 10.20 8 8C8 5.79 9.79 4 12 4C14.20 4 16 5.79 16 8Z"/><path d="M4 21C4 18.87 4.84 16.84 6.34 15.34C7.84 13.84 9.87 13 12 13C14.12 13 16.15 13.84 17.65 15.34C19.15 16.84 20 18.87 20 21"/></svg>E-postası Olmayan Personel İçin Talep Oluştur</a>
+          <p class="demo-note">Örnek hesaplar (gösterim amaçlı, veri gönderilmez): öğrenci <code>elif.kaya@samsun.edu.tr</code>, yönetici <code>selin.arslan@samsun.edu.tr</code>; şifre en az 6 karakter.</p>
+        </form>
+        <div class="auth-links">
+          <p>Hesabın yok mu? <a href="kayit.html">Kayıt ol</a></p>
+          <a href="erisilebilirlik.html">Erişilebilirlik beyanı</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="dialog drawer" id="erisilebilirlik-ayarlari" aria-labelledby="a11y-baslik">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="a11y-baslik">Erişilebilirlik ayarları</h2>
+        <button type="button" class="icon-btn" data-dialog-close aria-label="Kapat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg></button>
+      </div>
+      <p class="text-sm text-secondary">Tercihler bu cihazda saklanır ve tüm sayfalara uygulanır.</p>
+      <div class="stack-lg">
+          <fieldset class="fieldset">
+            <legend class="label">Yazı boyutu</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-textSize" value="100" data-pref="textSize"> %100</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="125" data-pref="textSize"> %125</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="150" data-pref="textSize"> %150</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="200" data-pref="textSize"> %200</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.4 Metni yeniden boyutlandırma</p>
+          <fieldset class="fieldset">
+            <legend class="label">Tema</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-theme" value="" data-pref="theme"> Sistem</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="light" data-pref="theme"> Açık</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="dark" data-pref="theme"> Koyu</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="contrast" data-pref="theme"> Yüksek kontrast</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.3 / 1.4.6 Kontrast</p>
+          <fieldset class="fieldset">
+            <legend class="label">Satır aralığı</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-spacing" value="normal" data-pref="spacing"> Normal</label>
+              <label class="choice"><input type="radio" name="a11y-spacing" value="wide" data-pref="spacing"> Geniş</label>
+              <label class="choice"><input type="radio" name="a11y-spacing" value="wider" data-pref="spacing"> Çok geniş</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.12 Metin aralığı</p>
+          <fieldset class="fieldset">
+            <legend class="label">Diğer tercihler</legend>
+            <div class="choice-group vertical">
+            <label class="choice"><input type="checkbox" value="reduce" data-pref="motion"> Hareketi azalt (animasyonları kapat)</label>
+            <label class="choice"><input type="checkbox" value="readable" data-pref="font"> Okunabilir yazı tipi (disleksi dostu)</label>
+            <label class="choice"><input type="checkbox" value="underline" data-pref="links"> Bağlantıları altı çizili göster</label>
+            <label class="choice"><input type="checkbox" value="strong" data-pref="focus"> Büyük ve kalın odak göstergesi</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 2.3.3 Etkileşimden kaynaklı animasyon · 1.4.1 Rengin kullanımı · 2.4.13 Odak görünümü</p>
+      </div>
+      <div class="dialog-actions">
+        <a class="btn btn-ghost" href="erisilebilirlik.html">Erişilebilirlik beyanı</a>
+        <button type="button" class="btn btn-secondary" data-pref-reset>Varsayılana dön</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
