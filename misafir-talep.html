@@ -39,6 +39,7 @@
       <div class="field">
               <label class="label" for="kategori">Talep Kategorisi <span class="req" aria-hidden="true">*</span></label>
               <select class="select" id="kategori" name="kategori" required aria-describedby="kategori-yardim" data-switch="misafir-form" data-query="kategori">
+                <option value="">Seçiniz...</option>
                 <option value="diger">Diğer</option>
                 <option value="akademik-itiraz">Akademik İtiraz</option>
                 <option value="bap">BAP Proje Destek Başvurusu</option>
@@ -49,7 +50,7 @@
                 <option value="genel">Genel Soru / Talep</option>
                 <option value="hukuk">Hukuki Danışmanlık ve İnceleme</option>
                 <option value="izin">İzin Talebi</option>
-                <option value="kayip-esya" selected>Kayıp Eşya ve Asayiş</option>
+                <option value="kayip-esya">Kayıp Eşya ve Asayiş</option>
                 <option value="kurumsal">Kurumsal Materyal ve Etkinlik Duyurusu</option>
                 <option value="kutuphane">Kütüphane E-Kaynak ve Kitap Talepleri</option>
                 <option value="satin-alma">Malzeme, Donanım ve Satın Alma Talepleri</option>
@@ -69,7 +70,7 @@
               <p class="help" id="kategori-yardim">Oturum açılmadığı için tüm aktif kategoriler listelenir; “Diğer” en üstte.</p>
             </div>
       <div data-switch-group="misafir-form">
-        <div class="stack" data-when="diger akademik-itiraz bap erasmus etkinlik finans genel hukuk izin kayip-esya kurumsal kutuphane satin-alma muhendislik otopark pdr resmi-belge sertifika staj tesis tez uzaktan-egitim yatay-gecis yemekhane yurt" data-label="Temel talep alanları gösteriliyor.">
+        <div class="stack" data-when="- diger akademik-itiraz bap erasmus etkinlik finans genel hukuk izin kayip-esya kurumsal kutuphane satin-alma muhendislik otopark pdr resmi-belge sertifika staj tesis tez uzaktan-egitim yatay-gecis yemekhane yurt" data-label="Temel talep alanları gösteriliyor.">
           <div class="form-row">
             <div class="field">
               <label class="label" for="ad-soyad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
@@ -88,11 +89,7 @@
               <input class="input" type="tel" id="telefon" name="telefon" required autocomplete="tel" placeholder="Örn: +90 5xx xxx xx xx" data-msg-pattern="Lütfen geçerli bir telefon numarası giriniz.">
 
             </div>
-            <div class="field">
-              <label class="label" for="telefon2">Alternatif İletişim Numarası <span class="optional">(isteğe bağlı)</span></label>
-              <input class="input" type="tel" id="telefon2" name="telefon2" placeholder="Örn: +90 5xx xxx xx xx" data-msg-pattern="Lütfen geçerli bir telefon numarası giriniz.">
 
-            </div>
           </div>
           <div class="field">
               <label class="label" for="konu">Konu <span class="req" aria-hidden="true">*</span></label>
@@ -109,17 +106,24 @@
               <textarea class="textarea" id="aciklama" name="aciklama" rows="5" required maxlength="4000"></textarea>
 
             </div>
-          <div class="field">
+          <div class="form-row">
+            <div class="field">
+              <label class="label" for="telefon2">Alternatif İletişim Numarası <span class="optional">(isteğe bağlı)</span></label>
+              <input class="input" type="tel" id="telefon2" name="telefon2" placeholder="Örn: +90 5xx xxx xx xx" data-msg-pattern="Lütfen geçerli bir alternatif iletişim numarası giriniz.">
+
+            </div>
+            <div class="field">
               <label class="label" for="bina">Bina / Oda Bilgisi <span class="optional">(isteğe bağlı)</span></label>
               <input class="input" type="text" id="bina" name="bina" placeholder="Örn: Mühendislik Fakültesi kantini">
 
             </div>
+          </div>
           <div class="field">
               <label class="label" for="ek-dosya">Ek Dosya <span class="optional">(isteğe bağlı)</span></label>
               <div class="upload" data-output="ek-dosya-sonuc">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15V19C21 19.53 20.78 20.03 20.41 20.41C20.03 20.78 19.53 21 19 21H5C4.46 21 3.96 20.78 3.58 20.41C3.21 20.03 3 19.53 3 19V15"/><path d="M7 8L12 3L17 8M12 3V15"/></svg>
                 <span class="upload-title">Dosyayı sürükleyin veya bilgisayardan seçin</span>
-                <span class="help" id="ek-dosya-yardim">Tek dosya · en fazla 10MB (PDF, PNG, JPG, DOCX, XLS, XLSX)</span>
+                <span class="help" id="ek-dosya-yardim">Tek dosya · en fazla 10MB (JPG, PNG, PDF, DOC, DOCX, XLS, XLSX)</span>
                 <input type="file" id="ek-dosya" name="ek-dosya" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" aria-describedby="ek-dosya-yardim">
               </div>
               <div id="ek-dosya-sonuc" aria-live="polite"></div>
@@ -127,18 +131,6 @@
         </div>
         <div class="stack" data-when="bilgi-islem" data-label="Bilgi İşlem Desteği özel form alanları gösteriliyor." hidden>
           <div class="alert alert-info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 16V12M12 8H12.01"/></svg><div class="alert-body"><p>Bu kategoride yönetici tarafından tanımlanmış bir form şeması var; temel alanlar gizlenir ve yalnız aşağıdaki özel alanlar sorulur.</p></div></div>
-          <div class="form-row">
-            <div class="field">
-              <label class="label" for="bi-ad-soyad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" type="text" id="bi-ad-soyad" name="bi-ad-soyad" required autocomplete="name">
-
-            </div>
-            <div class="field">
-              <label class="label" for="bi-unvan">Unvan/Görev <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" type="text" id="bi-unvan" name="bi-unvan" required autocomplete="organization-title">
-
-            </div>
-          </div>
           <div class="form-row">
             <div class="field">
               <label class="label" for="bi-mac">Cihaz MAC Adresi <span class="req" aria-hidden="true">*</span></label>
@@ -195,7 +187,7 @@
               <div class="upload" data-output="bi-ekran-sonuc">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15V19C21 19.53 20.78 20.03 20.41 20.41C20.03 20.78 19.53 21 19 21H5C4.46 21 3.96 20.78 3.58 20.41C3.21 20.03 3 19.53 3 19V15"/><path d="M7 8L12 3L17 8M12 3V15"/></svg>
                 <span class="upload-title">Dosyayı sürükleyin veya bilgisayardan seçin</span>
-                <span class="help" id="bi-ekran-yardim">Tek dosya · en fazla 10MB (PDF, PNG, JPG, DOCX, XLS, XLSX)</span>
+                <span class="help" id="bi-ekran-yardim">Tek dosya · en fazla 10MB (JPG, PNG, PDF, DOC, DOCX, XLS, XLSX)</span>
                 <input type="file" id="bi-ekran" name="bi-ekran" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" aria-describedby="bi-ekran-yardim">
               </div>
               <div id="bi-ekran-sonuc" aria-live="polite"></div>

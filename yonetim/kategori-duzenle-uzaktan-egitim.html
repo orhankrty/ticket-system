@@ -100,8 +100,8 @@
               <p class="help" id="kategori-ad-yardim">Benzersiz olmalı</p>
             </div>
               <div class="field">
-              <label class="label" for="kategori-aciklama">Açıklama <span class="optional">(isteğe bağlı)</span></label>
-              <textarea class="textarea" id="kategori-aciklama" name="kategori-aciklama" rows="3">Ders videoları, sistem giriş sorunları ve sanal sınıf hataları.</textarea>
+              <label class="label" for="kategori-aciklama">Açıklama <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="textarea" id="kategori-aciklama" name="kategori-aciklama" rows="3" required>Ders videoları, sistem giriş sorunları ve sanal sınıf hataları.</textarea>
 
             </div>
               <fieldset class="fieldset field" id="kategori-roller" data-require-one data-msg-required="En az bir rol seçmelisiniz.">
@@ -136,7 +136,7 @@
                     <button type="button" class="btn btn-ghost btn-sm text-danger" data-schema-remove><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6H21M19 6L18 20C18 20.53 17.78 21.03 17.41 21.41C17.03 21.78 16.53 22 16 22H8C7.46 22 6.96 21.78 6.58 21.41C6.21 21.03 6 20.53 6 20L5 6M10 11V17M14 11V17M9 6V4C9 3.73 9.10 3.48 9.29 3.29C9.48 3.10 9.73 3 10 3H14C14.26 3 14.51 3.10 14.70 3.29C14.89 3.48 15 3.73 15 4V6"/></svg>Alanı Sil<span class="sr-only">: yeni alan</span></button>
                   </div>
                   <div class="form-row">
-                    <div class="field"><label class="label" for="alan-ad-__ID__">Alan Adı (Soru)</label><input class="input" type="text" id="alan-ad-__ID__" value="" placeholder="Örn: Cihaz MAC Adresi"></div>
+                    <div class="field"><label class="label" for="alan-ad-__ID__">Alan Adı (Soru)</label><input class="input" type="text" id="alan-ad-__ID__" value="" placeholder="Örn: Cihaz MAC Adresi" required></div>
                     <div class="field"><label class="label" for="alan-tip-__ID__">Alan Tipi</label><select class="select" id="alan-tip-__ID__"><option selected>Kısa Metin</option><option>Uzun Metin</option><option>Telefon Numarası</option><option>Açılır Seçim (Select)</option><option>Tekil Seçim (Radio)</option><option>Onay Kutusu (Checkbox)</option><option>Tarih Seçici (Date)</option><option>Saat Seçici (Time)</option><option>Dosya Yükleme (File)</option></select></div>
                   </div>
                   <div class="field schema-options" hidden><label class="label" for="alan-secenek-__ID__">Seçenekler (Virgülle ayırın)</label><input class="input" type="text" id="alan-secenek-__ID__" value="" placeholder="Örn: Seçenek 1, Seçenek 2" aria-describedby="alan-secenek-__ID__-yardim"><p class="help" id="alan-secenek-__ID__-yardim">Yalnız Açılır Seçim ve Tekil Seçim tiplerinde kullanılır.</p></div>

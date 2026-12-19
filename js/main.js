@@ -654,7 +654,7 @@
     function apply(doAnnounce) {
       var shownLabel = "";
       sections.forEach(function (s) {
-        var on = s.getAttribute("data-when").split(" ").indexOf(sel.value) !== -1;
+        var on = s.getAttribute("data-when").split(" ").indexOf(sel.value || "-") !== -1;
         s.hidden = !on;
         if (on && s.getAttribute("data-label")) shownLabel = s.getAttribute("data-label");
       });

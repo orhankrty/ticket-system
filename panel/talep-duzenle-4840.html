@@ -121,12 +121,12 @@
             <div class="form-row">
             <div class="field">
               <label class="label" for="ad">Adınız <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" type="text" id="ad" name="ad" required autocomplete="given-name" value="Elif">
+              <input class="input" type="text" id="ad" name="ad" required autocomplete="given-name" value="Elif" maxlength="100">
 
             </div>
             <div class="field">
               <label class="label" for="soyad">Soyadınız <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" type="text" id="soyad" name="soyad" required autocomplete="family-name" value="Kaya">
+              <input class="input" type="text" id="soyad" name="soyad" required autocomplete="family-name" value="Kaya" maxlength="100">
 
             </div>
           </div>
@@ -148,7 +148,7 @@
             <div class="form-row">
             <div class="field">
               <label class="label" for="telefon">İletişim Numarası <span class="optional">(isteğe bağlı)</span></label>
-              <input class="input" type="tel" id="telefon" name="telefon" placeholder="Örn: +90 5xx xxx xx xx">
+              <input class="input" type="tel" id="telefon" name="telefon" placeholder="Örn: +90 5xx xxx xx xx" data-msg-pattern="Lütfen geçerli bir iletişim numarası giriniz.">
 
             </div>
             <div class="field">
