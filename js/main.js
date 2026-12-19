@@ -96,13 +96,14 @@
     kategori: "Kategori kaydedildi.",
     pasif: "Üye devre dışı bırakıldı.",
     aktif: "Üye yeniden aktifleştirildi.",
-    cikis: "Oturumunuz kapatıldı."
+    cikis: "Oturumunuz kapatıldı.",
+    sifre: "Bu adresle kayıtlı bir hesap varsa şifre sıfırlama bağlantısı gönderildi."
   };
 
   (function showQueryMessage() {
     var key = new URLSearchParams(window.location.search).get("mesaj");
     if (key && MESSAGES[key]) {
-      toast(MESSAGES[key], key === "silindi" || key === "cikis" ? "info" : "success");
+      toast(MESSAGES[key], key === "silindi" || key === "cikis" || key === "sifre" ? "info" : "success");
     }
   })();
 
@@ -849,6 +850,11 @@
       });
     }
     sync();
+  });
+
+  /* Yazdır düğmesi: [data-print] (talep detayında baskı görünümü) */
+  $$("[data-print]").forEach(function (b) {
+    b.addEventListener("click", function () { window.print(); });
   });
 
   /* Alt + 1: içeriğe atla (Erişilebilirlik beyanındaki kısayol) */

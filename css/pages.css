@@ -554,3 +554,72 @@ main[tabindex="-1"]:focus {
     border: 0;
   }
 }
+
+/* ---------- Giriş: şifremi unuttum ---------- */
+.form-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(var(--space-2) * -1);
+  font-size: var(--text-sm);
+}
+
+.cluster-center {
+  justify-content: center;
+}
+
+/* ---------- Talep detayı araç satırı ---------- */
+.detail-tools {
+  align-items: center;
+}
+
+/* ---------- Baskı görünümü (talep detayı) ---------- */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  .back-link,
+  .detail-tools,
+  .toast-region,
+  dialog,
+  form.card,
+  .site-footer,
+  .public-header,
+  .auth-tools {
+    display: none !important;
+  }
+
+  .app,
+  .content,
+  .split {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .card {
+    break-inside: avoid;
+    margin-bottom: 12pt;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+  }
+
+  .status,
+  .badge {
+    border: 1px solid currentColor;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .content::before {
+    content: "Samsun Üniversitesi · Talep Yönetim Sistemi";
+    display: block;
+    margin-bottom: 12pt;
+    padding-bottom: 6pt;
+    border-bottom: 1px solid #999;
+    font-weight: 600;
+  }
+}
