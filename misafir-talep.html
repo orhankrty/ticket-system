@@ -85,12 +85,12 @@
           <div class="form-row">
             <div class="field">
               <label class="label" for="telefon">Telefon Numarası <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" type="tel" id="telefon" name="telefon" required autocomplete="tel" placeholder="+90 5xx xxx xx xx" data-msg-pattern="Lütfen geçerli bir telefon numarası giriniz.">
+              <input class="input" type="tel" id="telefon" name="telefon" required autocomplete="tel" placeholder="Örn: +90 5xx xxx xx xx" data-msg-pattern="Lütfen geçerli bir telefon numarası giriniz.">
 
             </div>
             <div class="field">
               <label class="label" for="telefon2">Alternatif İletişim Numarası <span class="optional">(isteğe bağlı)</span></label>
-              <input class="input" type="tel" id="telefon2" name="telefon2" placeholder="+90 5xx xxx xx xx" data-msg-pattern="Lütfen geçerli bir telefon numarası giriniz.">
+              <input class="input" type="tel" id="telefon2" name="telefon2" placeholder="Örn: +90 5xx xxx xx xx" data-msg-pattern="Lütfen geçerli bir telefon numarası giriniz.">
 
             </div>
           </div>
@@ -160,7 +160,7 @@
             <div class="form-row">
             <div class="field">
               <label class="label" for="bi-tel">İrtibat telefonu</label>
-              <input class="input" type="tel" id="bi-tel" name="bi-tel" autocomplete="tel" placeholder="+90 5xx xxx xx xx">
+              <input class="input" type="tel" id="bi-tel" name="bi-tel" autocomplete="tel" placeholder="Örn: +90 5xx xxx xx xx">
 
             </div>
             <div class="field">
@@ -200,9 +200,10 @@
               </div>
               <div id="bi-ekran-sonuc" aria-live="polite"></div>
             </div>
-            <div class="field">
-              <label class="choice"><input type="checkbox" id="bi-kvkk" name="bi-kvkk" required> <span>KVKK kapsamında cihaz bilgilerimin işlenmesini onaylıyorum <span class="req" aria-hidden="true">*</span></span></label>
-            </div>
+            <fieldset class="fieldset field">
+              <legend class="label">KVKK kapsamında cihaz bilgilerimin işlenmesini onaylıyorum <span class="req" aria-hidden="true">*</span></legend>
+              <label class="choice"><input type="checkbox" id="bi-kvkk" name="bi-kvkk" required> <span>Evet, onaylıyorum</span></label>
+            </fieldset>
         </div>
       </div>
       <div class="form-actions">

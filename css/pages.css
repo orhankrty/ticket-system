@@ -505,3 +505,52 @@ main[tabindex="-1"]:focus {
   white-space: normal;
   text-align: left;
 }
+
+/* Üst çubuk: konum çubuğu tek satırda kalır, arama kutusu gerekirse daralır */
+.topbar .search {
+  flex: 0 1 18rem;
+  min-width: 11rem;
+}
+
+.topbar .breadcrumb ol {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.topbar .breadcrumb li {
+  white-space: nowrap;
+}
+
+.topbar .breadcrumb li:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Orta genişlikte yalnız geçerli sayfa gösterilir (tam yol içerikteki "Geri" ve menüde) */
+@media (max-width: 1199px) {
+  .topbar .breadcrumb li:not(:last-child) {
+    display: none;
+  }
+
+  .topbar .breadcrumb li:last-child::before {
+    display: none;
+  }
+}
+
+/* Orta ve dar genişlikte kullanıcı adı görsel olarak gizlenir, ekran okuyucu için kalır
+   (düğmenin erişilebilir adı korunur; konum çubuğuna yer açılır) */
+@media (max-width: 1199px) {
+  .topbar .user-menu .user-meta {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

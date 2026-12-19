@@ -109,7 +109,7 @@
             </div>
             <button type="submit" class="sr-only">Filtrele</button>
           </form>
-          <p class="text-sm text-secondary" aria-live="polite"><span data-filter-count>7</span> üye listeleniyor.</p>
+          <p class="text-sm text-secondary" aria-live="polite"><span data-filter-count>12</span> üye listeleniyor.</p>
           <div class="table-wrap">
             <table class="table table-responsive">
               <caption class="sr-only">Kayıtlı üyeler</caption>
@@ -219,6 +219,81 @@
                 <td data-label="Katılım">08.09.2024</td>
                 <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M15 9L9 15M9 9L15 15"/></svg>Pasif</span></td>
                 <td class="actions"><a class="btn btn-secondary btn-sm" href="uyeler.html?mesaj=aktif">Yeniden Aktifleştir<span class="sr-only">: Burak Koç</span></a></td>
+              </tr>
+              <tr data-filter-item data-role="yonetici">
+                <th scope="row">Gizem Kaplan</th>
+                <td data-label="E-posta">gizem.kaplan@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-8">Gizem Kaplan için rol</label>
+                  <select class="select select-sm" id="rol-8" data-toast-change="Gizem Kaplan kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option selected>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Öğrenci İşleri Daire Başkanlığı</td>
+                <td data-label="Talepler" class="num">0</td>
+                <td data-label="Katılım">01.01.2024</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Gizem Kaplan">Devre Dışı Bırak<span class="sr-only">: Gizem Kaplan</span></button></td>
+              </tr>
+              <tr data-filter-item data-role="yonetici">
+                <th scope="row">Hakan Öztürk</th>
+                <td data-label="E-posta">hakan.ozturk@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-9">Hakan Öztürk için rol</label>
+                  <select class="select select-sm" id="rol-9" data-toast-change="Hakan Öztürk kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option selected>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Bilgi İşlem Daire Başkanlığı</td>
+                <td data-label="Talepler" class="num">0</td>
+                <td data-label="Katılım">01.01.2024</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Hakan Öztürk">Devre Dışı Bırak<span class="sr-only">: Hakan Öztürk</span></button></td>
+              </tr>
+              <tr data-filter-item data-role="yonetici">
+                <th scope="row">Deniz Çelik</th>
+                <td data-label="E-posta">deniz.celik@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-10">Deniz Çelik için rol</label>
+                  <select class="select select-sm" id="rol-10" data-toast-change="Deniz Çelik kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option selected>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Uluslararası İlişkiler Ofisi</td>
+                <td data-label="Talepler" class="num">0</td>
+                <td data-label="Katılım">01.01.2024</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Deniz Çelik">Devre Dışı Bırak<span class="sr-only">: Deniz Çelik</span></button></td>
+              </tr>
+              <tr data-filter-item data-role="yonetici">
+                <th scope="row">Emre Aydın</th>
+                <td data-label="E-posta">emre.aydin@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-11">Emre Aydın için rol</label>
+                  <select class="select select-sm" id="rol-11" data-toast-change="Emre Aydın kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option selected>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Sağlık, Kültür ve Spor Daire Başkanlığı</td>
+                <td data-label="Talepler" class="num">0</td>
+                <td data-label="Katılım">01.01.2024</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Emre Aydın">Devre Dışı Bırak<span class="sr-only">: Emre Aydın</span></button></td>
+              </tr>
+              <tr data-filter-item data-role="yonetici">
+                <th scope="row">Seda Polat</th>
+                <td data-label="E-posta">seda.polat@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-12">Seda Polat için rol</label>
+                  <select class="select select-sm" id="rol-12" data-toast-change="Seda Polat kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option selected>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Mühendislik Fakültesi Dekanlığı</td>
+                <td data-label="Talepler" class="num">0</td>
+                <td data-label="Katılım">01.01.2024</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Seda Polat">Devre Dışı Bırak<span class="sr-only">: Seda Polat</span></button></td>
               </tr>
               </tbody>
             </table>
