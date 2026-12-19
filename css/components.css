@@ -883,6 +883,8 @@ a.card:hover,
 
 /* ---------- Tablo ---------- */
 .table-wrap {
+  /* relative: hücrelerdeki sr-only (absolute) metinler kaydırma kutusundan taşmasın */
+  position: relative;
   width: 100%;
   overflow-x: auto;
   border: 1px solid var(--color-border-default);
