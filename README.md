@@ -39,19 +39,28 @@ Hesap gerektirmeyen yol: **Misafir olarak talep oluştur** (`misafir-talep.html`
 ## Sayfalar
 
 **Herkese açık**
-`index.html` giriş · `kayit.html` kayıt · `misafir-talep.html` ve `misafir-talep-gonderildi.html` misafir talebi ·
+`index.html` giriş · `kayit.html` kayıt · `sifremi-unuttum.html` şifre sıfırlama · `misafir-talep.html` ve `misafir-talep-gonderildi.html` misafir talebi ·
 `oturum-sona-erdi.html` oturum süresi doldu · `erisilebilirlik.html` erişilebilirlik beyanı ·
-`wcag.html` WCAG 2.2 uyum raporu · `durumlar.html` arayüz durumları (yükleniyor, boş, hata, dosya, bildirim)
+`wcag.html` WCAG 2.2 uyum raporu · `durumlar.html` arayüz durumları (yükleniyor, boş, hata, dosya, bildirim) ·
+`404.html` sayfa bulunamadı (sunucu tanımsız adreste bu sayfayı gösterecek şekilde ayarlanabilir)
 
 **Başvuran (`panel/`)**
 Genel Bakış · Yeni Talep (öğrenci / personel kategori listesi, kategoriye göre form, önizleme) · Taleplerim ·
 Talep detayları (her durum için bir örnek: Bekliyor, İnceleniyor, Düzeltme İsteniyor, Yönlendirildi, Onaylandı,
-Tamamlandı, Reddedildi, İptal Edildi) · Talep düzenleme ve düzeltme · Bildirimler · Yardım & SSS · Profil
+Tamamlandı, Reddedildi, İptal Edildi; yazdırılabilir görünüm) · Talep düzenleme ve düzeltme · Bildirimler · Yardım & SSS · Profil
 
 **Yönetici (`yonetim/`)**
 Yönetici Paneli · Tüm Talepler · Sistem Talepleri (misafir talepleri dahil) · Talep detayı ve işlemleri
 (durum güncelleme, yönlendirme, düzeltme isteme, silme) · Üyeler · Kategoriler (ekleme, düzenleme, form şeması,
 devre dışı bırakma) · Bildirimler · Profil
+
+## Açılış ekranı (preloader)
+
+Oturumun ilk sayfasında 2,7 saniyelik kurumsal açılış ekranı gösterilir: logo çevresinde dolan halka, kurum adı ve
+“Sistem hazırlanıyor” göstergesi (2,4 sn görünür + 0,3 sn solma). Aynı oturumda tekrar gösterilmez
+(`sessionStorage`). Herhangi bir tuş veya tıklama ekranı hemen kapatır; “Hareketi azalt” tercihinde ve JavaScript
+kapalıyken hiç gösterilmez. Ekran yalnızca görseldir (`aria-hidden`), klavye odağını engellemez.
+Gösterim için herhangi bir sayfanın sonuna `?acilis` eklenebilir (ör. `index.html?acilis`).
 
 ## Erişilebilirlik özellikleri
 
@@ -63,8 +72,9 @@ devre dışı bırakma) · Bildirimler · Profil
   hareketi azalt, kalın odak, bağlantıların altını çiz, tek tuş kısayolunu kapat
 - Kısayollar: `Alt + 1` içeriğe atla, `/` aramaya odaklan, `Esc` pencereyi kapat
 
-Doğrulama: html-validate (hata yok), axe-core (WCAG 2.2 AA + en iyi uygulamalar, açık / koyu / yüksek kontrast
-temada ihlal yok), klavye ile gezinme ve 390 px mobil genişlik kontrolü.
+Doğrulama: html-validate (74 sayfa, hata yok), axe-core (WCAG 2.2 AA + en iyi uygulamalar; 74 sayfa × açık / koyu /
+yüksek kontrast tema = 222 tarama, ihlal yok), klavye ile gezinme ve 1440 / 1280 / 1024 / 768 / 390 px genişliklerde
+taşma kontrolü.
 
 ## Klasör yapısı
 
