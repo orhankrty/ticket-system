@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Üyeler · SAMÜ Talep</title>
+  <meta name="description" content="Samsun Üniversitesi Talep Yönetim Sistemi">
+  <meta name="theme-color" content="#b3262e">
+  <link rel="icon" type="image/png" href="../assets/img/logo.png">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script src="../js/prefs.js"></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe atla</a>
+  <div class="app">
+    <aside class="sidebar" id="kenar-menu" aria-label="Kenar menü">
+      <div class="spread">
+        <a class="brand" href="panel.html">
+          <img src="../assets/img/logo.png" alt="" width="40" height="40">
+          <span><span class="brand-name">Samsun Üniversitesi</span><span class="brand-sub">Talep Yönetim Sistemi</span></span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close" hidden aria-label="Menüyü kapat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg></button>
+      </div>
+      <p class="role-chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z"/></svg>Yönetici Paneli</p>
+      <nav aria-labelledby="menu-baslik">
+        <h2 class="overline nav-title" id="menu-baslik">Menü</h2>
+        <ul class="nav-list" style="margin-top:var(--space-3)">
+          <li><a class="nav-item" href="panel.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5L12 3L21 10.5"/><path d="M5 9.5V21H19V9.5"/><path d="M9.5 21V15H14.5V21"/></svg><span>Genel Bakış</span></a></li>
+          <li><a class="nav-item" href="talepler.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12H16L14 15H10L8 12H2"/><path d="M5.45 5.11L2 12V18C2 18.53 2.21 19.03 2.58 19.41C2.96 19.78 3.46 20 4 20H20C20.53 20 21.03 19.78 21.41 19.41C21.78 19.03 22 18.53 22 18V12L18.55 5.11C18.38 4.77 18.12 4.49 17.81 4.30C17.49 4.10 17.13 4.00 16.76 4H7.24C6.86 4.00 6.50 4.10 6.18 4.30C5.87 4.49 5.61 4.77 5.45 5.11Z"/></svg><span>Tüm Talepler</span><span class="count" aria-hidden="true">2</span><span class="sr-only"> (2 bekleyen talep)</span></a></li>
+          <li><a class="nav-item" href="uyeler.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 8C13 10.20 11.20 12 9 12C6.79 12 5 10.20 5 8C5 5.79 6.79 4 9 4C11.20 4 13 5.79 13 8Z"/><path d="M2 21C2 19.14 2.73 17.36 4.05 16.05C5.36 14.73 7.14 14 9 14C10.85 14 12.63 14.73 13.94 16.05C15.26 17.36 16 19.14 16 21"/><path d="M16 4.13C16.86 4.35 17.62 4.85 18.16 5.55C18.71 6.25 19.00 7.11 19.00 8.00C19.00 8.89 18.71 9.75 18.16 10.45C17.62 11.15 16.86 11.65 16 11.88M22 21C21.99 19.67 21.62 18.37 20.91 17.26C20.20 16.14 19.19 15.24 18 14.68"/></svg><span>Üyeler</span></a></li>
+          <li><a class="nav-item" href="kategoriler.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.59 13.41L13.42 20.58C13.23 20.76 13.01 20.91 12.77 21.01C12.52 21.11 12.26 21.16 12.00 21.16C11.74 21.16 11.48 21.11 11.23 21.01C10.99 20.91 10.77 20.76 10.59 20.58L2 12V2H12L20.59 10.59C20.96 10.96 21.17 11.47 21.17 12C21.17 12.52 20.96 13.03 20.59 13.41Z"/><path d="M7 7H7.01"/></svg><span>Kategoriler</span></a></li>
+          <li><a class="nav-item" href="bildirimler.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8C6 6.40 6.63 4.88 7.75 3.75C8.88 2.63 10.40 2 12 2C13.59 2 15.11 2.63 16.24 3.75C17.36 4.88 18 6.40 18 8C18 15 21 17 21 17H3C3 17 6 15 6 8Z"/><path d="M10.3 21C10.46 21.30 10.71 21.55 11.01 21.73C11.31 21.91 11.65 22.00 12 22.00C12.34 22.00 12.68 21.91 12.98 21.73C13.28 21.55 13.53 21.30 13.7 21"/></svg><span>Bildirimler</span><span class="count" aria-hidden="true">3</span><span class="sr-only"> (3 yeni bildirim)</span></a></li>
+          <li><a class="nav-item" href="profil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 12C15 13.65 13.65 15 12 15C10.34 15 9 13.65 9 12C9 10.34 10.34 9 12 9C13.65 9 15 10.34 15 12Z"/><path d="M19.4 15C19.26 15.30 19.22 15.63 19.28 15.96C19.34 16.28 19.49 16.58 19.73 16.82L19.79 16.88C19.97 17.06 20.12 17.28 20.22 17.52C20.32 17.77 20.37 18.03 20.37 18.29C20.37 18.55 20.32 18.81 20.22 19.06C20.12 19.30 19.97 19.52 19.79 19.71C19.60 19.89 19.38 20.04 19.14 20.14C18.89 20.24 18.63 20.29 18.37 20.29C18.11 20.29 17.85 20.24 17.60 20.14C17.36 20.04 17.14 19.89 16.96 19.71L16.9 19.65C16.66 19.41 16.36 19.26 16.04 19.20C15.71 19.14 15.38 19.18 15.08 19.32C14.78 19.44 14.53 19.65 14.35 19.92C14.17 20.19 14.08 20.50 14.08 20.83V21C14.08 21.53 13.86 22.03 13.49 22.41C13.11 22.78 12.61 23 12.08 23C11.54 23 11.04 22.78 10.66 22.41C10.29 22.03 10.08 21.53 10.08 21V20.91C10.07 20.57 9.96 20.25 9.77 19.98C9.57 19.71 9.31 19.51 9 19.4C8.69 19.26 8.36 19.22 8.03 19.28C7.71 19.34 7.41 19.49 7.18 19.73L7.12 19.79C6.74 20.16 6.23 20.37 5.70 20.37C5.17 20.37 4.66 20.16 4.29 19.79C3.91 19.41 3.70 18.90 3.70 18.37C3.70 17.84 3.91 17.33 4.29 16.96L4.35 16.9C4.59 16.65 4.76 16.34 4.82 16.00C4.88 15.66 4.83 15.31 4.68 15C4.55 14.70 4.34 14.45 4.07 14.27C3.80 14.09 3.49 14.00 3.17 14H3C2.46 14 1.96 13.78 1.58 13.41C1.21 13.03 1 12.53 1 12C1 11.46 1.21 10.96 1.58 10.58C1.96 10.21 2.46 10 3 10H3.09C3.41 9.99 3.72 9.90 3.99 9.72C4.26 9.54 4.47 9.29 4.6 9C4.73 8.69 4.77 8.36 4.71 8.03C4.65 7.71 4.50 7.41 4.27 7.18L4.21 7.12C4.02 6.93 3.87 6.71 3.77 6.47C3.67 6.22 3.62 5.96 3.62 5.70C3.62 5.44 3.67 5.18 3.77 4.93C3.87 4.69 4.02 4.47 4.21 4.29C4.39 4.10 4.61 3.95 4.85 3.85C5.10 3.75 5.36 3.70 5.62 3.70C5.88 3.70 6.14 3.75 6.39 3.85C6.63 3.95 6.85 4.10 7.04 4.29L7.1 4.35C7.34 4.59 7.65 4.76 7.99 4.82C8.33 4.88 8.68 4.83 9 4.68C9.29 4.55 9.54 4.34 9.72 4.07C9.90 3.80 9.99 3.49 10 3.17V3C10 2.46 10.21 1.96 10.58 1.58C10.96 1.21 11.46 1 12 1C12.53 1 13.03 1.21 13.41 1.58C13.78 1.96 14 2.46 14 3V3.09C14.00 3.41 14.09 3.72 14.27 3.99C14.45 4.26 14.70 4.47 15 4.6C15.30 4.73 15.63 4.77 15.96 4.71C16.28 4.65 16.58 4.50 16.82 4.27L16.88 4.21C17.25 3.83 17.76 3.62 18.29 3.62C18.55 3.62 18.81 3.67 19.06 3.77C19.30 3.87 19.52 4.02 19.71 4.21C19.89 4.39 20.04 4.61 20.14 4.85C20.24 5.10 20.29 5.36 20.29 5.62C20.29 5.88 20.24 6.14 20.14 6.39C20.04 6.63 19.89 6.85 19.71 7.04L19.65 7.1C19.41 7.35 19.26 7.66 19.22 8.00C19.17 8.35 19.23 8.69 19.4 9C19.52 9.29 19.73 9.54 20.00 9.72C20.27 9.90 20.58 9.99 20.91 10H21C21.53 10 22.03 10.21 22.41 10.58C22.78 10.96 23 11.46 23 12C23 12.53 22.78 13.03 22.41 13.41C22.03 13.78 21.53 14 21 14H20.91C20.58 14.00 20.27 14.09 20.00 14.27C19.73 14.45 19.52 14.70 19.4 15Z"/></svg><span>Profil & Ayarlar</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <ul class="nav-list">
+          <li><button type="button" class="nav-item" data-dialog-open="erisilebilirlik-ayarlari"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg><span>Erişilebilirlik</span></button></li>
+          <li><a class="nav-item" href="../index.html?mesaj=cikis"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 21H5C4.46 21 3.96 20.78 3.58 20.41C3.21 20.03 3 19.53 3 19V5C3 4.46 3.21 3.96 3.58 3.58C3.96 3.21 4.46 3 5 3H9"/><path d="M16 7L21 12L16 17M21 12H9"/></svg><span>Çıkış Yap</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" aria-controls="kenar-menu" aria-expanded="false" aria-label="Menüyü aç"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6H20M4 12H20M4 18H20"/></svg></button>
+        <nav class="breadcrumb" aria-label="Konum">
+          <ol><li><a href="panel.html">Yönetim</a></li><li><span aria-current="page">Üyeler</span></li></ol>
+        </nav>
+        <form class="search" role="search" action="talepler.html" method="get">
+          <label class="sr-only" for="ust-arama">Konu veya başvuran ara</label>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11C18 14.86 14.86 18 11 18C7.13 18 4 14.86 4 11C4 7.13 7.13 4 11 4C14.86 4 18 7.13 18 11Z"/><path d="M21 21L16.7 16.7"/></svg>
+          <input class="input" type="search" id="ust-arama" name="q" placeholder="Takip no veya konu ara…" aria-describedby="ust-arama-kisayol">
+          <kbd id="ust-arama-kisayol" aria-label="Kısayol: eğik çizgi">/</kbd>
+        </form>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Koyu tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 3V21C14.38 21 16.67 20.05 18.36 18.36C20.05 16.67 21 14.38 21 12C21 9.61 20.05 7.32 18.36 5.63C16.67 3.94 14.38 3 12 3Z" fill="currentColor"/></svg></button>
+          <a class="icon-btn" href="bildirimler.html" aria-label="Bildirimler (3 okunmamış)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8C6 6.40 6.63 4.88 7.75 3.75C8.88 2.63 10.40 2 12 2C13.59 2 15.11 2.63 16.24 3.75C17.36 4.88 18 6.40 18 8C18 15 21 17 21 17H3C3 17 6 15 6 8Z"/><path d="M10.3 21C10.46 21.30 10.71 21.55 11.01 21.73C11.31 21.91 11.65 22.00 12 22.00C12.34 22.00 12.68 21.91 12.98 21.73C13.28 21.55 13.53 21.30 13.7 21"/></svg><span class="count" aria-hidden="true">3</span></a>
+          <div class="user-menu">
+            <button type="button" class="user-btn" data-menu-toggle aria-controls="kullanici-menusu" aria-expanded="false">
+              <span class="avatar" aria-hidden="true">SA</span>
+              <span class="user-meta"><strong>Selin Arslan</strong><span>Yönetici · Öğrenci İşleri Daire Bşk.</span></span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9L12 15L18 9"/></svg>
+              <span class="sr-only">Hesap menüsü</span>
+            </button>
+            <div class="menu" id="kullanici-menusu" hidden>
+              <ul>
+                <li><a href="profil.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8C16 10.20 14.20 12 12 12C9.79 12 8 10.20 8 8C8 5.79 9.79 4 12 4C14.20 4 16 5.79 16 8Z"/><path d="M4 21C4 18.87 4.84 16.84 6.34 15.34C7.84 13.84 9.87 13 12 13C14.12 13 16.15 13.84 17.65 15.34C19.15 16.84 20 18.87 20 21"/></svg>Profil & Ayarlar</a></li>
+                <li><button type="button" data-dialog-open="erisilebilirlik-ayarlari"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg>Erişilebilirlik ayarları</button></li>
+                <li><hr></li>
+                <li><a href="../index.html?mesaj=cikis"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 21H5C4.46 21 3.96 20.78 3.58 20.41C3.21 20.03 3 19.53 3 19V5C3 4.46 3.21 3.96 3.58 3.58C3.96 3.21 4.46 3 5 3H9"/><path d="M16 7L21 12L16 17M21 12H9"/></svg>Çıkış Yap</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="icerik">
+        <div class="page-header">
+          <div>
+            <h1>Üyeler</h1>
+            <p>Kayıtlı tüm hesaplar. Rol satır içinden değiştirilir; hesap silinmez, devre dışı bırakılır.</p>
+          </div>
+
+        </div>
+        <section class="card stack" data-filter-scope aria-labelledby="uye-liste">
+          <h2 class="sr-only" id="uye-liste">Üye listesi</h2>
+          <form class="filter-bar" role="search" aria-label="Üyeleri filtrele">
+            <div class="field">
+              <label class="label" for="uye-ara">Ara</label>
+              <div class="input-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11C18 14.86 14.86 18 11 18C7.13 18 4 14.86 4 11C4 7.13 7.13 4 11 4C14.86 4 18 7.13 18 11Z"/><path d="M21 21L16.7 16.7"/></svg><input class="input" type="search" id="uye-ara" placeholder="İsim veya e-posta ile ara…" data-filter="text"></div>
+            </div>
+            <div class="field">
+              <label class="label" for="uye-rol">Rol</label>
+              <select class="select" id="uye-rol" name="uye-rol" data-filter="role">
+                <option value="all">Tüm roller</option>
+                <option value="ogrenci">Öğrenci</option>
+                <option value="akademik">Akademik Personel</option>
+                <option value="idari">İdari Personel</option>
+                <option value="yonetici">Yönetici</option>
+              </select>
+
+            </div>
+          </form>
+          <p class="text-sm text-secondary" aria-live="polite"><span data-filter-count>7</span> üye listeleniyor.</p>
+          <div class="table-wrap">
+            <table class="table table-responsive">
+              <caption class="sr-only">Kayıtlı üyeler</caption>
+              <thead><tr><th scope="col">İsim</th><th scope="col">E-posta</th><th scope="col">Rol</th><th scope="col">Departman</th><th scope="col" class="num">Talepler</th><th scope="col">Katılım</th><th scope="col">Durum</th><th scope="col"><span class="sr-only">İşlem</span></th></tr></thead>
+              <tbody>
+              <tr data-filter-item data-role="ogrenci">
+                <th scope="row">Elif Kaya</th>
+                <td data-label="E-posta">elif.kaya@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-1">Elif Kaya için rol</label>
+                  <select class="select select-sm" id="rol-1" data-toast-change="Elif Kaya kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option selected>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Bilgisayar Mühendisliği</td>
+                <td data-label="Talepler" class="num">8</td>
+                <td data-label="Katılım">02.09.2025</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Elif Kaya">Devre Dışı Bırak<span class="sr-only">: Elif Kaya</span></button></td>
+              </tr>
+              <tr data-filter-item data-role="ogrenci">
+                <th scope="row">Can Demir</th>
+                <td data-label="E-posta">can.demir@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-2">Can Demir için rol</label>
+                  <select class="select select-sm" id="rol-2" data-toast-change="Can Demir kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option selected>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Elektrik-Elektronik Müh.</td>
+                <td data-label="Talepler" class="num">3</td>
+                <td data-label="Katılım">04.09.2025</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Can Demir">Devre Dışı Bırak<span class="sr-only">: Can Demir</span></button></td>
+              </tr>
+              <tr data-filter-item data-role="ogrenci">
+                <th scope="row">Zeynep Aksoy</th>
+                <td data-label="E-posta">zeynep.aksoy@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-3">Zeynep Aksoy için rol</label>
+                  <select class="select select-sm" id="rol-3" data-toast-change="Zeynep Aksoy kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option selected>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Makine Mühendisliği</td>
+                <td data-label="Talepler" class="num">1</td>
+                <td data-label="Katılım">11.09.2025</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Zeynep Aksoy">Devre Dışı Bırak<span class="sr-only">: Zeynep Aksoy</span></button></td>
+              </tr>
+              <tr data-filter-item data-role="akademik">
+                <th scope="row">Dr. Murat Şahin</th>
+                <td data-label="E-posta">murat.sahin@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-4">Dr. Murat Şahin için rol</label>
+                  <select class="select select-sm" id="rol-4" data-toast-change="Dr. Murat Şahin kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option>Öğrenci</option><option selected>Akademik Personel</option><option>İdari Personel</option><option>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Bilgisayar Mühendisliği</td>
+                <td data-label="Talepler" class="num">5</td>
+                <td data-label="Katılım">15.02.2024</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Dr. Murat Şahin">Devre Dışı Bırak<span class="sr-only">: Dr. Murat Şahin</span></button></td>
+              </tr>
+              <tr data-filter-item data-role="idari">
+                <th scope="row">Ayşe Yıldız</th>
+                <td data-label="E-posta">ayse.yildiz@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-5">Ayşe Yıldız için rol</label>
+                  <select class="select select-sm" id="rol-5" data-toast-change="Ayşe Yıldız kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option>Öğrenci</option><option>Akademik Personel</option><option selected>İdari Personel</option><option>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Personel Daire Başkanlığı</td>
+                <td data-label="Talepler" class="num">2</td>
+                <td data-label="Katılım">03.03.2024</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><button type="button" class="btn btn-ghost btn-sm" data-dialog-open="uye-pasif" data-member="Ayşe Yıldız">Devre Dışı Bırak<span class="sr-only">: Ayşe Yıldız</span></button></td>
+              </tr>
+              <tr data-filter-item data-role="yonetici">
+                <th scope="row">Selin Arslan</th>
+                <td data-label="E-posta">selin.arslan@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-6">Selin Arslan için rol</label>
+                  <select class="select select-sm" id="rol-6" data-toast-change="Selin Arslan kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option selected>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">Öğrenci İşleri Daire Başkanlığı</td>
+                <td data-label="Talepler" class="num">0</td>
+                <td data-label="Katılım">01.01.2024</td>
+                <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Aktif</span></td>
+                <td class="actions"><span class="text-sm text-muted">Bu sizsiniz</span></td>
+              </tr>
+              <tr data-filter-item data-role="ogrenci">
+                <th scope="row">Burak Koç</th>
+                <td data-label="E-posta">burak.koc@samsun.edu.tr</td>
+                <td data-label="Rol">
+                  <label class="sr-only" for="rol-7">Burak Koç için rol</label>
+                  <select class="select select-sm" id="rol-7" data-toast-change="Burak Koç kullanıcısının rolü “{deger}” olarak güncellendi.">
+                    <option selected>Öğrenci</option><option>Akademik Personel</option><option>İdari Personel</option><option>Yönetici</option>
+                  </select>
+                </td>
+                <td data-label="Departman">İnşaat Mühendisliği</td>
+                <td data-label="Talepler" class="num">4</td>
+                <td data-label="Katılım">08.09.2024</td>
+                <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M15 9L9 15M9 9L15 15"/></svg>Pasif</span></td>
+                <td class="actions"><a class="btn btn-secondary btn-sm" href="uyeler.html?mesaj=aktif">Yeniden Aktifleştir<span class="sr-only">: Burak Koç</span></a></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty" data-filter-empty hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 8C13 10.20 11.20 12 9 12C6.79 12 5 10.20 5 8C5 5.79 6.79 4 9 4C11.20 4 13 5.79 13 8Z"/><path d="M2 21C2 19.14 2.73 17.36 4.05 16.05C5.36 14.73 7.14 14 9 14C10.85 14 12.63 14.73 13.94 16.05C15.26 17.36 16 19.14 16 21"/><path d="M16 4.13C16.86 4.35 17.62 4.85 18.16 5.55C18.71 6.25 19.00 7.11 19.00 8.00C19.00 8.89 18.71 9.75 18.16 10.45C17.62 11.15 16.86 11.65 16 11.88M22 21C21.99 19.67 21.62 18.37 20.91 17.26C20.20 16.14 19.19 15.24 18 14.68"/></svg><h3 class="h4">Üye bulunamadı</h3><p>Arama ifadesini veya rol filtresini değiştirin.</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Hızlı gezinme">
+    <a href="panel.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5L12 3L21 10.5"/><path d="M5 9.5V21H19V9.5"/><path d="M9.5 21V15H14.5V21"/></svg><span>Panel</span></a>
+    <a href="talepler.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12H16L14 15H10L8 12H2"/><path d="M5.45 5.11L2 12V18C2 18.53 2.21 19.03 2.58 19.41C2.96 19.78 3.46 20 4 20H20C20.53 20 21.03 19.78 21.41 19.41C21.78 19.03 22 18.53 22 18V12L18.55 5.11C18.38 4.77 18.12 4.49 17.81 4.30C17.49 4.10 17.13 4.00 16.76 4H7.24C6.86 4.00 6.50 4.10 6.18 4.30C5.87 4.49 5.61 4.77 5.45 5.11Z"/></svg><span>Talepler</span></a>
+    <a href="uyeler.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 8C13 10.20 11.20 12 9 12C6.79 12 5 10.20 5 8C5 5.79 6.79 4 9 4C11.20 4 13 5.79 13 8Z"/><path d="M2 21C2 19.14 2.73 17.36 4.05 16.05C5.36 14.73 7.14 14 9 14C10.85 14 12.63 14.73 13.94 16.05C15.26 17.36 16 19.14 16 21"/><path d="M16 4.13C16.86 4.35 17.62 4.85 18.16 5.55C18.71 6.25 19.00 7.11 19.00 8.00C19.00 8.89 18.71 9.75 18.16 10.45C17.62 11.15 16.86 11.65 16 11.88M22 21C21.99 19.67 21.62 18.37 20.91 17.26C20.20 16.14 19.19 15.24 18 14.68"/></svg><span>Üyeler</span></a>
+    <a href="kategoriler.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.59 13.41L13.42 20.58C13.23 20.76 13.01 20.91 12.77 21.01C12.52 21.11 12.26 21.16 12.00 21.16C11.74 21.16 11.48 21.11 11.23 21.01C10.99 20.91 10.77 20.76 10.59 20.58L2 12V2H12L20.59 10.59C20.96 10.96 21.17 11.47 21.17 12C21.17 12.52 20.96 13.03 20.59 13.41Z"/><path d="M7 7H7.01"/></svg><span>Kategoriler</span></a>
+  </nav>
+
+  <dialog class="dialog" id="uye-pasif" aria-labelledby="uye-pasif-baslik" aria-describedby="uye-pasif-metin">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <span class="dialog-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 11H19C20.10 11 21 11.89 21 13V20C21 21.10 20.10 22 19 22H5C3.89 22 3 21.10 3 20V13C3 11.89 3.89 11 5 11Z"/><path d="M7 11V7C7 5.67 7.52 4.40 8.46 3.46C9.40 2.52 10.67 2 12 2C13.32 2 14.59 2.52 15.53 3.46C16.47 4.40 17 5.67 17 7V11"/></svg></span>
+        <h2 id="uye-pasif-baslik">Bu hesabı devre dışı bırakmak istiyor musunuz?</h2>
+      </div>
+      <p id="uye-pasif-metin" class="text-secondary">Kullanıcı artık giriş yapamayacak. Talep geçmişi denetim amacıyla saklanır.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-neutral" data-dialog-close autofocus>Vazgeç</button>
+        <a class="btn btn-danger" href="uyeler.html?mesaj=pasif">Devre Dışı Bırak</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="dialog drawer" id="erisilebilirlik-ayarlari" aria-labelledby="a11y-baslik">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="a11y-baslik">Erişilebilirlik ayarları</h2>
+        <button type="button" class="icon-btn" data-dialog-close aria-label="Kapat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg></button>
+      </div>
+      <p class="text-sm text-secondary">Tercihler bu cihazda saklanır ve tüm sayfalara uygulanır.</p>
+      <div class="stack-lg">
+          <fieldset class="fieldset">
+            <legend class="label">Yazı boyutu</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-textSize" value="100" data-pref="textSize"> %100</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="125" data-pref="textSize"> %125</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="150" data-pref="textSize"> %150</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="200" data-pref="textSize"> %200</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.4 Metni yeniden boyutlandırma</p>
+          <fieldset class="fieldset">
+            <legend class="label">Tema</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-theme" value="" data-pref="theme"> Sistem</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="light" data-pref="theme"> Açık</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="dark" data-pref="theme"> Koyu</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="contrast" data-pref="theme"> Yüksek kontrast</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.3 / 1.4.6 Kontrast</p>
+          <fieldset class="fieldset">
+            <legend class="label">Satır aralığı</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-spacing" value="normal" data-pref="spacing"> Normal</label>
+              <label class="choice"><input type="radio" name="a11y-spacing" value="wide" data-pref="spacing"> Geniş</label>
+              <label class="choice"><input type="radio" name="a11y-spacing" value="wider" data-pref="spacing"> Çok geniş</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.12 Metin aralığı</p>
+          <fieldset class="fieldset">
+            <legend class="label">Diğer tercihler</legend>
+            <div class="choice-group vertical">
+            <label class="choice"><input type="checkbox" value="reduce" data-pref="motion"> Hareketi azalt (animasyonları kapat)</label>
+            <label class="choice"><input type="checkbox" value="readable" data-pref="font"> Okunabilir yazı tipi (disleksi dostu)</label>
+            <label class="choice"><input type="checkbox" value="underline" data-pref="links"> Bağlantıları altı çizili göster</label>
+            <label class="choice"><input type="checkbox" value="strong" data-pref="focus"> Büyük ve kalın odak göstergesi</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 2.3.3 Etkileşimden kaynaklı animasyon · 1.4.1 Rengin kullanımı · 2.4.13 Odak görünümü</p>
+      </div>
+      <div class="dialog-actions">
+        <a class="btn btn-ghost" href="../erisilebilirlik.html">Erişilebilirlik beyanı</a>
+        <button type="button" class="btn btn-secondary" data-pref-reset>Varsayılana dön</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

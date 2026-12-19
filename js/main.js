@@ -336,7 +336,33 @@
     return lab ? lab.textContent.replace("*", "").replace("(isteğe bağlı)", "").trim() : input.name;
   }
 
+  /* "En az bir tanesi seçilmeli" onay kutusu grubu: <fieldset data-require-one id="..."> */
+  function validateGroup(grp) {
+    var boxes = $$('input[type="checkbox"]', grp);
+    var msg = boxes.some(function (b) { return b.checked; }) ? "" :
+      (grp.getAttribute("data-msg-required") || "En az bir seçenek belirleyin.");
+    var errId = grp.id + "-hata";
+    var err = document.getElementById(errId);
+    if (!err) {
+      err = document.createElement("p");
+      err.className = "error";
+      err.id = errId;
+      grp.appendChild(err);
+    }
+    boxes.forEach(function (b) {
+      var desc = (b.getAttribute("aria-describedby") || "").split(" ").filter(function (d) { return d && d !== errId; });
+      if (msg) { b.setAttribute("aria-invalid", "true"); desc.push(errId); } else { b.removeAttribute("aria-invalid"); }
+      if (desc.length) b.setAttribute("aria-describedby", desc.join(" ")); else b.removeAttribute("aria-describedby");
+    });
+    grp.classList.toggle("has-error", !!msg);
+    err.innerHTML = msg ? icon("x-circle", "icon-sm") + "<span></span>" : "";
+    if (msg) $("span", err).textContent = msg;
+    return msg;
+  }
+
   function validateInput(input) {
+    var grp = input.type === "checkbox" && input.closest("[data-require-one]");
+    if (grp) return validateGroup(grp);
     var v = (input.value || "").trim();
     var msg = "";
 
@@ -430,9 +456,11 @@
       var errors = [];
       var seenRadio = {};
       fields().forEach(function (el) {
-        if (el.type === "radio") {
-          if (seenRadio[el.name]) return;
-          seenRadio[el.name] = true;
+        var grp = el.type === "checkbox" && el.closest("[data-require-one]");
+        var key = grp ? "grp:" + grp.id : (el.type === "radio" ? el.name : "");
+        if (key) {
+          if (seenRadio[key]) return;
+          seenRadio[key] = true;
         }
         var msg = validateInput(el);
         if (msg) errors.push({ el: el, msg: msg });
@@ -755,6 +783,70 @@
       var dlg = b.closest("dialog");
       if (dlg) dlg.close();
     });
+  });
+
+  /* Satır içi seçim değişikliği için örnek geri bildirim (ör. üye rolü) */
+  $$("select[data-toast-change]").forEach(function (sel) {
+    sel.addEventListener("change", function () {
+      toast(sel.getAttribute("data-toast-change").replace("{deger}", sel.options[sel.selectedIndex].text));
+    });
+  });
+
+  /* Kategori form şeması düzenleyicisi: alan ekle / kaldır
+     [data-schema-add] düğmesi <template data-schema-template> içeriğini
+     [data-schema-list] listesinin sonuna ekler. */
+  $$("[data-schema-editor]").forEach(function (ed) {
+    var list = $("[data-schema-list]", ed);
+    var tpl = $("template[data-schema-template]", ed);
+    var empty = $("[data-schema-empty]", ed);
+    var counter = 0;
+    function sync() {
+      var n = $$(".schema-field", list).length;
+      if (empty) empty.hidden = n > 0;
+      $$(".schema-field", list).forEach(function (f, i) {
+        var t = $(".schema-index", f);
+        if (t) t.textContent = String(i + 1);
+      });
+    }
+    function bindRemove(f) {
+      var b = $("[data-schema-remove]", f);
+      if (!b) return;
+      b.addEventListener("click", function () {
+        var name = ($("input[type=text]", f) || {}).value || "Alan";
+        var next = f.nextElementSibling || f.previousElementSibling;
+        f.remove();
+        sync();
+        announce(name + " kaldırıldı.");
+        var target = next ? $("input, select, button", next) : $("[data-schema-add]", ed);
+        if (target) target.focus();
+      });
+    }
+    $$(".schema-field", list).forEach(bindRemove);
+    /* Seçenekler kutusu yalnız "Açılır Seçim" ve "Tekil Seçim" tiplerinde gösterilir */
+    list.addEventListener("change", function (e) {
+      if (e.target.tagName !== "SELECT") return;
+      var opts = $(".schema-options", e.target.closest(".schema-field"));
+      if (opts) opts.hidden = !/Seçim/.test(e.target.value);
+    });
+    var add = $("[data-schema-add]", ed);
+    if (add && tpl) {
+      add.addEventListener("click", function () {
+        counter++;
+        var uid = "yeni-" + Date.now() + "-" + counter;
+        var frag = tpl.content.cloneNode(true);
+        $$("[id]", frag).forEach(function (el) { el.id = el.id.replace("__ID__", uid); });
+        $$("[for]", frag).forEach(function (el) { el.setAttribute("for", el.getAttribute("for").replace("__ID__", uid)); });
+        $$("[aria-describedby]", frag).forEach(function (el) { el.setAttribute("aria-describedby", el.getAttribute("aria-describedby").replace(/__ID__/g, uid)); });
+        var f = $(".schema-field", frag);
+        list.appendChild(frag);
+        bindRemove(f);
+        sync();
+        var first = $("input", f);
+        if (first) first.focus();
+        announce("Yeni alan eklendi.");
+      });
+    }
+    sync();
   });
 
   /* Alt + 1: içeriğe atla (Erişilebilirlik beyanındaki kısayol) */
