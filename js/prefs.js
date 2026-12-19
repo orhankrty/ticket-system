@@ -41,4 +41,15 @@
     }
   });
   root.classList.add("js");
+
+  /* Kurumsal açılış ekranı (preloader): oturum başına bir kez, toplam 2,7 sn.
+     Hareketi azalt tercihinde gösterilmez. ?acilis ile gösterim için zorla açılabilir. */
+  try {
+    var reduce = prefs.motion === "reduce" ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var forced = /[?&]acilis(=|&|$)/.test(window.location.search);
+    if (forced || (!reduce && !sessionStorage.getItem("samu.preloaded"))) {
+      root.classList.add("is-preloading");
+    }
+  } catch (e) { /* sessionStorage kapalıysa açılış ekranı gösterilmez */ }
 })();

@@ -852,6 +852,33 @@
     sync();
   });
 
+  /* ------------------------------------------------------------------
+   * Açılış ekranı (preloader): sayfa açılışından itibaren 2,4 sn görünür,
+   * 0,3 sn'de solar (toplam 2,7 sn). Herhangi bir tuş veya tıklama atlar.
+   * Oturum başına bir kez gösterilir (sessionStorage "samu.preloaded").
+   * ------------------------------------------------------------------ */
+  (function preloader() {
+    var root = document.documentElement;
+    var el = document.getElementById("preloader");
+    if (!el) return;
+    if (!root.classList.contains("is-preloading")) { el.parentNode.removeChild(el); return; }
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      try { sessionStorage.setItem("samu.preloaded", "1"); } catch (e) { /* yok say */ }
+      el.classList.add("is-leaving");
+      window.setTimeout(function () {
+        root.classList.remove("is-preloading");
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 300);
+    }
+    var elapsed = window.performance && performance.now ? performance.now() : 0;
+    window.setTimeout(finish, Math.max(0, 2400 - elapsed));
+    document.addEventListener("keydown", finish, { once: true });
+    el.addEventListener("click", finish);
+  })();
+
   /* Yazdır düğmesi: [data-print] (talep detayında baskı görünümü) */
   $$("[data-print]").forEach(function (b) {
     b.addEventListener("click", function () { window.print(); });
