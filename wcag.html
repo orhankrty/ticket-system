@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WCAG 2.2 Uyum Raporu · SAMÜ Talep</title>
+  <meta name="description" content="Talep Yönetim Sistemi için WCAG 2.2 başarı ölçütleri, kontrast ölçümleri ve ARIA desenleri.">
+  <meta name="theme-color" content="#b3262e">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/prefs.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="public">
+  <a class="skip-link" href="#icerik">İçeriğe atla</a>
+  <header class="public-header">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="" width="40" height="40">
+      <span><span class="brand-name">Samsun Üniversitesi</span><span class="brand-sub">Talep Yönetim Sistemi</span></span>
+    </a>
+    <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Koyu tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 3V21C14.38 21 16.67 20.05 18.36 18.36C20.05 16.67 21 14.38 21 12C21 9.61 20.05 7.32 18.36 5.63C16.67 3.94 14.38 3 12 3Z" fill="currentColor"/></svg></button>
+          <button type="button" class="icon-btn" data-dialog-open="erisilebilirlik-ayarlari" aria-label="Erişilebilirlik ayarları"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg></button>
+  </header>
+  <main class="public-main wide" id="icerik">
+    <nav class="breadcrumb" aria-label="Konum"><ol><li><a href="index.html">Giriş</a></li><li><span aria-current="page">WCAG 2.2 Uyum Raporu</span></li></ol></nav>
+    <div class="page-header">
+      <div>
+        <h1>WCAG 2.2 Uyum Raporu</h1>
+        <p>Referans: W3C Web Accessibility Initiative — <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" lang="en">w3.org/WAI/standards-guidelines/wcag</a>. WCAG 2.2 en güncel sürümdür ve ISO/IEC 40500:2025 ile aynıdır; 2.2’ye uyan içerik 2.1 ve 2.0’a da uyar. Bu projenin hedefi: <strong>WCAG 2.2 Düzey AA</strong> (uygun yerlerde AAA).</p>
+      </div>
+    </div>
+    <nav class="card toc" aria-label="Rapor bölümleri">
+      <h2 class="h4">Bu sayfada</h2>
+      <ol>
+        <li><a href="#genel">Genel bakış</a></li>
+        <li><a href="#yeni">WCAG 2.2 ile gelen ölçütler</a></li>
+        <li><a href="#olcutler">Tüm başarı ölçütleri</a></li>
+        <li><a href="#kontrast">Kontrast ölçümleri</a></li>
+        <li><a href="#aria">Bileşen ve ARIA desenleri</a></li>
+        <li><a href="#test">Test kontrol listesi</a></li>
+      </ol>
+    </nav>
+
+    <section class="stack" id="genel" aria-labelledby="genel-baslik">
+      <h2 id="genel-baslik">Genel bakış</h2>
+      <div class="grid-4">
+        <div class="card stat"><p class="stat-value">86</p><p class="stat-sub">Geçerli başarı ölçütü (A 31 · AA 24 · AAA 31)</p></div>
+        <div class="card stat"><p class="stat-value">62</p><p class="stat-sub">Karşılanan</p></div>
+        <div class="card stat"><p class="stat-value">11</p><p class="stat-sub">Kısmen karşılanan (çoğu AAA veya sunucuya bağlı)</p></div>
+        <div class="card stat"><p class="stat-value">13</p><p class="stat-sub">Uygulanamaz (ses/video yok)</p></div>
+      </div>
+      <div class="grid-3">
+        <div class="card stack-sm"><h3 class="h4"><span class="level level-a">A</span> Düzey A</h3><p class="text-sm text-secondary">En temel gereksinimler. Karşılanmazsa bazı kullanıcılar içeriğe hiç erişemez.</p></div>
+        <div class="card stack-sm"><h3 class="h4"><span class="level level-aa">AA</span> Düzey AA</h3><p class="text-sm text-secondary">Yaygın kabul gören hedef (EN 301 549, Avrupa Erişilebilirlik Yasası). Bu projenin hedefi. A ve AA düzeyinde yalnız sunucu oturumuna bağlı iki ölçüt (2.2.1, 3.3.7) kısmen karşılanır.</p></div>
+        <div class="card stack-sm"><h3 class="h4"><span class="level level-aaa">AAA</span> Düzey AAA</h3><p class="text-sm text-secondary">En yüksek düzey; tüm içerik için zorunlu tutulmaz. Uygulanabilir olanlar ayrıca karşılanır.</p></div>
+      </div>
+    </section>
+
+    <section class="card stack" id="yeni" aria-labelledby="yeni-baslik">
+      <h2 id="yeni-baslik">WCAG 2.2 ile gelen 9 ölçüt</h2>
+      <p class="text-secondary">WCAG 2.2 (5 Ekim 2023) dokuz yeni ölçüt ekledi ve 4.1.1 Ayrıştırma ölçütünü kaldırdı. Projedeki karşılıkları aşağıdaki tabloda “2.2 ile yeni” etiketiyle işaretlidir.</p>
+      <ul class="new-list">
+        <li><a href="#olcutler"><span class="text-strong">2.4.11</span> Odak gizlenmez (minimum)</a> <span class="level level-aa">AA</span></li>
+        <li><a href="#olcutler"><span class="text-strong">2.4.12</span> Odak gizlenmez (gelişmiş)</a> <span class="level level-aaa">AAA</span></li>
+        <li><a href="#olcutler"><span class="text-strong">2.4.13</span> Odak görünümü</a> <span class="level level-aaa">AAA</span></li>
+        <li><a href="#olcutler"><span class="text-strong">2.5.7</span> Sürükleme hareketleri</a> <span class="level level-aa">AA</span></li>
+        <li><a href="#olcutler"><span class="text-strong">2.5.8</span> Hedef boyutu (minimum)</a> <span class="level level-aa">AA</span></li>
+        <li><a href="#olcutler"><span class="text-strong">3.2.6</span> Tutarlı yardım</a> <span class="level level-a">A</span></li>
+        <li><a href="#olcutler"><span class="text-strong">3.3.7</span> Tekrarlı giriş</a> <span class="level level-a">A</span></li>
+        <li><a href="#olcutler"><span class="text-strong">3.3.8</span> Erişilebilir kimlik doğrulama (minimum)</a> <span class="level level-aa">AA</span></li>
+        <li><a href="#olcutler"><span class="text-strong">3.3.9</span> Erişilebilir kimlik doğrulama (gelişmiş)</a> <span class="level level-aaa">AAA</span></li>
+      </ul>
+    </section>
+
+    <section class="stack" id="olcutler" aria-labelledby="olcut-baslik" data-filter-scope>
+      <h2 id="olcut-baslik">Tüm başarı ölçütleri</h2>
+      <p class="text-secondary">Kaynak: <a href="https://www.w3.org/WAI/WCAG22/quickref/" lang="en">How to Meet WCAG 2.2 (Quick Reference)</a>. 4 ilke · 13 yönerge · 86 ölçüt (+ kaldırılan 4.1.1).</p>
+      <form class="filter-bar card" role="search" aria-label="Ölçütleri filtrele">
+        <div class="field">
+          <label class="label" for="olcut-ara">Ara</label>
+          <div class="input-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11C18 14.86 14.86 18 11 18C7.13 18 4 14.86 4 11C4 7.13 7.13 4 11 4C14.86 4 18 7.13 18 11Z"/><path d="M21 21L16.7 16.7"/></svg><input class="input" type="search" id="olcut-ara" placeholder="Ölçüt no veya ad…" data-filter="text"></div>
+        </div>
+        <div class="field">
+              <label class="label" for="olcut-duzey">Düzey</label>
+              <select class="select" id="olcut-duzey" name="olcut-duzey" data-filter="level">
+                <option value="all">Tüm düzeyler</option>
+                <option value="A">A</option>
+                <option value="AA">AA</option>
+                <option value="AAA">AAA</option>
+              </select>
+
+            </div>
+        <div class="field">
+              <label class="label" for="olcut-durum">Durum</label>
+              <select class="select" id="olcut-durum" name="olcut-durum" data-filter="status">
+                <option value="all">Tüm durumlar</option>
+                <option value="ok">Karşılanır</option>
+                <option value="partial">Kısmen</option>
+                <option value="na">Uygulanamaz</option>
+                <option value="removed">Kaldırıldı</option>
+              </select>
+
+            </div>
+        <p class="text-sm text-secondary filter-count" aria-live="polite"><span data-filter-count>87</span> ölçüt listeleniyor.</p>
+      </form>
+        <section class="card stack" aria-labelledby="ilke-1">
+          <div>
+            <h3 class="h3" id="ilke-1">İlke 1 · Algılanabilir</h3>
+            <p class="text-sm text-secondary">Bilgi ve arayüz, kullanıcıların algılayabileceği biçimde sunulmalı.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="table table-responsive wcag-table">
+              <caption class="sr-only">İlke 1 · Algılanabilir başarı ölçütleri</caption>
+              <thead><tr><th scope="col">Başarı ölçütü</th><th scope="col">Düzey</th><th scope="col">Bu projedeki uygulama</th><th scope="col">Durum</th></tr></thead>
+              <tbody>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">1.1 · Metin alternatifleri</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.1.1</span> Metin dışı içerik</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Logo için alt metin; süs simgeleri aria-hidden. Durum rozetlerinde simge + metin.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">1.2 · Zamana bağlı medya</th></tr><tr data-filter-item data-level="A" data-status="na">
+                  <th scope="row"><span class="text-strong">1.2.1</span> Yalnız ses ve yalnız video (kayıtlı)</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Sistemde ses veya video içeriği yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="na">
+                  <th scope="row"><span class="text-strong">1.2.2</span> Altyazılar (kayıtlı)</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Sistemde ses veya video içeriği yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="na">
+                  <th scope="row"><span class="text-strong">1.2.3</span> Sesli betimleme veya medya alternatifi (kayıtlı)</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Sistemde ses veya video içeriği yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="na">
+                  <th scope="row"><span class="text-strong">1.2.4</span> Altyazılar (canlı)</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Canlı yayın yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="na">
+                  <th scope="row"><span class="text-strong">1.2.5</span> Sesli betimleme (kayıtlı)</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Sistemde ses veya video içeriği yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="na">
+                  <th scope="row"><span class="text-strong">1.2.6</span> İşaret dili (kayıtlı)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Sistemde ses veya video içeriği yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="na">
+                  <th scope="row"><span class="text-strong">1.2.7</span> Genişletilmiş sesli betimleme (kayıtlı)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Sistemde ses veya video içeriği yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="na">
+                  <th scope="row"><span class="text-strong">1.2.8</span> Medya alternatifi (kayıtlı)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Sistemde ses veya video içeriği yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="na">
+                  <th scope="row"><span class="text-strong">1.2.9</span> Yalnız ses (canlı)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Canlı ses yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">1.3 · Uyarlanabilir</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.3.1</span> Bilgi ve ilişkiler</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Başlık hiyerarşisi, label–alan bağı, tablo başlıkları (th scope), fieldset/legend, liste yapıları.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.3.2</span> Anlamlı sıra</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">DOM sırası görsel sırayla aynı: menü → üst çubuk → içerik; iki sütunda önce ana içerik.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.3.3</span> Duyusal özellikler</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Talimatlar yalnız konum veya renkle verilmez; bölüm adları kullanılır.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.3.4</span> Yönlendirme</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Dikey ve yatay ekranda çalışır; ekran yönü kilitlenmez.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.3.5</span> Giriş amacını belirleme</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">autocomplete: name, given-name, family-name, email, tel, organization-title, current-password, new-password.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="partial">
+                  <th scope="row"><span class="text-strong">1.3.6</span> Amacı belirleme</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Landmark bölgeleri ve ARIA rolleri; simgeler her zaman metinle birlikte.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">1.4 · Ayırt edilebilir</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.4.1</span> Rengin kullanımı</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Durumlar simge + metin; bağlantılar altı çizili; hata alanlarında simge ve mesaj.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="na">
+                  <th scope="row"><span class="text-strong">1.4.2</span> Ses denetimi</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Otomatik ses yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.4.3</span> Kontrast (minimum)</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Tüm metin çiftleri en az 4.5:1 (aşağıdaki kontrast tablosu, üç tema).</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.4.4</span> Metni yeniden boyutlandırma</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">rem tabanlı tipografi; ayarlarda %100–%200 yazı boyutu; %200 yakınlaştırmada içerik kaybolmaz.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.4.5</span> Metin görüntüleri</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Metin görsel olarak verilmez (logo hariç).</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="partial">
+                  <th scope="row"><span class="text-strong">1.4.6</span> Kontrast (gelişmiş)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Yüksek kontrast temasında tüm çiftler 7:1 üzeri; varsayılan temada çiftlerin çoğu AAA.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="na">
+                  <th scope="row"><span class="text-strong">1.4.7</span> Düşük veya hiç arka plan sesi</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Ses yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="partial">
+                  <th scope="row"><span class="text-strong">1.4.8</span> Görsel sunum</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Satır uzunluğu sınırlı, sola hizalı metin, satır aralığı ayarı, tema seçimi; özel renk seçimi yok.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.4.9</span> Metin görüntüleri (istisnasız)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Logo dışında metin görüntüsü yok.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.4.10</span> Yeniden akış</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">320 px genişlikte yatay kaydırma olmadan tek sütun; tablolar mobilde kart listesine döner.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.4.11</span> Metin dışı kontrast</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Alan kenarlığı, odak halkası ve onay kutusu en az 3:1.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.4.12</span> Metin aralığı</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Satır yüksekliği 1.5, paragraf 2×, harf 0.12, sözcük 0.16 uygulandığında taşma yok; ayarlarda geniş aralık.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">1.4.13</span> Üzerine gelince veya odakta içerik</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Açılır menüler Esc ile kapanır, üzerine gelinebilir ve kendiliğinden kaybolmaz.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card stack" aria-labelledby="ilke-2">
+          <div>
+            <h3 class="h3" id="ilke-2">İlke 2 · Kullanılabilir</h3>
+            <p class="text-sm text-secondary">Arayüz bileşenleri ve gezinme kullanılabilir olmalı.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="table table-responsive wcag-table">
+              <caption class="sr-only">İlke 2 · Kullanılabilir başarı ölçütleri</caption>
+              <thead><tr><th scope="col">Başarı ölçütü</th><th scope="col">Düzey</th><th scope="col">Bu projedeki uygulama</th><th scope="col">Durum</th></tr></thead>
+              <tbody>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">2.1 · Klavye ile erişilebilir</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.1.1</span> Klavye</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Menü, formlar, tablo bağlantıları, pencereler, sekmeler, akordeon ve dosya seçimi klavyeyle çalışır.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.1.2</span> Klavye tuzağı yok</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Pencerelerdeki odak döngüsü Esc ve kapat düğmesiyle sonlanır.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.1.3</span> Klavye (istisnasız)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Sürükleme dahil hiçbir işlev yalnız fareye bağlı değil.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.1.4</span> Karakter tuşu kısayolları</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">“/” kısayolu yazı alanlarında çalışmaz ve erişilebilirlik ayarlarından kapatılabilir.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">2.2 · Yeterli zaman</th></tr><tr data-filter-item data-level="A" data-status="partial">
+                  <th scope="row"><span class="text-strong">2.2.1</span> Ayarlanabilir zamanlama</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Oturum 120 dk (sunucu kuralı). Süre dolmadan uyarı ve uzatma, sunucu tarafıyla birlikte eklenecek.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.2.2</span> Duraklat, durdur, gizle</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Kayan veya yanıp sönen içerik yok; iskelet animasyonu hareketi azalt ile durur.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="partial">
+                  <th scope="row"><span class="text-strong">2.2.3</span> Zamanlama yok</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Form doldurmada süre sınırı yok; yalnız oturum süresi var.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.2.4</span> Kesintiler</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Bildirimler sayfa içinde; açılır pencereyle kesinti yok.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="partial">
+                  <th scope="row"><span class="text-strong">2.2.5</span> Yeniden kimlik doğrulama</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Oturum sonrası taslak saklama sunucu tarafıyla birlikte eklenecek.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.2.6</span> Zaman aşımları</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Oturum süresi Profil ekranında ve oturum bitti ekranında açıkça belirtilir.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">2.3 · Nöbetler ve fiziksel tepkiler</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.3.1</span> Üç parlama veya eşik altı</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Parlayan içerik yok.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.3.2</span> Üç parlama</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Parlayan içerik yok.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.3.3</span> Etkileşimden kaynaklı animasyon</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Hareketi azalt ayarı ve prefers-reduced-motion ile geçişler kapanır.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">2.4 · Gezinilebilir</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.1</span> Blokları atlama</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">“İçeriğe atla” bağlantısı ve landmark bölgeleri.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.2</span> Sayfa başlığı</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">“Sayfa · SAMÜ Talep” biçiminde benzersiz başlıklar.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.3</span> Odak sırası</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Odak sırası görsel sırayı izler; pencere açılınca içine, kapanınca tetikleyiciye döner.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.4</span> Bağlantı amacı (bağlamda)</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">“İncele” bağlantıları gizli metinle talep konusunu içerir.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.5</span> Birden çok yol</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Menü, konum çubuğu, arama ve bildirimlerden aynı talebe ulaşılır.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.6</span> Başlıklar ve etiketler</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Her bölüm başlıklı; etiketler açıklayıcı.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.7</span> Görünür odak</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Tüm etkileşimli öğelerde görünür odak halkası.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.8</span> Konum</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Konum çubuğu ve etkin menü öğesi (aria-current).</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.9</span> Bağlantı amacı (yalnız bağlantı)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Gizli ek metinle bağlantı adları tek başına anlamlı.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.10</span> Bölüm başlıkları</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Kartlar ve formlar başlıklarla bölümlenir.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.11</span> Odak gizlenmez (minimum) <span class="badge badge-brand">2.2 ile yeni</span></th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Yapışkan üst çubuk odaklı öğeyi örtmez (scroll-padding-top).</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.12</span> Odak gizlenmez (gelişmiş) <span class="badge badge-brand">2.2 ile yeni</span></th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Odaklı öğenin hiçbir kısmı örtülmez; menüler odaklı öğenin altında açılır.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.4.13</span> Odak görünümü <span class="badge badge-brand">2.2 ile yeni</span></th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">2 px kesintisiz halka + 2 px boşluk, en az 3:1; ayarlardan kalın odak.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">2.5 · Giriş yöntemleri</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.5.1</span> İşaretçi hareketleri</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Çok noktalı veya yol tabanlı hareket yok.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.5.2</span> İşaretçi iptali</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Eylemler bırakmada (click) tetiklenir.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.5.3</span> Ad içinde etiket</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Erişilebilir ad görünür etiketle başlar (“Talebi Gönder”).</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="na">
+                  <th scope="row"><span class="text-strong">2.5.4</span> Hareketle çalıştırma</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Cihaz hareketiyle çalışan işlev yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="partial">
+                  <th scope="row"><span class="text-strong">2.5.5</span> Hedef boyutu (gelişmiş)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Düğmeler 44 px; satır içi bağlantılar ve küçük düğmeler istisna.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.5.6</span> Eşzamanlı giriş mekanizmaları</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Dokunma, fare ve klavye birlikte kullanılabilir.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.5.7</span> Sürükleme hareketleri <span class="badge badge-brand">2.2 ile yeni</span></th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Dosya yüklemede sürükle-bırak yanında “bilgisayardan seç” her zaman var.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">2.5.8</span> Hedef boyutu (minimum) <span class="badge badge-brand">2.2 ile yeni</span></th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Tüm hedefler en az 24×24 px veya yeterli boşluklu.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card stack" aria-labelledby="ilke-3">
+          <div>
+            <h3 class="h3" id="ilke-3">İlke 3 · Anlaşılabilir</h3>
+            <p class="text-sm text-secondary">Bilgi ve arayüzün işleyişi anlaşılır olmalı.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="table table-responsive wcag-table">
+              <caption class="sr-only">İlke 3 · Anlaşılabilir başarı ölçütleri</caption>
+              <thead><tr><th scope="col">Başarı ölçütü</th><th scope="col">Düzey</th><th scope="col">Bu projedeki uygulama</th><th scope="col">Durum</th></tr></thead>
+              <tbody>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">3.1 · Okunabilir</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.1.1</span> Sayfanın dili</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">html lang=&quot;tr&quot;.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.1.2</span> Bölümlerin dili</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">İngilizce bağlantı metinleri lang=&quot;en&quot; ile işaretlenir; “eduroam” gibi özel adlar istisnadır.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="partial">
+                  <th scope="row"><span class="text-strong">3.1.3</span> Olağandışı sözcükler</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Yardım &amp; SSS’de durum sözlüğü.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="partial">
+                  <th scope="row"><span class="text-strong">3.1.4</span> Kısaltmalar</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Kısaltmalar (BAP, PDR, LMS, ÇAP) kategori adlarında açık hâliyle birlikte verilir.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="partial">
+                  <th scope="row"><span class="text-strong">3.1.5</span> Okuma düzeyi</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Kısa, sade cümleler; teknik terimler açıklanır.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="na">
+                  <th scope="row"><span class="text-strong">3.1.6</span> Telaffuz</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Telaffuza bağlı anlam yok.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Uygulanamaz</span></td>
+                </tr>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">3.2 · Öngörülebilir</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.2.1</span> Odakta</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Odak bağlam değiştirmez.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.2.2</span> Girişte</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Kategori seçimi formu göndermez; yalnız alanları günceller ve ekran okuyucuya duyurur.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.2.3</span> Tutarlı gezinme</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Menü her sayfada aynı sırada.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.2.4</span> Tutarlı tanımlama</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Aynı işlev her yerde aynı ad ve simgeyle (“İncele”, “Talebi Geri Çek / İptal Et”).</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.2.5</span> İstek üzerine değişiklik</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Yeni pencere açılmaz; bağlam yalnız kullanıcı eylemiyle değişir.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.2.6</span> Tutarlı yardım <span class="badge badge-brand">2.2 ile yeni</span></th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Yardım &amp; SSS ve Erişilebilirlik her sayfada aynı yerde (menü / alt bilgi).</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">3.3 · Giriş yardımı</th></tr><tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.3.1</span> Hata tanımlama</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Hatalı alan işaretlenir (aria-invalid), metinle açıklanır, özet verilir.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.3.2</span> Etiketler veya talimatlar</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Görünür etiket, zorunlu işareti (*) ve biçim ipuçları (+90, 10 MB).</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.3.3</span> Hata önerisi</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">“Geçersiz veya eksik numara formatı”, “En az bir alan seçmelisiniz.” gibi çözüm öneren mesajlar.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.3.4</span> Hata önleme (yasal, mali, veri)</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Önizleme; iptal, silme ve devre dışı bırakmada onay penceresi.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.3.5</span> Yardım</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Alan ipuçları, SSS ve destek iletişimi.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.3.6</span> Hata önleme (tümü)</th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Kritik eylemlerde onay; talep formunda önizleme.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="partial">
+                  <th scope="row"><span class="text-strong">3.3.7</span> Tekrarlı giriş <span class="badge badge-brand">2.2 ile yeni</span></th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Ad ve soyad oturumdan önceden dolu. Önizlemeden dönüşte verinin korunması sunucu oturumuyla tamamlanır.</td>
+                  <td data-label="Durum"><span class="status status-pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 7V12L15 14"/></svg>Kısmen</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.3.8</span> Erişilebilir kimlik doğrulama (minimum) <span class="badge badge-brand">2.2 ile yeni</span></th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Bilişsel test yok; yapıştırma ve parola yöneticisi serbest; “şifreyi göster” düğmesi.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AAA" data-status="ok">
+                  <th scope="row"><span class="text-strong">3.3.9</span> Erişilebilir kimlik doğrulama (gelişmiş) <span class="badge badge-brand">2.2 ile yeni</span></th>
+                  <td data-label="Düzey"><span class="level level-aaa">AAA</span></td>
+                  <td data-label="Uygulama">Nesne veya görsel tanıma istenmez.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card stack" aria-labelledby="ilke-4">
+          <div>
+            <h3 class="h3" id="ilke-4">İlke 4 · Sağlam</h3>
+            <p class="text-sm text-secondary">İçerik, yardımcı teknolojiler dahil çeşitli kullanıcı aracılarınca güvenilir biçimde yorumlanabilmeli.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="table table-responsive wcag-table">
+              <caption class="sr-only">İlke 4 · Sağlam başarı ölçütleri</caption>
+              <thead><tr><th scope="col">Başarı ölçütü</th><th scope="col">Düzey</th><th scope="col">Bu projedeki uygulama</th><th scope="col">Durum</th></tr></thead>
+              <tbody>
+<tr class="guide-row"><th scope="rowgroup" colspan="5">4.1 · Uyumlu</th></tr><tr data-filter-item data-level="removed" data-status="removed">
+                  <th scope="row"><span class="text-strong">4.1.1</span> Ayrıştırma</th>
+                  <td data-label="Düzey"><span class="level level-x">—</span></td>
+                  <td data-label="Uygulama">WCAG 2.2’de kaldırıldı; yine de geçerli HTML (benzersiz id, doğru iç içe yapı) korunur.</td>
+                  <td data-label="Durum"><span class="status status-cancelled"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg>Kaldırıldı</span></td>
+                </tr>
+<tr data-filter-item data-level="A" data-status="ok">
+                  <th scope="row"><span class="text-strong">4.1.2</span> Ad, rol, değer</th>
+                  <td data-label="Düzey"><span class="level level-a">A</span></td>
+                  <td data-label="Uygulama">Yerel öğeler; özel bileşenlerde aria-expanded, aria-selected, aria-current, aria-pressed.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+<tr data-filter-item data-level="AA" data-status="ok">
+                  <th scope="row"><span class="text-strong">4.1.3</span> Durum mesajları</th>
+                  <td data-label="Düzey"><span class="level level-aa">AA</span></td>
+                  <td data-label="Uygulama">Başarı role=&quot;status&quot;, hata özeti odak + alert, filtre sonuçları aria-live ile duyurulur.</td>
+                  <td data-label="Durum"><span class="status status-completed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M8 12L11 15L16 9"/></svg>Karşılanır</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      <div class="empty card" data-filter-empty hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11C18 14.86 14.86 18 11 18C7.13 18 4 14.86 4 11C4 7.13 7.13 4 11 4C14.86 4 18 7.13 18 11Z"/><path d="M21 21L16.7 16.7"/></svg><h3 class="h4">Ölçüt bulunamadı</h3><p>Arama ifadesini veya filtreleri değiştirin.</p></div>
+    </section>
+
+    <section class="card stack" id="kontrast" aria-labelledby="kontrast-baslik">
+      <h2 id="kontrast-baslik">Kontrast ölçümleri (1.4.3 · 1.4.6 · 1.4.11)</h2>
+      <p class="text-secondary">Değerler <code>css/tokens.css</code> içindeki renk belirteçlerinden WCAG göreli parlaklık formülüyle hesaplanmıştır. Eşikler: normal metin 4.5:1 (AA) / 7:1 (AAA), büyük metin ve arayüz bileşenleri 3:1.</p>
+      <div class="table-wrap">
+        <table class="table table-responsive">
+          <caption class="sr-only">Renk çiftleri ve üç temadaki kontrast oranları</caption>
+          <thead><tr><th scope="col">Çift</th><th scope="col">Açık</th><th scope="col">Koyu</th><th scope="col">Yüksek kontrast</th><th scope="col">Eşik</th></tr></thead>
+          <tbody>
+              <tr>
+                <th scope="row">Ana metin<span class="text-xs text-muted d-block"><code>--color-text-primary</code> / <code>--color-bg-surface</code></span></th>
+                <td data-label="Açık"><span class="text-strong">17.96:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Koyu"><span class="text-strong">13.98:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">21.00:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">İkincil metin<span class="text-xs text-muted d-block"><code>--color-text-secondary</code> / <code>--color-bg-surface</code></span></th>
+                <td data-label="Açık"><span class="text-strong">7.85:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Koyu"><span class="text-strong">8.92:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">17.96:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Soluk metin (açıklama)<span class="text-xs text-muted d-block"><code>--color-text-muted</code> / <code>--color-bg-surface</code></span></th>
+                <td data-label="Açık"><span class="text-strong">5.36:1</span> <span class="text-xs text-muted">AA</span></td><td data-label="Koyu"><span class="text-strong">5.69:1</span> <span class="text-xs text-muted">AA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">14.97:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Soluk metin · zemin<span class="text-xs text-muted d-block"><code>--color-text-muted</code> / <code>--color-bg-canvas</code></span></th>
+                <td data-label="Açık"><span class="text-strong">5.01:1</span> <span class="text-xs text-muted">AA</span></td><td data-label="Koyu"><span class="text-strong">6.83:1</span> <span class="text-xs text-muted">AA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">14.97:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Bağlantı<span class="text-xs text-muted d-block"><code>--color-text-link</code> / <code>--color-bg-surface</code></span></th>
+                <td data-label="Açık"><span class="text-strong">8.56:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Koyu"><span class="text-strong">9.55:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">14.82:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Birincil düğme metni<span class="text-xs text-muted d-block"><code>--color-text-on-brand</code> / <code>--color-bg-brand</code></span></th>
+                <td data-label="Açık"><span class="text-strong">6.49:1</span> <span class="text-xs text-muted">AA</span></td><td data-label="Koyu"><span class="text-strong">4.94:1</span> <span class="text-xs text-muted">AA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">11.11:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Bekliyor rozeti<span class="text-xs text-muted d-block"><code>--color-status-pending-fg</code> / <code>--color-status-pending-bg</code></span></th>
+                <td data-label="Açık"><span class="text-strong">4.84:1</span> <span class="text-xs text-muted">AA</span></td><td data-label="Koyu"><span class="text-strong">11.94:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">8.91:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Onaylandı rozeti<span class="text-xs text-muted d-block"><code>--color-status-success-fg</code> / <code>--color-status-success-bg</code></span></th>
+                <td data-label="Açık"><span class="text-strong">4.76:1</span> <span class="text-xs text-muted">AA</span></td><td data-label="Koyu"><span class="text-strong">11.39:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">9.99:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Bilgi rozeti<span class="text-xs text-muted d-block"><code>--color-status-info-fg</code> / <code>--color-status-info-bg</code></span></th>
+                <td data-label="Açık"><span class="text-strong">6.48:1</span> <span class="text-xs text-muted">AA</span></td><td data-label="Koyu"><span class="text-strong">9.53:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">10.95:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Hata metni<span class="text-xs text-muted d-block"><code>--color-status-danger-fg</code> / <code>--color-bg-surface</code></span></th>
+                <td data-label="Açık"><span class="text-strong">8.56:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Koyu"><span class="text-strong">9.55:1</span> <span class="text-xs text-muted">AAA</span></td><td data-label="Yüksek kontrast"><span class="text-strong">14.82:1</span> <span class="text-xs text-muted">AAA</span></td>
+                <td data-label="Eşik">4.5:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Odak halkası (bileşen)<span class="text-xs text-muted d-block"><code>--color-border-focus</code> / <code>--color-bg-surface</code></span></th>
+                <td data-label="Açık"><span class="text-strong">6.70:1</span> <span class="text-xs text-muted">Geçer</span></td><td data-label="Koyu"><span class="text-strong">8.30:1</span> <span class="text-xs text-muted">Geçer</span></td><td data-label="Yüksek kontrast"><span class="text-strong">10.36:1</span> <span class="text-xs text-muted">Geçer</span></td>
+                <td data-label="Eşik">3:1</td>
+              </tr>
+              <tr>
+                <th scope="row">Alan kenarlığı (bileşen)<span class="text-xs text-muted d-block"><code>--color-border-strong</code> / <code>--color-bg-surface</code></span></th>
+                <td data-label="Açık"><span class="text-strong">5.36:1</span> <span class="text-xs text-muted">Geçer</span></td><td data-label="Koyu"><span class="text-strong">5.69:1</span> <span class="text-xs text-muted">Geçer</span></td><td data-label="Yüksek kontrast"><span class="text-strong">21.00:1</span> <span class="text-xs text-muted">Geçer</span></td>
+                <td data-label="Eşik">3:1</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="help">Durum rozetleri renge ek olarak simge ve metin taşır (1.4.1). Grafiklerdeki çubuklar sayıyla birlikte verilir.</p>
+    </section>
+
+    <section class="card stack" id="aria" aria-labelledby="aria-baslik">
+      <h2 id="aria-baslik">Bileşen ve ARIA desenleri</h2>
+      <p class="text-secondary">W3C ARIA Authoring Practices (APG) desenlerine göre. Önce yerel HTML öğesi; ARIA yalnız gerektiğinde.</p>
+      <dl class="meta">
+            <div><dt>Sayfa iskeleti</dt><dd>&lt;header&gt; üst çubuk · &lt;aside&gt; içinde &lt;nav&gt; kenar menü · &lt;main id=&quot;icerik&quot;&gt; · ilk odak “İçeriğe atla” · lang=&quot;tr&quot; · benzersiz &lt;title&gt;.</dd></div>
+            <div><dt>Kenar menü</dt><dd>Etkin sayfa aria-current=&quot;page&quot;; sayaçlar gizli metinle “2 okunmamış güncelleme” olarak okunur.</dd></div>
+            <div><dt>Konum çubuğu</dt><dd>&lt;nav aria-label=&quot;Konum&quot;&gt; + &lt;ol&gt;; son öğe aria-current=&quot;page&quot;.</dd></div>
+            <div><dt>Formlar</dt><dd>Görünür &lt;label for&gt;; required; yardım ve hata metni aria-describedby; hatada aria-invalid=&quot;true&quot;; autocomplete.</dd></div>
+            <div><dt>Hata özeti</dt><dd>Formun üstünde; madde bağlantıları alana odaklanır; gönderimde odak özete taşınır.</dd></div>
+            <div><dt>Tablolar</dt><dd>&lt;caption&gt;, &lt;th scope=&quot;col&quot;&gt;, satır başlığı &lt;th scope=&quot;row&quot;&gt;; mobilde etiketli kart görünümü.</dd></div>
+            <div><dt>Durum rozeti</dt><dd>Metin + simge; simge aria-hidden=&quot;true&quot;. Renk tek başına anlam taşımaz.</dd></div>
+            <div><dt>Onay penceresi</dt><dd>Yerel &lt;dialog&gt; (showModal) + aria-labelledby/aria-describedby; Esc kapatır; odak tetikleyiciye döner; yıkıcı eylem ikinci düğme.</dd></div>
+            <div><dt>Kullanıcı menüsü</dt><dd>Düğme aria-expanded + aria-controls; Esc ile kapanır, odak düğmeye döner.</dd></div>
+            <div><dt>Akordeon (SSS)</dt><dd>Başlık içinde &lt;button aria-expanded aria-controls&gt;; panel role=&quot;region&quot; aria-labelledby.</dd></div>
+            <div><dt>Sekmeler (Bildirimler)</dt><dd>role=&quot;tablist&quot; / &quot;tab&quot; / &quot;tabpanel&quot;, aria-selected, ← → Home End ile gezinme.</dd></div>
+            <div><dt>Bildirim (toast)</dt><dd>role=&quot;status&quot; canlı bölge; kendiliğinden kaybolmaz, kapat düğmesi vardır.</dd></div>
+            <div><dt>Dosya yükleme</dt><dd>Etiketli &lt;input type=&quot;file&quot;&gt;; sürükle-bırak yalnız ek kolaylık; sonuç canlı bölgeyle duyurulur.</dd></div>
+            <div><dt>Zaman çizelgesi</dt><dd>&lt;ol&gt; sıralı liste; her öğede durum, not, kişi ve &lt;time datetime&gt;.</dd></div>
+            <div><dt>Erişilebilirlik ayarları</dt><dd>&lt;dialog&gt; çekmece; fieldset + legend ile radio grupları; tercih localStorage’da, sayfa yüklenmeden uygulanır.</dd></div>
+          </dl>
+    </section>
+
+    <section class="card stack" id="test" aria-labelledby="test-baslik">
+      <h2 id="test-baslik">Test kontrol listesi</h2>
+      <p class="text-secondary">Otomatik araçlar sorunların yalnız bir kısmını yakalar; klavye ve ekran okuyucu ile elle test gerekir (W3C “Evaluating Web Accessibility”).</p>
+      <div class="grid-3">
+        <div class="card card-muted stack-sm"><h3 class="h4">1 · Klavye</h3><p class="text-sm">Tab/Shift+Tab ile tüm öğelere ulaş · görünür odak · Enter/Boşluk ile çalıştır · Esc pencereyi kapatır · odak tuzağı yok · “İçeriğe atla” ilk sekmede.</p></div>
+        <div class="card card-muted stack-sm"><h3 class="h4">2 · Ekran okuyucu</h3><p class="text-sm">NVDA + Firefox/Chrome, VoiceOver + Safari, TalkBack: başlık listesi, landmark listesi, form etiketleri, hata ve durum duyuruları.</p></div>
+        <div class="card card-muted stack-sm"><h3 class="h4">3 · Otomatik tarama</h3><p class="text-sm">axe DevTools, Lighthouse Erişilebilirlik, WAVE, W3C HTML Doğrulayıcı (validator.w3.org).</p></div>
+        <div class="card card-muted stack-sm"><h3 class="h4">4 · Görsel</h3><p class="text-sm">%200 ve %400 yakınlaştırma · 320 px yeniden akış · metin aralığı · Windows Yüksek Karşıtlık (forced-colors) · renk körlüğü simülasyonu.</p></div>
+        <div class="card card-muted stack-sm"><h3 class="h4">5 · Hareket ve zaman</h3><p class="text-sm">Hareketi azalt açıkken geçiş yok · otomatik kaybolan mesaj yok.</p></div>
+        <div class="card card-muted stack-sm"><h3 class="h4">6 · İçerik</h3><p class="text-sm">Benzersiz sayfa başlıkları · lang=&quot;tr&quot; · anlamlı bağlantı metinleri · çözüm öneren hata mesajları.</p></div>
+      </div>
+      <h3 class="h3">İlgili standartlar</h3>
+      <dl class="meta">
+            <div><dt>ISO/IEC 40500:2025</dt><dd>WCAG 2.2’nin uluslararası standart karşılığı; içerik birebir aynıdır.</dd></div>
+            <div><dt>EN 301 549</dt><dd>Avrupa BİT erişilebilirlik standardı; web bölümü WCAG 2.x AA’ya dayanır.</dd></div>
+            <div><dt>Avrupa Erişilebilirlik Yasası</dt><dd>2025’ten itibaren AB’de dijital hizmetler için yürürlükte; EN 301 549’u referans alır.</dd></div>
+            <div><dt>WAI-ARIA 1.2 ve APG</dt><dd>Rol, durum ve özellikler; dialog, tabs, accordion desenleri yukarıda uygulanmıştır.</dd></div>
+            <div><dt>WCAG 3.0 (taslak)</dt><dd>Gelecekteki sürüm; henüz W3C Önerisi değildir, hedef alınmaz.</dd></div>
+          </dl>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Alt bilgi">
+      <ul>
+        <li><a href="index.html">Giriş</a></li>
+        <li><a href="misafir-talep.html">Misafir talebi</a></li>
+        <li><a href="erisilebilirlik.html">Erişilebilirlik beyanı</a></li>
+        <li><a href="wcag.html">WCAG 2.2 uyum raporu</a></li>
+        <li><a href="durumlar.html">Arayüz durumları</a></li>
+      </ul>
+    </nav>
+    <p style="margin-top:var(--space-3)">© 2026 Samsun Üniversitesi · Talep Yönetim Sistemi (ders projesi, örnek içerik)</p>
+  </footer>
+
+  <dialog class="dialog drawer" id="erisilebilirlik-ayarlari" aria-labelledby="a11y-baslik">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="a11y-baslik">Erişilebilirlik ayarları</h2>
+        <button type="button" class="icon-btn" data-dialog-close aria-label="Kapat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg></button>
+      </div>
+      <p class="text-sm text-secondary">Tercihler bu cihazda saklanır ve tüm sayfalara uygulanır.</p>
+      <div class="stack-lg">
+          <fieldset class="fieldset">
+            <legend class="label">Yazı boyutu</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-textSize" value="100" data-pref="textSize"> %100</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="125" data-pref="textSize"> %125</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="150" data-pref="textSize"> %150</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="200" data-pref="textSize"> %200</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.4 Metni yeniden boyutlandırma</p>
+          <fieldset class="fieldset">
+            <legend class="label">Tema</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-theme" value="" data-pref="theme"> Sistem</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="light" data-pref="theme"> Açık</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="dark" data-pref="theme"> Koyu</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="contrast" data-pref="theme"> Yüksek kontrast</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.3 / 1.4.6 Kontrast</p>
+          <fieldset class="fieldset">
+            <legend class="label">Satır aralığı</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-spacing" value="normal" data-pref="spacing"> Normal</label>
+              <label class="choice"><input type="radio" name="a11y-spacing" value="wide" data-pref="spacing"> Geniş</label>
+              <label class="choice"><input type="radio" name="a11y-spacing" value="wider" data-pref="spacing"> Çok geniş</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.12 Metin aralığı</p>
+          <fieldset class="fieldset">
+            <legend class="label">Diğer tercihler</legend>
+            <div class="choice-group vertical">
+            <label class="choice"><input type="checkbox" value="reduce" data-pref="motion"> Hareketi azalt (animasyonları kapat)</label>
+            <label class="choice"><input type="checkbox" value="readable" data-pref="font"> Okunabilir yazı tipi (disleksi dostu)</label>
+            <label class="choice"><input type="checkbox" value="underline" data-pref="links"> Bağlantıları altı çizili göster</label>
+            <label class="choice"><input type="checkbox" value="strong" data-pref="focus"> Büyük ve kalın odak göstergesi</label>
+            <label class="choice"><input type="checkbox" value="off" data-pref="shortcuts"> Tek tuş kısayolunu (/) kapat</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 2.3.3 Etkileşimden kaynaklı animasyon · 1.4.1 Rengin kullanımı · 2.4.13 Odak görünümü · 2.1.4 Karakter tuşu kısayolları</p>
+      </div>
+      <div class="dialog-actions">
+        <a class="btn btn-ghost" href="erisilebilirlik.html">Erişilebilirlik beyanı</a>
+        <button type="button" class="btn btn-secondary" data-pref-reset>Varsayılana dön</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

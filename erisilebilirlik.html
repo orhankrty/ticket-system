@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erişilebilirlik Beyanı · SAMÜ Talep</title>
+  <meta name="description" content="Samsun Üniversitesi Talep Yönetim Sistemi erişilebilirlik beyanı (WCAG 2.2 AA).">
+  <meta name="theme-color" content="#b3262e">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/prefs.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="public">
+  <a class="skip-link" href="#icerik">İçeriğe atla</a>
+  <header class="public-header">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo.png" alt="" width="40" height="40">
+      <span><span class="brand-name">Samsun Üniversitesi</span><span class="brand-sub">Talep Yönetim Sistemi</span></span>
+    </a>
+    <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Koyu tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 3V21C14.38 21 16.67 20.05 18.36 18.36C20.05 16.67 21 14.38 21 12C21 9.61 20.05 7.32 18.36 5.63C16.67 3.94 14.38 3 12 3Z" fill="currentColor"/></svg></button>
+          <button type="button" class="icon-btn" data-dialog-open="erisilebilirlik-ayarlari" aria-label="Erişilebilirlik ayarları"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg></button>
+  </header>
+  <main class="public-main" id="icerik">
+    <nav class="breadcrumb" aria-label="Konum"><ol><li><a href="index.html">Giriş</a></li><li><span aria-current="page">Erişilebilirlik Beyanı</span></li></ol></nav>
+    <div class="page-header">
+      <div>
+        <h1>Erişilebilirlik Beyanı</h1>
+        <p>Samsun Üniversitesi Talep Yönetim Sistemi, W3C WCAG 2.2 (ISO/IEC 40500:2025) AA düzeyine uygun olacak şekilde tasarlanmıştır.</p>
+      </div>
+      <div class="page-header-actions"><button type="button" class="btn btn-secondary" data-dialog-open="erisilebilirlik-ayarlari"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg>Erişilebilirlik ayarları</button></div>
+    </div>
+    <div class="split">
+      <div class="stack">
+        <section class="card card-lg stack-sm" aria-labelledby="b-uyum">
+          <h2 class="h3" id="b-uyum">Uyumluluk durumu</h2>
+          <p>Hedef: <strong>WCAG 2.2 AA</strong> (2.1 ve 2.0 ile geriye dönük uyumlu). AAA ölçütlerinden uygulanabilir olanlar (ör. 2.4.13 Odak Görünümü, yüksek kontrast temasında 1.4.6 Gelişmiş Kontrast) ayrıca karşılanır. Ölçüt ölçüt durum için <a href="wcag.html">WCAG 2.2 uyum raporuna</a> bakın.</p>
+        </section>
+        <section class="card card-lg stack-sm" aria-labelledby="b-onlem">
+          <h2 class="h3" id="b-onlem">Uygulanan önlemler</h2>
+          <ul class="list">
+            <li>Tüm işlevler klavyeyle kullanılabilir; her sayfada “İçeriğe atla” bağlantısı ve landmark bölgeleri vardır.</li>
+            <li>Tutarlı başlık hiyerarşisi, görünür ve örtülmeyen odak göstergesi.</li>
+            <li>Tıklanabilir hedefler en az 24×24 px; düğmeler 44 px yüksekliğindedir.</li>
+            <li>Durum rozetleri renge ek olarak simge ve metin taşır.</li>
+            <li>Hata mesajları ilgili alanla ilişkilendirilir; gönderimde hata özeti gösterilir.</li>
+            <li>%200 yakınlaştırmada ve 320 px genişlikte içerik kaybolmadan yeniden akar.</li>
+            <li>Açık, koyu ve yüksek kontrast tema; yazı boyutu, satır aralığı, hareket, odak ve kısayol tercihleri.</li>
+          </ul>
+        </section>
+        <section class="card card-lg stack-sm" aria-labelledby="b-yontem">
+          <h2 class="h3" id="b-yontem">Değerlendirme yöntemi</h2>
+          <p>Klavye ile tam gezinme, otomatik tarama (axe-core), W3C HTML doğrulayıcı, kontrast ölçümü (WCAG 1.4.3 / 1.4.11) ve W3C “How to Meet WCAG 2.2” kontrol listesi. Ekran okuyucu testleri (NVDA + Firefox, VoiceOver + Safari) yayın öncesi kontrol listesinde yer alır.</p>
+        </section>
+        <section class="card card-lg stack-sm" aria-labelledby="b-sinir">
+          <h2 class="h3" id="b-sinir">Bilinen sınırlar</h2>
+          <ul class="list">
+            <li>Yüklenen PDF/Word ekleri başvuranların kendi belgeleridir; bunların erişilebilirliği sistemin denetiminde değildir.</li>
+            <li>Bu sürüm statik bir ön yüz prototipidir: oturum süresi uyarısı (2.2.1) ve oturum sonrası taslak saklama (2.2.5) sunucu tarafıyla birlikte tamamlanacaktır.</li>
+          </ul>
+          <p class="help">Referans: <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" lang="en">w3.org/WAI/standards-guidelines/wcag</a> · Beyan tarihi: 18.12.2026 · Bir sonraki gözden geçirme: 18.06.2027</p>
+        </section>
+      </div>
+      <aside class="stack">
+        <form class="card stack" aria-labelledby="b-bildir" data-validate data-toast="Bildiriminiz alındı. 5 iş günü içinde dönüş yapılacaktır.">
+          <h2 class="h3" id="b-bildir">Erişilebilirlik sorunu bildir</h2>
+          <p class="text-sm text-secondary">Bir engelle karşılaştıysan bize yaz; 5 iş günü içinde dönüş yapılır.</p>
+          <div class="form-summary" tabindex="-1" hidden data-intro="Bildirim gönderilemedi. Lütfen formu kontrol edin."></div>
+          <div class="field">
+              <label class="label" for="sorun-sayfa">Sorun yaşadığın sayfa <span class="optional">(isteğe bağlı)</span></label>
+              <input class="input" type="text" id="sorun-sayfa" name="sorun-sayfa" placeholder="Örn: Yeni Talep">
+
+            </div>
+          <div class="field">
+              <label class="label" for="sorun-aciklama">Sorunu açıkla <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="textarea" id="sorun-aciklama" name="sorun-aciklama" rows="4" required placeholder="Hangi yardımcı teknolojiyi kullanıyordun, ne oldu?"></textarea>
+
+            </div>
+          <div class="field">
+              <label class="label" for="sorun-eposta">E-posta <span class="optional">(isteğe bağlı)</span></label>
+              <input class="input" type="email" id="sorun-eposta" name="sorun-eposta" autocomplete="email" placeholder="ornek@samsun.edu.tr">
+
+            </div>
+          <button type="submit" class="btn" data-busy="Gönderiliyor…"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2L15 22L11 13L2 9L22 2Z"/><path d="M22 2L11 13"/></svg>Gönder</button>
+        </form>
+        <section class="card stack-sm" aria-labelledby="b-kisayol">
+          <h2 class="h3" id="b-kisayol">Klavye kısayolları</h2>
+          <dl class="meta">
+            <div><dt><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></dt><dd>Sonraki / önceki öğe</dd></div>
+            <div><dt><kbd>Enter</kbd> / <kbd>Boşluk</kbd></dt><dd>Düğmeyi çalıştır</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Pencereyi veya menüyü kapat</dd></div>
+            <div><dt><kbd>/</kbd></dt><dd>Aramaya odaklan (ayarlardan kapatılabilir)</dd></div>
+            <div><dt><kbd>Alt + 1</kbd></dt><dd>İçeriğe atla</dd></div>
+            <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Sekmeler arasında gezin</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Alt bilgi">
+      <ul>
+        <li><a href="index.html">Giriş</a></li>
+        <li><a href="misafir-talep.html">Misafir talebi</a></li>
+        <li><a href="erisilebilirlik.html">Erişilebilirlik beyanı</a></li>
+        <li><a href="wcag.html">WCAG 2.2 uyum raporu</a></li>
+        <li><a href="durumlar.html">Arayüz durumları</a></li>
+      </ul>
+    </nav>
+    <p style="margin-top:var(--space-3)">© 2026 Samsun Üniversitesi · Talep Yönetim Sistemi (ders projesi, örnek içerik)</p>
+  </footer>
+
+  <dialog class="dialog drawer" id="erisilebilirlik-ayarlari" aria-labelledby="a11y-baslik">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="a11y-baslik">Erişilebilirlik ayarları</h2>
+        <button type="button" class="icon-btn" data-dialog-close aria-label="Kapat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg></button>
+      </div>
+      <p class="text-sm text-secondary">Tercihler bu cihazda saklanır ve tüm sayfalara uygulanır.</p>
+      <div class="stack-lg">
+          <fieldset class="fieldset">
+            <legend class="label">Yazı boyutu</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-textSize" value="100" data-pref="textSize"> %100</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="125" data-pref="textSize"> %125</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="150" data-pref="textSize"> %150</label>
+              <label class="choice"><input type="radio" name="a11y-textSize" value="200" data-pref="textSize"> %200</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.4 Metni yeniden boyutlandırma</p>
+          <fieldset class="fieldset">
+            <legend class="label">Tema</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-theme" value="" data-pref="theme"> Sistem</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="light" data-pref="theme"> Açık</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="dark" data-pref="theme"> Koyu</label>
+              <label class="choice"><input type="radio" name="a11y-theme" value="contrast" data-pref="theme"> Yüksek kontrast</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.3 / 1.4.6 Kontrast</p>
+          <fieldset class="fieldset">
+            <legend class="label">Satır aralığı</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="a11y-spacing" value="normal" data-pref="spacing"> Normal</label>
+              <label class="choice"><input type="radio" name="a11y-spacing" value="wide" data-pref="spacing"> Geniş</label>
+              <label class="choice"><input type="radio" name="a11y-spacing" value="wider" data-pref="spacing"> Çok geniş</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 1.4.12 Metin aralığı</p>
+          <fieldset class="fieldset">
+            <legend class="label">Diğer tercihler</legend>
+            <div class="choice-group vertical">
+            <label class="choice"><input type="checkbox" value="reduce" data-pref="motion"> Hareketi azalt (animasyonları kapat)</label>
+            <label class="choice"><input type="checkbox" value="readable" data-pref="font"> Okunabilir yazı tipi (disleksi dostu)</label>
+            <label class="choice"><input type="checkbox" value="underline" data-pref="links"> Bağlantıları altı çizili göster</label>
+            <label class="choice"><input type="checkbox" value="strong" data-pref="focus"> Büyük ve kalın odak göstergesi</label>
+            <label class="choice"><input type="checkbox" value="off" data-pref="shortcuts"> Tek tuş kısayolunu (/) kapat</label>
+            </div>
+          </fieldset>
+          <p class="help a11y-ref">WCAG 2.3.3 Etkileşimden kaynaklı animasyon · 1.4.1 Rengin kullanımı · 2.4.13 Odak görünümü · 2.1.4 Karakter tuşu kısayolları</p>
+      </div>
+      <div class="dialog-actions">
+        <a class="btn btn-ghost" href="erisilebilirlik.html">Erişilebilirlik beyanı</a>
+        <button type="button" class="btn btn-secondary" data-pref-reset>Varsayılana dön</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

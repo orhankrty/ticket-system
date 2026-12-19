@@ -675,9 +675,10 @@
     motion: "data-motion",
     focus: "data-focus",
     links: "data-links",
-    font: "data-font"
+    font: "data-font",
+    shortcuts: "data-shortcuts"
   };
-  var DEFAULTS = { theme: "", textSize: "100", spacing: "normal", motion: "normal", focus: "normal", links: "normal", font: "normal" };
+  var DEFAULTS = { theme: "", textSize: "100", spacing: "normal", motion: "normal", focus: "normal", links: "normal", font: "normal", shortcuts: "on" };
   var LABELS = {
     theme: { light: "Açık tema", dark: "Koyu tema", contrast: "Yüksek kontrast teması", "": "Sistem teması" },
     textSize: { "100": "Yazı boyutu %100", "125": "Yazı boyutu %125", "150": "Yazı boyutu %150", "200": "Yazı boyutu %200" }
@@ -767,6 +768,7 @@
    * ------------------------------------------------------------------ */
   document.addEventListener("keydown", function (e) {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.documentElement.getAttribute("data-shortcuts") === "off") return;
     var t = e.target;
     if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
     var s = $("#ust-arama");

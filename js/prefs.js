@@ -14,7 +14,8 @@
     motion: ["normal", "reduce"],
     focus: ["normal", "strong"],
     links: ["normal", "underline"],
-    font: ["normal", "readable"]
+    font: ["normal", "readable"],
+    shortcuts: ["on", "off"]
   };
   var ATTR = {
     theme: "data-theme",
@@ -23,7 +24,8 @@
     motion: "data-motion",
     focus: "data-focus",
     links: "data-links",
-    font: "data-font"
+    font: "data-font",
+    shortcuts: "data-shortcuts"
   };
   var prefs = {};
   try {
