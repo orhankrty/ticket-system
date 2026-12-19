@@ -178,7 +178,8 @@
   gap: var(--space-2);
 }
 
-.menu-toggle {
+.menu-toggle,
+.icon-btn.menu-toggle {
   display: none;
 }
 
@@ -397,8 +398,9 @@
     display: inline-flex !important;
   }
 
-  .menu-toggle {
-    display: inline-flex;
+  .menu-toggle,
+  .icon-btn.menu-toggle {
+    display: inline-grid;
   }
 
   .topbar {

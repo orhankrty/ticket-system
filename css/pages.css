@@ -197,3 +197,167 @@
   flex: none;
   margin-top: 2px;
 }
+
+/* ---------- Yardımcılar ---------- */
+.d-block {
+  display: block;
+}
+
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.list li + li {
+  margin-top: var(--space-1);
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-brand);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  min-height: 2rem;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Liste filtre çubuğu ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.filter-bar .field {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+}
+
+.search-field {
+  max-width: 28rem;
+}
+
+/* ---------- Kategori kartları ---------- */
+.plain-list > li > .card-link {
+  height: 100%;
+}
+
+.cat-card .cluster-sm {
+  align-items: center;
+}
+
+/* ---------- Bildirim listesi ---------- */
+.notice-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.notice:first-child {
+  border-top: 0;
+}
+
+.notice.is-unread {
+  border-left: 3px solid var(--color-bg-brand);
+  background: var(--color-bg-brand-subtle);
+}
+
+.notice-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1 1 24rem;
+  min-width: 0;
+}
+
+.notice-body p {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Durum açıklamaları ---------- */
+.status-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.status-legend > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.status-legend dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 639px) {
+  .status-legend > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}
+
+.detail-actions {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* Mobilde konum çubuğunda yalnız geçerli sayfa gösterilir */
+@media (max-width: 639px) {
+  .topbar .breadcrumb {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar .breadcrumb li:not(:last-child) {
+    display: none;
+  }
+
+  .topbar .breadcrumb li:last-child::before {
+    display: none;
+  }
+}
