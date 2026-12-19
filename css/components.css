@@ -1429,7 +1429,7 @@ a.card:hover,
   color: var(--color-icon-brand);
 }
 
-.cat-card h3 {
+.cat-card h2 {
   font-size: var(--text-md);
   line-height: var(--leading-md);
 }

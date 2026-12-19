@@ -25,7 +25,7 @@
     <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Koyu tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 3V21C14.38 21 16.67 20.05 18.36 18.36C20.05 16.67 21 14.38 21 12C21 9.61 20.05 7.32 18.36 5.63C16.67 3.94 14.38 3 12 3Z" fill="currentColor"/></svg></button>
           <button type="button" class="icon-btn" data-dialog-open="erisilebilirlik-ayarlari" aria-label="Erişilebilirlik ayarları"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg></button>
   </header>
-  <main class="public-main wide" id="icerik">
+  <main class="public-main wide" id="icerik" tabindex="-1">
     <nav class="breadcrumb" aria-label="Konum"><ol><li><a href="index.html">Giriş</a></li><li><span aria-current="page">Arayüz Durumları</span></li></ol></nav>
     <div class="page-header">
       <div>
@@ -121,15 +121,15 @@
       <h2 class="h3" id="d-bildirim">Bildirim mesajları ve onaylar</h2>
       <p class="text-sm text-secondary">Mesajlar role="status" canlı bölgesiyle duyurulur ve kapat düğmesiyle kapanır. Onay pencereleri Esc ile kapanır; kapanınca odak tetikleyen düğmeye döner.</p>
       <div class="cluster">
-        <button type="button" class="btn btn-secondary btn-sm" data-toast="Talep başarıyla gönderildi." data-toast-type="success">Talep başarıyla gönderildi.</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-toast="Talep güncellendi." data-toast-type="success">Talep güncellendi.</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-toast="Talep iptal edildi." data-toast-type="success">Talep iptal edildi.</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-toast="Durum güncellendi. Başvurana bildirim gönderildi." data-toast-type="success">Durum güncellendi. Başvurana bildirim gönderildi.</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-toast="Talep yönlendirildi." data-toast-type="success">Talep yönlendirildi.</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-toast="Düzeltme isteği gönderildi." data-toast-type="success">Düzeltme isteği gönderildi.</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-toast="Talep kalıcı olarak silindi." data-toast-type="info">Talep kalıcı olarak silindi.</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-toast="Kategori devre dışı bırakıldı; mevcut talepler etkilenmez." data-toast-type="info">Kategori devre dışı bırakıldı; mevcut talepler etkilenmez.</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-toast="Talep silinemedi." data-toast-type="error">Talep silinemedi.</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-wrap" data-toast="Talep başarıyla gönderildi." data-toast-type="success">Talep başarıyla gönderildi.</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-wrap" data-toast="Talep güncellendi." data-toast-type="success">Talep güncellendi.</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-wrap" data-toast="Talep iptal edildi." data-toast-type="success">Talep iptal edildi.</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-wrap" data-toast="Durum güncellendi. Başvurana bildirim gönderildi." data-toast-type="success">Durum güncellendi. Başvurana bildirim gönderildi.</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-wrap" data-toast="Talep yönlendirildi." data-toast-type="success">Talep yönlendirildi.</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-wrap" data-toast="Düzeltme isteği gönderildi." data-toast-type="success">Düzeltme isteği gönderildi.</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-wrap" data-toast="Talep kalıcı olarak silindi." data-toast-type="info">Talep kalıcı olarak silindi.</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-wrap" data-toast="Kategori devre dışı bırakıldı; mevcut talepler etkilenmez." data-toast-type="info">Kategori devre dışı bırakıldı; mevcut talepler etkilenmez.</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-wrap" data-toast="Talep silinemedi." data-toast-type="error">Talep silinemedi.</button>
       </div>
     </section>
 

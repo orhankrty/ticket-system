@@ -492,3 +492,16 @@
   background: var(--color-status-info-bg);
   color: var(--color-status-info-fg);
 }
+
+/* "İçeriğe atla" hedefi: kapsayıcıya programla odaklanılır, halka gösterilmez */
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Uzun metinli düğmeler dar ekranda alt satıra geçer (1.4.10) */
+.btn-wrap {
+  height: auto;
+  min-height: 2.25rem;
+  white-space: normal;
+  text-align: left;
+}
