@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Misafir Talebi · Kampüs Talep Merkezi</title>
-  <meta name="description" content="E-posta adresi bulunmayan üniversite personeli için talep formu.">
+  <meta name="description" content="E-posta adresi bulunmayan personel için hesap gerektirmeyen talep formu.">
   <meta name="theme-color" content="#b3262e">
   <link rel="icon" type="image/svg+xml" href="assets/img/amblem.svg">
   <link rel="stylesheet" href="css/tokens.css">
@@ -50,16 +50,15 @@
       </div>
     </div>
   </header>
-  <main class="public-main" id="icerik" tabindex="-1">
-    <nav class="breadcrumb" aria-label="Konum"><ol><li><a href="index.html">Giriş</a></li><li><span aria-current="page">Misafir Talebi</span></li></ol></nav>
-    <div class="page-header">
-      <div>
-        <h1>Misafir Talebi</h1>
-        <p>E-posta adresi bulunmayan üniversite personeli için talep oluşturma formu.</p>
-      </div>
-    </div>
-    <form class="card card-lg form" action="misafir-talep-gonderildi.html" method="get" data-validate data-success="misafir-talep-gonderildi.html">
-      <div class="form-summary" tabindex="-1" hidden data-intro="Talep oluşturulamadı. Lütfen tekrar deneyin."></div>
+  <main class="public-main wide guest" id="icerik" tabindex="-1">
+    <header class="page-intro">
+      <h1>Misafir Talebi</h1>
+      <p class="lead">E-posta adresi bulunmayan personel için talep formu. Hesap açman gerekmez.</p>
+    </header>
+    <div class="guest-layout">
+    <form class="card card-lg form guest-form" action="misafir-talep-gonderildi.html" method="get" data-validate data-success="misafir-talep-gonderildi.html" aria-labelledby="form-baslik">
+      <h2 id="form-baslik">Talep bilgileri</h2>
+      <div class="form-summary" tabindex="-1" hidden data-intro="Talep gönderilemedi. Lütfen aşağıdaki alanları düzeltin."></div>
       <p class="help">Zorunlu alanlar <span class="req" aria-hidden="true">*</span><span class="sr-only">yıldız</span> ile işaretlidir.</p>
       <div class="field">
               <label class="label" for="kategori">Talep Kategorisi <span class="req" aria-hidden="true">*</span></label>
@@ -224,10 +223,18 @@
         </div>
       </div>
       <div class="form-actions">
-        <a class="btn btn-neutral" href="index.html">İptal</a>
+        <a class="btn btn-neutral" href="index.html">Vazgeç</a>
         <button type="submit" class="btn" data-busy="Gönderiliyor…"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2L15 22L11 13L2 9L22 2Z"/><path d="M22 2L11 13"/></svg>Talebi Gönder</button>
       </div>
     </form>
+    <aside class="card guest-aside" aria-labelledby="yardim-baslik">
+      <img src="assets/img/gorsel-05-misafir-destek.svg" width="320" height="220" alt="Kulaklıklı destek personeli ve onaylanmış başvuru formu">
+      <h2 id="yardim-baslik" class="h3">Hangi kategoriyi seçmeliyim?</h2>
+      <p>Kategorilerin hangi birime gittiğini tablo hâlinde görebilirsin.</p>
+      <a href="talep-kategorileri.html">Talep kategorilerini incele</a>
+      <p>Gönderdikten sonra talebinin alındığı ekranda bildirilir; dönüş, yazdığın telefon numarasından yapılır.</p>
+    </aside>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">

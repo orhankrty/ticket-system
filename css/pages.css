@@ -782,6 +782,60 @@ main[tabindex="-1"]:focus {
   color: var(--color-text-secondary);
 }
 
+/* ---------- Misafir Talebi: form + yardım kutusu ---------- */
+.public-main.guest {
+  gap: var(--space-8);
+}
+
+.guest-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22.5rem;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.guest-form {
+  box-shadow: var(--shadow-md);
+}
+
+.guest-aside {
+  position: sticky;
+  top: calc(4.5rem + var(--space-6));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+.guest-aside img {
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-lg);
+}
+
+.guest-aside p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.guest-aside a {
+  align-self: flex-start;
+  padding: 2px 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 1023px) {
+  .guest-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guest-aside {
+    position: static;
+  }
+}
+
 @media print {
   @page {
     margin: 16mm;

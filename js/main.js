@@ -393,6 +393,15 @@
     return msg;
   }
 
+  /* Boş zorunlu alan iletisi: ne yapılacağını söyler, varsa örneği ekler (WCAG 3.3.3) */
+  function requiredMessage(input) {
+    var label = fieldLabel(input);
+    if (input.tagName === "SELECT") return label + " için listeden bir seçenek seçin.";
+    if (input.type === "password") return label + " alanına şifrenizi girin.";
+    var ph = input.getAttribute("placeholder") || "";
+    return label + " alanını doldurun." + (/^Örn/.test(ph) ? " " + ph : "");
+  }
+
   function validateInput(input) {
     var grp = input.type === "checkbox" && input.closest("[data-require-one]");
     if (grp) return validateGroup(grp);
@@ -414,7 +423,7 @@
         msg = "Bu dosya türü desteklenmiyor. İzin verilenler: " + ALLOWED_EXT.join(", ") + ".";
       }
     } else if (input.required && !v) {
-      msg = input.getAttribute("data-msg-required") || "Bu alan zorunludur.";
+      msg = input.getAttribute("data-msg-required") || requiredMessage(input);
     } else if (v && input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
       msg = "Geçerli bir e-posta adresi girin (ör. ad.soyad@kampus.edu.tr).";
     } else if (v && input.hasAttribute("data-uni-email") && !/@(ogr\.)?kampus\.edu\.tr$/i.test(v)) {
@@ -515,7 +524,8 @@
             var li = document.createElement("li");
             var a = document.createElement("a");
             a.href = "#" + er.el.id;
-            a.textContent = fieldLabel(er.el) + ": " + er.msg;
+            var lbl = fieldLabel(er.el);
+            a.textContent = er.msg.indexOf(lbl) === 0 ? er.msg : lbl + ": " + er.msg;
             a.addEventListener("click", function (ev) {
               ev.preventDefault();
               er.el.focus();
