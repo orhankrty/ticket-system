@@ -37,7 +37,7 @@ const SIMGELER = {
 
 /* Simgeler süsleme amaçlıdır; ekran okuyucudan gizlenir (WCAG 1.1.1) */
 function simge(ad, sinif = "") {
-  return `<svg class="icon ${sinif}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SIMGELER[ad]}</svg>`;
+  return `<svg class="icon ${sinif}" viewBox="0 0 24 24" aria-hidden="true">${SIMGELER[ad]}</svg>`;
 }
 
 /* Ekran okuyucuya kısa duyuru: görünmeyen canlı bölge (WCAG 4.1.3).
@@ -66,24 +66,23 @@ function guvenli(metin) {
 }
 
 /* Görünür sonuç iletisi; istenirse yanında "Geri Al" düğmesi çıkar (WCAG 3.3.4) */
-function iletiGoster(kutu, baslik, { metin = "", geriAl = null, tur = "success" } = {}) {
+function iletiGoster(kutu, baslik, { metin = "", geriAl = null, tur = "success", odakla = true } = {}) {
   kutu.innerHTML =
-    `<div class="alert alert-${tur}" tabindex="-1">${simge(tur === "info" ? "bilgi" : "onay")}<div class="alert-body">` +
+    `<div class="alert ${tur === "info" ? "" : "alert-success"}" tabindex="-1">${simge(tur === "info" ? "bilgi" : "onay")}<div class="alert-body">` +
     `<strong class="alert-title">${guvenli(baslik)}</strong>${metin ? `<p>${guvenli(metin)}</p>` : ""}</div></div>`;
-  if (!geriAl) return;
-  const dugme = document.createElement("button");
-  dugme.type = "button";
-  dugme.className = "btn btn-neutral btn-sm";
-  dugme.textContent = "Geri Al";
-  dugme.addEventListener("click", geriAl);
-  bul(".alert", kutu).append(dugme);
+  const ileti = bul(".alert", kutu);
+  if (geriAl) {
+    ileti.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn-neutral btn-sm">Geri Al</button>');
+    bul("button", ileti).addEventListener("click", geriAl);
+  }
+  if (odakla) ileti.focus();
 }
 
 /* Tarayıcı deposu; depolama kapalıysa site varsayılanlarla çalışır */
 function depodanOku(anahtar) {
   try {
     return JSON.parse(localStorage.getItem(anahtar));
-  } catch (hata) {
+  } catch {
     return null;
   }
 }
@@ -91,7 +90,7 @@ function depodanOku(anahtar) {
 function depoyaYaz(anahtar, deger) {
   try {
     localStorage.setItem(anahtar, JSON.stringify(deger));
-  } catch (hata) { /* Değişiklik yalnız bu sayfada geçerli kalır */ }
+  } catch { /* Değişiklik yalnız bu sayfada geçerli kalır */ }
 }
 
 /* ==========================================================================
@@ -104,16 +103,14 @@ const VARSAYILAN = {
   theme: "", textSize: "100", spacing: "normal", motion: "normal",
   focus: "normal", links: "normal", font: "normal"
 };
-const OZNITELIK = {
-  theme: "data-theme", textSize: "data-text-size", spacing: "data-spacing", motion: "data-motion",
-  focus: "data-focus", links: "data-links", font: "data-font"
-};
+const sistemKoyu = window.matchMedia("(prefers-color-scheme: dark)");
 
+/* Kişi tema seçmediyse işletim sisteminin teması uygulanır */
 function tercihleriUygula(tercihler) {
-  Object.keys(OZNITELIK).forEach((ad) => {
-    const deger = tercihler[ad];
-    if (deger && deger !== VARSAYILAN[ad]) document.documentElement.setAttribute(OZNITELIK[ad], deger);
-    else document.documentElement.removeAttribute(OZNITELIK[ad]);
+  const gecerli = { ...tercihler, theme: tercihler.theme || (sistemKoyu.matches ? "dark" : "") };
+  Object.keys(VARSAYILAN).forEach((ad) => {
+    if (gecerli[ad] && gecerli[ad] !== VARSAYILAN[ad]) document.documentElement.dataset[ad] = gecerli[ad];
+    else delete document.documentElement.dataset[ad];
   });
 }
 
@@ -125,11 +122,11 @@ document.documentElement.classList.add("js");
 function tercihleriKur() {
   const temaDugmesi = bul("[data-theme-toggle]");
   const secenekler = hepsi("[data-pref]");
-  const sistemKoyu = window.matchMedia("(prefers-color-scheme: dark)");
-  const koyuMu = () => tercihler.theme === "dark" || (!tercihler.theme && sistemKoyu.matches);
+  const koyuMu = () => document.documentElement.dataset.theme === "dark";
 
-  /* Pencere ve tema düğmesi her zaman geçerli tercihi göstersin */
+  /* Sayfa, pencere ve tema düğmesi her zaman geçerli tercihi göstersin */
   function eslestir() {
+    tercihleriUygula(tercihler);
     secenekler.forEach((secenek) => {
       const ad = secenek.dataset.pref;
       secenek.checked = secenek.value === (tercihler[ad] || VARSAYILAN[ad]);
@@ -139,7 +136,6 @@ function tercihleriKur() {
 
   function kaydet() {
     depoyaYaz(TERCIH_ANAHTARI, tercihler);
-    tercihleriUygula(tercihler);
     eslestir();
   }
 
@@ -256,9 +252,11 @@ function sifreyiKur() {
    ========================================================================== */
 const OTURUM_ANAHTARI = "ktm.oturum";
 const MISAFIR = "misafir";
+const basvuran = (kullanici, ad, gorev, telefon, eposta) => ({ kullanici, ad, gorev, telefon, eposta });
+const ELIF = basvuran("elif.kaya", "Elif Kaya", "Bilgisayar Mühendisliği", "0555 000 00 03", "elif.kaya@kampus.edu.tr");
 const HESAPLAR = {
-  "elif.kaya": { sifre: "talep2026", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr", sayfa: "index.html" },
-  "yonetici": { sifre: "yonetim2026", ad: "Selin Arslan", gorev: "Öğrenci İşleri Daire Bşk.", telefon: "0555 000 00 05", eposta: "selin.arslan@kampus.edu.tr", sayfa: "admin.html" }
+  "elif.kaya": { sifre: "talep2026", ...ELIF },
+  "yonetici": { sifre: "yonetim2026", ad: "Selin Arslan", gorev: "Öğrenci İşleri Daire Bşk.", telefon: "0555 000 00 05", eposta: "selin.arslan@kampus.edu.tr" }
 };
 
 /* Açık oturumun kullanıcı adı: hesap adı, "misafir" ya da boş metin */
@@ -295,14 +293,19 @@ function sayfayaGec(adres) {
   setTimeout(() => { location.href = adres; }, hareketsiz ? 0 : 220);
 }
 
-function oturumuKapat() {
-  if (oturum() === MISAFIR) taslagiSil(); /* misafirin yarım formu sonraki kişiye kalmaz */
-  depoyaYaz(OTURUM_ANAHTARI, "");
-  sonrakiSayfadaGoster("Oturumunuz kapatıldı.", "success", true);
-  sayfayaGec("login.html");
+const anaSayfa = (kullanici) => (kullanici === "yonetici" ? "admin.html" : kullanici ? "index.html" : "login.html");
+
+/* Oturumu açar ya da kapatır ve kişinin sayfasına geçer */
+function oturumuDegistir(kullanici, ileti) {
+  depoyaYaz(OTURUM_ANAHTARI, kullanici);
+  sonrakiSayfadaGoster(ileti, "success", true);
+  sayfayaGec(anaSayfa(kullanici));
 }
 
-const anaSayfa = (kullanici) => (kullanici === "yonetici" ? "admin.html" : kullanici ? "index.html" : "login.html");
+function oturumuKapat() {
+  if (oturum() === MISAFIR) taslagiSil(); /* misafirin yarım formu sonraki kişiye kalmaz */
+  oturumuDegistir("", "Oturumunuz kapatıldı.");
+}
 
 /* Bağlantının açacağı sayfa bu oturuma kapalıysa nedenini döndürür */
 function kilitNedeni(adres, kullanici) {
@@ -335,7 +338,7 @@ function oturumuKur() {
   bul("[data-cikis]").addEventListener("click", oturumuKapat);
 
   const ileti = sayfaIletisiniAl();
-  if (ileti) iletiGoster(bul("[data-sayfa-iletisi]"), ileti.baslik, { tur: ileti.tur });
+  if (ileti) iletiGoster(bul("[data-sayfa-iletisi]"), ileti.baslik, { tur: ileti.tur, odakla: false });
 
   baglantilariKilitle(kullanici);
 
@@ -355,11 +358,7 @@ function girisSayfasiniKur(kullanici, ad) {
     bul("[data-sayfama-git]").href = anaSayfa(kullanici);
   }
 
-  bul("[data-misafir]").addEventListener("click", () => {
-    depoyaYaz(OTURUM_ANAHTARI, MISAFIR);
-    sonrakiSayfadaGoster("Misafir olarak devam ediyorsunuz.", "success", true);
-    sayfayaGec("index.html");
-  });
+  bul("[data-misafir]").addEventListener("click", () => oturumuDegistir(MISAFIR, "Misafir olarak devam ediyorsunuz."));
 
   /* "Kullan" düğmesi formu doldurur; girişi yine kişi kendisi yapar */
   hepsi("[data-hesap-kullan]").forEach((dugme) => {
@@ -383,10 +382,8 @@ function girisSayfasiniKur(kullanici, ad) {
       geriAl: () => {
         talepleriKaydet(onceki);
         iletiGoster(kutu, "Sıfırlama geri alındı.");
-        bul(".alert", kutu).focus();
       }
     });
-    bul(".alert", kutu).focus();
   });
 }
 
@@ -427,16 +424,19 @@ const NOT_ZORUNLU = ["Reddedildi", "Düzeltme İsteniyor"];
 
 const adim = (durum, kim, tarih, not = "") => ({ durum, kim, tarih, not });
 
+/* Örneklerdeki başvuranlar */
+const CAN = basvuran("can.demir", "Can Demir", "Elektrik-Elektronik Mühendisliği", "0555 000 00 01", "can.demir@kampus.edu.tr");
+const ZEYNEP = basvuran("zeynep.aksoy", "Zeynep Aksoy", "Makine Mühendisliği", "0555 000 00 02", "zeynep.aksoy@kampus.edu.tr");
+const MERT = basvuran("", "Mert Yılmaz", "Temizlik Personeli", "0555 000 00 04", "mert.yilmaz@example.com"); /* misafir */
+
 const ORNEK_TALEPLER = [
   {
-    no: 4851, kullanici: "can.demir", ad: "Can Demir", gorev: "Elektrik-Elektronik Mühendisliği", telefon: "0555 000 00 01", eposta: "can.demir@kampus.edu.tr",
-    kategori: "Resmi Belge Talebi", birim: "Öğrenci İşleri Daire Bşk.", konu: "Transkript (İngilizce)",
+    no: 4851, ...CAN, kategori: "Resmi Belge Talebi", birim: "Öğrenci İşleri Daire Bşk.", konu: "Transkript (İngilizce)",
     bilgiler: { "Belge Türü": "Transkript", "Belge Dili": "İngilizce", "Adet": "2", "Gerekçe": "Yurt dışı yüksek lisans başvurusu yapacağım.", "Açıklama": "Onaylı İngilizce transkript istiyorum." },
     gecmis: [adim("Bekliyor", "Can Demir", "2026-12-17T09:20")]
   },
   {
-    no: 4846, kullanici: "zeynep.aksoy", ad: "Zeynep Aksoy", gorev: "Makine Mühendisliği", telefon: "0555 000 00 02", eposta: "zeynep.aksoy@kampus.edu.tr",
-    kategori: "Yatay Geçiş, Çift Anadal ve Muafiyet İşlemleri", birim: "Öğrenci İşleri Daire Bşk.", konu: "Ders muafiyeti başvurusu",
+    no: 4846, ...ZEYNEP, kategori: "Yatay Geçiş, Çift Anadal ve Muafiyet İşlemleri", birim: "Öğrenci İşleri Daire Bşk.", konu: "Ders muafiyeti başvurusu",
     bilgiler: { "Gerekçe": "Önceki okulumda aldığım derslerden muaf olmak istiyorum.", "Açıklama": "Matematik I ve Fizik I için başvuruyorum." },
     gecmis: [
       adim("Bekliyor", "Zeynep Aksoy", "2026-12-16T11:05"),
@@ -445,14 +445,12 @@ const ORNEK_TALEPLER = [
     ]
   },
   {
-    no: 4840, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr",
-    kategori: "Yurt, Barınma ve Konaklama Hizmetleri", birim: "Sağlık, Kültür ve Spor Daire Bşk.", konu: "Yurt oda değişikliği",
+    no: 4840, ...ELIF, kategori: "Yurt, Barınma ve Konaklama Hizmetleri", birim: "Sağlık, Kültür ve Spor Daire Bşk.", konu: "Yurt oda değişikliği",
     bilgiler: { "Gerekçe": "Odam derslik binasına çok uzak.", "Açıklama": "Boş yer varsa B bloktaki bir odaya geçmek istiyorum." },
     gecmis: [adim("Bekliyor", "Elif Kaya", "2026-12-16T08:40")]
   },
   {
-    no: 4838, kullanici: "", ad: "Mert Yılmaz", gorev: "Temizlik Personeli", telefon: "0555 000 00 04", eposta: "mert.yilmaz@example.com",
-    kategori: "Kayıp Eşya ve Asayiş", birim: "Güvenlik ve Koruma Md.", konu: "Kampüste kaybolan cüzdan", oncelik: "Acil",
+    no: 4838, ...MERT, kategori: "Kayıp Eşya ve Asayiş", birim: "Güvenlik ve Koruma Md.", konu: "Kampüste kaybolan cüzdan", oncelik: "Acil",
     bilgiler: {
       "Kaybolan Eşya": "Kahverengi deri cüzdan", "Kaybedildiği Yer": "Mühendislik Fakültesi kantini", "Kaybedildiği Tarih": "14.12.2026", "Gerekçe": "Cüzdanımda kimlik ve banka kartlarım var.",
       "Açıklama": "Öğle saatlerinde kasa yakınındaki masada unuttum."
@@ -460,8 +458,7 @@ const ORNEK_TALEPLER = [
     gecmis: [adim("Bekliyor", "Mert Yılmaz", "2026-12-15T07:55")]
   },
   {
-    no: 4821, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr",
-    kategori: "Resmi Belge Talebi", birim: "Öğrenci İşleri Daire Bşk.", konu: "Öğrenci belgesi (e-imzalı)",
+    no: 4821, ...ELIF, kategori: "Resmi Belge Talebi", birim: "Öğrenci İşleri Daire Bşk.", konu: "Öğrenci belgesi (e-imzalı)",
     bilgiler: { "Gerekçe": "Burs başvurusu için gerekiyor.", "Açıklama": "E-imzalı öğrenci belgesi istiyorum." },
     gecmis: [
       adim("Bekliyor", "Elif Kaya", "2026-12-12T13:10"),
@@ -471,8 +468,7 @@ const ORNEK_TALEPLER = [
     ]
   },
   {
-    no: 4801, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr",
-    kategori: "Erasmus ve Uluslararası Değişim", birim: "Uluslararası İlişkiler Ofisi", konu: "Erasmus öğrenim anlaşması",
+    no: 4801, ...ELIF, kategori: "Erasmus ve Uluslararası Değişim", birim: "Uluslararası İlişkiler Ofisi", konu: "Erasmus öğrenim anlaşması",
     bilgiler: { "Gerekçe": "2027 bahar dönemi hareketliliği için onay gerekiyor.", "Açıklama": "Ders listesine göre hazırladığım anlaşmanın imzalanmasını istiyorum." },
     gecmis: [
       adim("Bekliyor", "Elif Kaya", "2026-12-11T09:30"),
@@ -485,8 +481,7 @@ const ORNEK_TALEPLER = [
     }
   },
   {
-    no: 4790, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr",
-    kategori: "Bilgi İşlem Desteği", birim: "Bilgi İşlem Daire Bşk.", konu: "Bilgi İşlem Desteği: Ağ / Wi-Fi",
+    no: 4790, ...ELIF, kategori: "Bilgi İşlem Desteği", birim: "Bilgi İşlem Daire Bşk.", konu: "Bilgi İşlem Desteği: Ağ / Wi-Fi",
     bilgiler: {
       "Cihaz MAC Adresi": "3C:22:FB:9A:10:7E", "Sorun Türü": "Ağ / Wi-Fi", "Sorunun Başladığı Tarih": "09.12.2026",
       "Bağlantı Tipi": "Kablosuz", "Sorun Açıklaması": "Kütüphanede ağa bağlanıyorum ama internet erişimi yok."
@@ -497,8 +492,7 @@ const ORNEK_TALEPLER = [
     ]
   },
   {
-    no: 4688, kullanici: "can.demir", ad: "Can Demir", gorev: "Elektrik-Elektronik Mühendisliği", telefon: "0555 000 00 01", eposta: "can.demir@kampus.edu.tr",
-    kategori: "Yatay Geçiş, Çift Anadal ve Muafiyet İşlemleri", birim: "Öğrenci İşleri Daire Bşk.", konu: "Çift anadal başvurusu",
+    no: 4688, ...CAN, kategori: "Yatay Geçiş, Çift Anadal ve Muafiyet İşlemleri", birim: "Öğrenci İşleri Daire Bşk.", konu: "Çift anadal başvurusu",
     bilgiler: { "Gerekçe": "Bilgisayar Mühendisliği bölümünde çift anadal yapmak istiyorum.", "Açıklama": "Not ortalamam 3,12." },
     gecmis: [
       adim("Bekliyor", "Can Demir", "2026-11-25T16:02"),
@@ -734,9 +728,7 @@ function talepPenceresiniKur() {
         kim: talepBul(acikTalepNo).ad, baslik: "Talebiniz geri çekildi.", metin: "Fikrinizi değiştirirseniz işlemi geri alabilirsiniz."
       });
     });
-    bul("[data-duzenle]", pencere).addEventListener("click", () => {
-      duzenlemeyiBaslat(acikTalepNo);
-    });
+    bul("[data-duzenle]", pencere).addEventListener("click", () => duzenlemeyiBaslat(acikTalepNo));
   }
 
   const yeniDurum = bul("#yeni-durum");
@@ -757,7 +749,6 @@ function islemUygula(durum, not, {
   const goster = (ileti, secenek) => {
     talebiDoldur();
     iletiGoster(kutu, ileti, secenek);
-    bul(".alert", kutu).focus();
   };
 
   talepleriKaydet(talepler.map((talep) => (talep.no !== acikTalepNo ? talep
@@ -856,8 +847,7 @@ function hataGoster(alan, ileti) {
     kutu.append(hata);
   }
   /* "Hata:" sözcüğü ve simge sayesinde bilgi yalnız renge dayanmaz (WCAG 1.4.1) */
-  hata.innerHTML = ileti ? `${simge("hata", "icon-sm")}<span></span>` : "";
-  if (ileti) bul("span", hata).textContent = `Hata: ${ileti}`;
+  hata.innerHTML = ileti ? `${simge("hata")}<span>Hata: ${guvenli(ileti)}</span>` : "";
   kutu.classList.toggle("has-error", Boolean(ileti));
 
   grup.forEach((oge) => {
@@ -958,10 +948,8 @@ function girisYap(form) {
     ozetiGoster(bul(".form-summary", form), [{ alan, ileti }]);
     return;
   }
-  depoyaYaz(OTURUM_ANAHTARI, kullanici);
-  sonrakiSayfadaGoster(`Hoş geldiniz, ${hesap.ad}.`, "success", true);
   bul('[type="submit"]', form).textContent = "Oturum açılıyor…";
-  sayfayaGec(hesap.sayfa);
+  oturumuDegistir(kullanici, `Hoş geldiniz, ${hesap.ad}.`);
 }
 
 /* Giriş yapan kişinin bildiğimiz bilgileri yeniden istenmez (WCAG 3.3.7) */
@@ -1071,7 +1059,7 @@ function talebiKaydet(form) {
       <h2 id="sonuc-baslik" tabindex="-1">${duzeltme ? "Talebiniz yeniden gönderildi" : "Talebiniz alındı"}</h2>
       <p>Takip numaranız: <strong>#${no}</strong></p>
       <p>Talebiniz incelenmek üzere ilgili birime iletildi: ${guvenli(yeni.birim)}</p>
-      <div class="cluster cluster-center">
+      <div class="cluster">
         <a class="btn" href="#taleplerim-baslik">Taleplerime Git</a>
         <button type="button" class="btn btn-secondary" data-yeni-talep>${simge("arti")}Yeni Talep Oluştur</button>
       </div>
@@ -1199,10 +1187,8 @@ function taslagiKur() {
         alanlariYaz(form, onceki);
         form.dispatchEvent(new Event("input"));
         iletiGoster(kutu, "Taslak geri getirildi.");
-        bul(".alert", kutu).focus();
       }
     });
-    bul(".alert", kutu).focus();
   });
   taslagiYukle(form);
 }
@@ -1240,17 +1226,15 @@ function dosyalariKur() {
       const dosya = alan.files[0];
       if (alaniDenetle(alan) || !dosya) return;
 
-      const satir = document.createElement("div");
-      satir.className = "file-chip";
-      satir.innerHTML = `${simge("dosya")}<span></span><button type="button" class="btn btn-ghost btn-sm">${simge("kapat", "icon-sm")} Kaldır</button>`;
-      bul("span", satir).textContent = `Seçildi: ${dosya.name} (${(dosya.size / 1024 / 1024).toFixed(2)} MB)`;
-      bul("button", satir).addEventListener("click", () => {
+      sonuc.innerHTML = `<div class="file-chip">${simge("dosya")}
+        <span>Seçildi: ${guvenli(dosya.name)} (${(dosya.size / 1024 / 1024).toFixed(2)} MB)</span>
+        <button type="button" class="btn btn-ghost btn-sm">${simge("kapat", "icon-sm")} Kaldır</button></div>`;
+      bul("button", sonuc).addEventListener("click", () => {
         alan.value = "";
-        satir.remove();
+        sonuc.innerHTML = "";
         duyur("Dosya kaldırıldı.");
         alan.focus();
       });
-      sonuc.append(satir);
     });
   });
 }
