@@ -1504,7 +1504,7 @@ main[tabindex="-1"]:focus {
     background: var(--color-bg-surface);
   }
 
-  .request-table thead tr > :last-child {
+  .request-table thead tr > :nth-last-child(1):not([colspan]) {
     background: var(--color-bg-subtle);
   }
 
