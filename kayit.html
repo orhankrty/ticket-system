@@ -65,6 +65,11 @@
 
             </div>
           <div class="field">
+              <label class="label" for="kullanici-adi">Kullanıcı adı <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="kullanici-adi" name="kullanici-adi" required autocomplete="username" placeholder="Örn: elif.kaya" maxlength="40" minlength="3" aria-describedby="kullanici-adi-yardim" data-username autocapitalize="none" spellcheck="false">
+              <p class="help" id="kullanici-adi-yardim">Oturum açarken bu kullanıcı adını kullanırsın. Harf, rakam, nokta, tire ve alt çizgi kullanılabilir.</p>
+            </div>
+          <div class="field">
               <label class="label" for="eposta">Üniversite E-postası <span class="req" aria-hidden="true">*</span></label>
               <input class="input" type="email" id="eposta" name="eposta" required autocomplete="email" placeholder="ad.soyad@kampus.edu.tr" aria-describedby="eposta-yardim" data-uni-email>
               <p class="help" id="eposta-yardim">Aynı e-posta ile ikinci hesap açılamaz.</p>
