@@ -7,7 +7,7 @@
  *   3. Menü                              9. Talep penceresi
  *   4. Akordeon ve pencereler           10. Form doğrulama
  *   5. Şifreyi göster / gizle           11. Formların yaptığı işler
- *   6. Oturum ve sayfa kilidi           12. Dosya seçimi
+ *   6. Oturum ve sayfa kilidi           12. Form kolaylıkları: taslak, sayaç, dosya
  */
 "use strict";
 
@@ -26,6 +26,7 @@ const SIMGELER = {
   buyutec: '<path d="M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/><path d="M21 21l-4.3-4.3"/>',
   ok: '<path d="M5 12h14M12 19l7-7-7-7"/>',
   kilit: '<path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  uyari: '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/>',
   kalem: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/>',
   tik: '<path d="M20 6 9 17l-5-5"/>',
   kapat: '<path d="M18 6 6 18M6 6l12 12"/>',
@@ -170,8 +171,9 @@ function tercihleriKur() {
 
 /* ==========================================================================
    3. Menü
-   Üç sayfanın bağlantısı "Menü" düğmesiyle açılır. Durum aria-expanded ile
-   bildirilir; Esc kapatır ve odak düğmeye döner (WCAG 2.1.1, 2.4.3, 4.1.2).
+   Geniş ekranda bağlantılar üst çubukta durur, dar ekranda "Menü" düğmesiyle
+   açılır. Durum aria-expanded ile bildirilir; Esc kapatır ve odak düğmeye
+   döner (WCAG 2.1.1, 2.4.3, 4.1.2).
    ========================================================================== */
 function menuyuKur() {
   const dugme = bul("[data-nav-toggle]");
@@ -194,11 +196,12 @@ function menuyuKur() {
     }
   });
   document.addEventListener("click", (olay) => {
-    if (acikMi() && !olay.target.closest(".menu-box, dialog")) ayarla(false);
+    if (acikMi() && !olay.target.closest(".site-header, dialog")) ayarla(false);
   });
   /* Odak menüden çıkınca menü kapanır */
-  bul(".menu-box").addEventListener("focusout", (olay) => {
-    if (acikMi() && olay.relatedTarget && !olay.currentTarget.contains(olay.relatedTarget)) ayarla(false);
+  bul(".site-header").addEventListener("focusout", (olay) => {
+    const yeni = olay.relatedTarget;
+    if (acikMi() && yeni && !yeni.closest(".site-header, dialog")) ayarla(false);
   });
 }
 
@@ -254,8 +257,8 @@ function sifreyiKur() {
 const OTURUM_ANAHTARI = "ktm.oturum";
 const MISAFIR = "misafir";
 const HESAPLAR = {
-  "elif.kaya": { sifre: "talep2026", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", sayfa: "index.html" },
-  "yonetici": { sifre: "yonetim2026", ad: "Selin Arslan", gorev: "Öğrenci İşleri Daire Bşk.", telefon: "0555 000 00 05", sayfa: "admin.html" }
+  "elif.kaya": { sifre: "talep2026", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr", sayfa: "index.html" },
+  "yonetici": { sifre: "yonetim2026", ad: "Selin Arslan", gorev: "Öğrenci İşleri Daire Bşk.", telefon: "0555 000 00 05", eposta: "selin.arslan@kampus.edu.tr", sayfa: "admin.html" }
 };
 
 /* Açık oturumun kullanıcı adı: hesap adı, "misafir" ya da boş metin */
@@ -283,10 +286,44 @@ function kilidiDenetle() {
   return false;
 }
 
+/* Oturum açılınca ya da kapanınca sayfa yumuşak bir geçişle değişir;
+   hareketi azaltan kullanıcıda geçiş beklenmez (WCAG 2.3.3) */
+function sayfayaGec(adres) {
+  const hareketsiz = document.documentElement.dataset.motion === "reduce" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("is-leaving");
+  setTimeout(() => { location.href = adres; }, hareketsiz ? 0 : 220);
+}
+
 function oturumuKapat() {
+  if (oturum() === MISAFIR) taslagiSil(); /* misafirin yarım formu sonraki kişiye kalmaz */
   depoyaYaz(OTURUM_ANAHTARI, "");
-  sonrakiSayfadaGoster("Oturumunuz kapatıldı.");
-  location.href = "login.html";
+  sonrakiSayfadaGoster("Oturumunuz kapatıldı.", "success", true);
+  sayfayaGec("login.html");
+}
+
+const anaSayfa = (kullanici) => (kullanici === "yonetici" ? "admin.html" : kullanici ? "index.html" : "login.html");
+
+/* Bağlantının açacağı sayfa bu oturuma kapalıysa nedenini döndürür */
+function kilitNedeni(adres, kullanici) {
+  if (adres.startsWith("index.html") && !kullanici) return "oturum açınca kullanılabilir";
+  if (adres.startsWith("admin.html") && kullanici !== "yonetici") return "yönetici hesabı gerekir";
+  return "";
+}
+
+/* Kilitli bağlantı tıklanamaz ve odaklanamaz; durumu simgeyle ve ekran
+   okuyucuya metinle bildirilir. Oturum açılınca kendiliğinden kullanılır olur. */
+function baglantilariKilitle(kullanici) {
+  bul(".brand").href = anaSayfa(kullanici);
+  hepsi("a[href]:not(.brand)").forEach((baglanti) => {
+    const neden = kilitNedeni(baglanti.getAttribute("href"), kullanici);
+    if (!neden) return;
+    baglanti.removeAttribute("href");
+    baglanti.setAttribute("role", "link");
+    baglanti.setAttribute("aria-disabled", "true");
+    baglanti.insertAdjacentHTML("afterbegin", simge("kilit"));
+    baglanti.insertAdjacentHTML("beforeend", `<span class="sr-only"> (kilitli: ${neden})</span>`);
+  });
 }
 
 function oturumuKur() {
@@ -300,12 +337,7 @@ function oturumuKur() {
   const ileti = sayfaIletisiniAl();
   if (ileti) iletiGoster(bul("[data-sayfa-iletisi]"), ileti.baslik, { tur: ileti.tur });
 
-  /* Menüde kilitli sayfanın yanında neden kilitli olduğu yazar */
-  const kilitli = { "index.html": !kullanici && "Oturum gerekir", "admin.html": kullanici !== "yonetici" && "Yönetici hesabı gerekir" };
-  hepsi(".site-nav a").forEach((baglanti) => {
-    const neden = kilitli[baglanti.getAttribute("href")];
-    if (neden) baglanti.insertAdjacentHTML("beforeend", ` <span class="nav-note">${simge("kilit")}${neden}</span>`);
-  });
+  baglantilariKilitle(kullanici);
 
   /* Başka sekmede çıkış yapılırsa ya da "Geri" ile dönülürse kilit yeniden denetlenir */
   window.addEventListener("storage", (olay) => { if (olay.key === OTURUM_ANAHTARI) location.reload(); });
@@ -314,19 +346,32 @@ function oturumuKur() {
   if (bul("[data-giris-alani]")) girisSayfasiniKur(kullanici, ad);
 }
 
-/* Giriş sayfası: misafir düğmesi, açık oturum bilgisi ve örnek verileri sıfırlama */
+/* Giriş sayfası: açık oturum bilgisi, misafir girişi ve örnek hesaplar */
 function girisSayfasiniKur(kullanici, ad) {
   bul("[data-giris-alani]").hidden = Boolean(kullanici);
   bul("[data-acik-oturum]").hidden = !kullanici;
   if (kullanici) {
     bul("[data-acik-oturum-metni]").textContent = `${ad} olarak oturum açtınız.`;
-    bul("[data-sayfama-git]").href = kullanici === MISAFIR ? "index.html" : HESAPLAR[kullanici].sayfa;
+    bul("[data-sayfama-git]").href = anaSayfa(kullanici);
   }
 
   bul("[data-misafir]").addEventListener("click", () => {
     depoyaYaz(OTURUM_ANAHTARI, MISAFIR);
-    sonrakiSayfadaGoster("Misafir olarak devam ediyorsunuz.");
-    location.href = "index.html";
+    sonrakiSayfadaGoster("Misafir olarak devam ediyorsunuz.", "success", true);
+    sayfayaGec("index.html");
+  });
+
+  /* "Kullan" düğmesi formu doldurur; girişi yine kişi kendisi yapar */
+  hepsi("[data-hesap-kullan]").forEach((dugme) => {
+    dugme.hidden = Boolean(kullanici);
+    dugme.addEventListener("click", () => {
+      const form = bul('[data-form="giris"]');
+      hatalariTemizle(form);
+      bul("#kullanici-adi").value = dugme.dataset.hesapKullan;
+      bul("#sifre").value = dugme.dataset.hesapSifre;
+      duyur("Kullanıcı adı ve şifre dolduruldu.");
+      bul('[type="submit"]', form).focus();
+    });
   });
 
   bul("[data-sifirla]").addEventListener("click", () => {
@@ -346,8 +391,8 @@ function girisSayfasiniKur(kullanici, ad) {
 }
 
 /* Girişten ve çıkıştan sonra açılan sayfada bir kez gösterilecek ileti */
-function sonrakiSayfadaGoster(baslik, tur = "success") {
-  depoyaYaz("ktm.ileti", { baslik, tur });
+function sonrakiSayfadaGoster(baslik, tur = "success", gecis = false) {
+  depoyaYaz("ktm.ileti", { baslik, tur, gecis });
 }
 
 function sayfaIletisiniAl() {
@@ -357,13 +402,14 @@ function sayfaIletisiniAl() {
 }
 
 const sayfaAcik = kilidiDenetle();
+if (sayfaAcik && (depodanOku("ktm.ileti") || {}).gecis) document.documentElement.classList.add("is-entering");
 
 /* ==========================================================================
    7. Talep verileri
    Talepler yalnız bu tarayıcıda (localStorage) tutulur. İlk açılışta
    aşağıdaki kurgusal örnekler gösterilir.
    ========================================================================== */
-const TALEP_ANAHTARI = "ktm.talepler";
+const TALEP_ANAHTARI = "ktm.talepler.2";
 
 /* Her durumun simgesi, renk sınıfı ve o durumdan geçilebilecek durumlar */
 const DURUMLAR = {
@@ -383,13 +429,13 @@ const adim = (durum, kim, tarih, not = "") => ({ durum, kim, tarih, not });
 
 const ORNEK_TALEPLER = [
   {
-    no: 4851, kullanici: "can.demir", ad: "Can Demir", gorev: "Elektrik-Elektronik Mühendisliği", telefon: "0555 000 00 01",
+    no: 4851, kullanici: "can.demir", ad: "Can Demir", gorev: "Elektrik-Elektronik Mühendisliği", telefon: "0555 000 00 01", eposta: "can.demir@kampus.edu.tr",
     kategori: "Resmi Belge Talebi", birim: "Öğrenci İşleri Daire Bşk.", konu: "Transkript (İngilizce)",
-    bilgiler: { "Gerekçe": "Yurt dışı yüksek lisans başvurusu yapacağım.", "Açıklama": "Onaylı İngilizce transkript istiyorum." },
+    bilgiler: { "Belge Türü": "Transkript", "Belge Dili": "İngilizce", "Adet": "2", "Gerekçe": "Yurt dışı yüksek lisans başvurusu yapacağım.", "Açıklama": "Onaylı İngilizce transkript istiyorum." },
     gecmis: [adim("Bekliyor", "Can Demir", "2026-12-17T09:20")]
   },
   {
-    no: 4846, kullanici: "zeynep.aksoy", ad: "Zeynep Aksoy", gorev: "Makine Mühendisliği", telefon: "0555 000 00 02",
+    no: 4846, kullanici: "zeynep.aksoy", ad: "Zeynep Aksoy", gorev: "Makine Mühendisliği", telefon: "0555 000 00 02", eposta: "zeynep.aksoy@kampus.edu.tr",
     kategori: "Yatay Geçiş, Çift Anadal ve Muafiyet İşlemleri", birim: "Öğrenci İşleri Daire Bşk.", konu: "Ders muafiyeti başvurusu",
     bilgiler: { "Gerekçe": "Önceki okulumda aldığım derslerden muaf olmak istiyorum.", "Açıklama": "Matematik I ve Fizik I için başvuruyorum." },
     gecmis: [
@@ -399,22 +445,22 @@ const ORNEK_TALEPLER = [
     ]
   },
   {
-    no: 4840, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03",
+    no: 4840, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr",
     kategori: "Yurt, Barınma ve Konaklama Hizmetleri", birim: "Sağlık, Kültür ve Spor Daire Bşk.", konu: "Yurt oda değişikliği",
     bilgiler: { "Gerekçe": "Odam derslik binasına çok uzak.", "Açıklama": "Boş yer varsa B bloktaki bir odaya geçmek istiyorum." },
     gecmis: [adim("Bekliyor", "Elif Kaya", "2026-12-16T08:40")]
   },
   {
-    no: 4838, kullanici: "", ad: "Mert Yılmaz", gorev: "Temizlik Personeli", telefon: "0555 000 00 04",
-    kategori: "Kayıp Eşya ve Asayiş", birim: "Güvenlik ve Koruma Md.", konu: "Kampüste kaybolan cüzdan",
+    no: 4838, kullanici: "", ad: "Mert Yılmaz", gorev: "Temizlik Personeli", telefon: "0555 000 00 04", eposta: "mert.yilmaz@example.com",
+    kategori: "Kayıp Eşya ve Asayiş", birim: "Güvenlik ve Koruma Md.", konu: "Kampüste kaybolan cüzdan", oncelik: "Acil",
     bilgiler: {
-      "Bina / Oda": "Mühendislik Fakültesi kantini", "Gerekçe": "Cüzdanımda kimlik ve banka kartlarım var.",
-      "Açıklama": "14 Aralık’ta kantinde kahverengi deri cüzdanımı kaybettim."
+      "Kaybolan Eşya": "Kahverengi deri cüzdan", "Kaybedildiği Yer": "Mühendislik Fakültesi kantini", "Kaybedildiği Tarih": "14.12.2026", "Gerekçe": "Cüzdanımda kimlik ve banka kartlarım var.",
+      "Açıklama": "Öğle saatlerinde kasa yakınındaki masada unuttum."
     },
     gecmis: [adim("Bekliyor", "Mert Yılmaz", "2026-12-15T07:55")]
   },
   {
-    no: 4821, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03",
+    no: 4821, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr",
     kategori: "Resmi Belge Talebi", birim: "Öğrenci İşleri Daire Bşk.", konu: "Öğrenci belgesi (e-imzalı)",
     bilgiler: { "Gerekçe": "Burs başvurusu için gerekiyor.", "Açıklama": "E-imzalı öğrenci belgesi istiyorum." },
     gecmis: [
@@ -425,16 +471,21 @@ const ORNEK_TALEPLER = [
     ]
   },
   {
-    no: 4801, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03",
+    no: 4801, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr",
     kategori: "Erasmus ve Uluslararası Değişim", birim: "Uluslararası İlişkiler Ofisi", konu: "Erasmus öğrenim anlaşması",
     bilgiler: { "Gerekçe": "2027 bahar dönemi hareketliliği için onay gerekiyor.", "Açıklama": "Ders listesine göre hazırladığım anlaşmanın imzalanmasını istiyorum." },
     gecmis: [
       adim("Bekliyor", "Elif Kaya", "2026-12-11T09:30"),
-      adim("Yönlendirildi", "Selin Arslan", "2026-12-11T16:05", "Uluslararası İlişkiler Ofisi birimine yönlendirildi.")
-    ]
+      adim("Yönlendirildi", "Selin Arslan", "2026-12-11T16:05", "Uluslararası İlişkiler Ofisi birimine yönlendirildi."),
+      adim("Düzeltme İsteniyor", "Selin Arslan", "2026-12-14T10:40", "Açıklamaya karşı kurumun adını da eklemeniz gerekiyor.")
+    ],
+    alanlar: {
+      kategori: "erasmus", konu: "Erasmus öğrenim anlaşması", gerekce: "2027 bahar dönemi hareketliliği için onay gerekiyor.",
+      aciklama: "Ders listesine göre hazırladığım anlaşmanın imzalanmasını istiyorum."
+    }
   },
   {
-    no: 4790, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03",
+    no: 4790, kullanici: "elif.kaya", ad: "Elif Kaya", gorev: "Bilgisayar Mühendisliği", telefon: "0555 000 00 03", eposta: "elif.kaya@kampus.edu.tr",
     kategori: "Bilgi İşlem Desteği", birim: "Bilgi İşlem Daire Bşk.", konu: "Bilgi İşlem Desteği: Ağ / Wi-Fi",
     bilgiler: {
       "Cihaz MAC Adresi": "3C:22:FB:9A:10:7E", "Sorun Türü": "Ağ / Wi-Fi", "Sorunun Başladığı Tarih": "09.12.2026",
@@ -446,7 +497,7 @@ const ORNEK_TALEPLER = [
     ]
   },
   {
-    no: 4688, kullanici: "can.demir", ad: "Can Demir", gorev: "Elektrik-Elektronik Mühendisliği", telefon: "0555 000 00 01",
+    no: 4688, kullanici: "can.demir", ad: "Can Demir", gorev: "Elektrik-Elektronik Mühendisliği", telefon: "0555 000 00 01", eposta: "can.demir@kampus.edu.tr",
     kategori: "Yatay Geçiş, Çift Anadal ve Muafiyet İşlemleri", birim: "Öğrenci İşleri Daire Bşk.", konu: "Çift anadal başvurusu",
     bilgiler: { "Gerekçe": "Bilgisayar Mühendisliği bölümünde çift anadal yapmak istiyorum.", "Açıklama": "Not ortalamam 3,12." },
     gecmis: [
@@ -490,15 +541,25 @@ function durumRozeti(durum) {
 /* ==========================================================================
    8. Talep listeleri: "Taleplerim" ve "Gelen Talepler"
    ========================================================================== */
+/* data-etiket: dar ekranda satır karta dönüşünce hücrenin yanında görünen başlık */
 function talepSatiri(talep, { basvuranli, dugme }) {
-  const konu = `${guvenli(talep.konu)} <span class="cell-sub">#${talep.no} · ${guvenli(talep.kategori)}</span>`;
+  const acil = talep.oncelik === "Acil" ? ` <span class="badge badge-urgent">${simge("uyari")}Acil</span>` : "";
+  const konu = `${guvenli(talep.konu)}${acil} <span class="cell-sub">#${talep.no} · ${guvenli(talep.kategori)}</span>`;
   const misafir = talep.kullanici ? "" : ' <span class="badge">Misafir</span>';
   const basvuran = `<th scope="row">${guvenli(talep.ad)}${misafir}<span class="cell-sub">${guvenli(talep.gorev)}</span></th>`;
-  return `<tr>${basvuranli ? `${basvuran}<td class="cell-main">${konu}</td>` : `<th scope="row">${konu}</th>`}
-    <td>${guvenli(talep.birim)}</td>
-    <td>${durumRozeti(durumu(talep))}</td>
-    <td>${tarihYaz(talep.gecmis[0].tarih)}</td>
+  return `<tr>${basvuranli ? `${basvuran}<td class="cell-main" data-etiket="Konu"><div>${konu}</div></td>` : `<th scope="row">${konu}</th>`}
+    <td data-etiket="Sorumlu birim">${guvenli(talep.birim)}</td>
+    <td data-etiket="Durum">${durumRozeti(durumu(talep))}</td>
+    <td data-etiket="Tarih">${tarihYaz(talep.gecmis[0].tarih)}</td>
     <td><button type="button" class="btn btn-secondary btn-sm" data-talep-ac="${talep.no}">${dugme}<span class="sr-only">: ${guvenli(talep.konu)}</span></button></td></tr>`;
+}
+
+/* Kart görünümünde (display: block) tablo anlamı kaybolmasın (WCAG 1.3.1) */
+function tabloRolleriniYaz(govde) {
+  const tablo = govde.closest("table");
+  const roller = { thead: "rowgroup", tbody: "rowgroup", tr: "row", td: "cell", 'th[scope="col"]': "columnheader", 'th[scope="row"]': "rowheader" };
+  tablo.setAttribute("role", "table");
+  Object.entries(roller).forEach(([oge, rol]) => hepsi(oge, tablo).forEach((x) => x.setAttribute("role", rol)));
 }
 
 function taleplerimiCiz() {
@@ -511,7 +572,17 @@ function taleplerimiCiz() {
   bul("[data-taleplerim-aciklama]").textContent = `${liste.length} talep · en yeni önce`;
   govde.innerHTML = liste.map((talep) => talepSatiri(talep, { basvuranli: false, dugme: "Ayrıntı" })).join("") ||
     '<tr><td colspan="5">Henüz talebiniz bulunmuyor.</td></tr>';
+  tabloRolleriniYaz(govde);
 }
+
+/* Sayaçların kapsadığı durumlar; sayaca basınca liste bunlara göre süzülür */
+const SAYAC_GRUPLARI = {
+  bekleyen: ["Bekliyor"],
+  islemde: ["İnceleniyor", "Yönlendirildi", "Düzeltme İsteniyor"],
+  biten: ["Onaylandı", "Tamamlandı"],
+  olumsuz: ["Reddedildi", "İptal Edildi"]
+};
+let seciliSayac = "";
 
 function gelenTalepleriCiz() {
   const govde = bul("[data-gelen-talepler]");
@@ -519,21 +590,31 @@ function gelenTalepleriCiz() {
   const filtre = bul("[data-filtre]").elements;
   const kucuk = (metin) => metin.toLocaleLowerCase("tr");
   const aranan = kucuk(filtre.ara.value.trim().replace(/^#/, ""));
+  const enYeni = (a, b) => b.gecmis[0].tarih.localeCompare(a.gecmis[0].tarih) || b.no - a.no;
+  const acilMi = (talep) => (talep.oncelik === "Acil" ? 1 : 0);
+  const SIRALAMA = {
+    yeni: enYeni,
+    eski: (a, b) => enYeni(b, a),
+    acil: (a, b) => acilMi(b) - acilMi(a) || enYeni(a, b)
+  };
 
   const liste = talepler.filter((talep) =>
     kucuk(`${talep.ad} ${talep.konu} ${talep.no}`).includes(aranan) &&
+    (!seciliSayac || SAYAC_GRUPLARI[seciliSayac].includes(durumu(talep))) &&
     (!filtre.durum.value || durumu(talep) === filtre.durum.value) &&
-    (!filtre.basvuran.value || (filtre.basvuran.value === "misafir") === !talep.kullanici));
+    (!filtre.basvuran.value || (filtre.basvuran.value === "misafir") === !talep.kullanici)
+  ).sort(SIRALAMA[filtre.sira.value]);
 
   govde.innerHTML = liste.map((talep) => talepSatiri(talep, { basvuranli: true, dugme: "İncele" })).join("") ||
     '<tr><td colspan="6">Bu ölçütlere uyan talep bulunamadı. Filtreleri temizleyip yeniden deneyin.</td></tr>';
-  bul("[data-liste-sayisi]").textContent = `${liste.length} talep · en yeni önce`;
+  tabloRolleriniYaz(govde);
+  bul("[data-liste-sayisi]").textContent = `${liste.length} talep · ${filtre.sira.selectedOptions[0].text.toLocaleLowerCase("tr")}`;
 
-  const say = (...durumlar) => talepler.filter((talep) => durumlar.includes(durumu(talep))).length;
-  bul('[data-sayi="bekleyen"]').textContent = say("Bekliyor");
-  bul('[data-sayi="islemde"]').textContent = say("İnceleniyor", "Yönlendirildi", "Düzeltme İsteniyor");
-  bul('[data-sayi="biten"]').textContent = say("Onaylandı", "Tamamlandı");
-  bul('[data-sayi="olumsuz"]').textContent = say("Reddedildi", "İptal Edildi");
+  hepsi("[data-sayac-grubu]").forEach((dugme) => {
+    const grup = dugme.dataset.sayacGrubu;
+    dugme.setAttribute("aria-pressed", String(grup === seciliSayac));
+    bul("[data-sayi]", dugme).textContent = talepler.filter((talep) => SAYAC_GRUPLARI[grup].includes(durumu(talep))).length;
+  });
 }
 
 function listeleriCiz() {
@@ -554,9 +635,20 @@ function listeleriKur() {
   if (!filtre) return;
   filtre.addEventListener("submit", (olay) => {
     olay.preventDefault();
+    if (filtre.elements.durum.value) seciliSayac = ""; /* seçilen durum, sayacın yerine geçer */
     gelenTalepleriCiz();
   });
-  filtre.addEventListener("reset", () => setTimeout(gelenTalepleriCiz)); /* alanlar boşaldıktan sonra */
+  filtre.addEventListener("reset", () => setTimeout(() => { /* alanlar boşaldıktan sonra */
+    seciliSayac = "";
+    gelenTalepleriCiz();
+  }));
+  hepsi("[data-sayac-grubu]").forEach((dugme) => {
+    dugme.addEventListener("click", () => {
+      seciliSayac = seciliSayac === dugme.dataset.sayacGrubu ? "" : dugme.dataset.sayacGrubu;
+      filtre.elements.durum.value = "";
+      gelenTalepleriCiz();
+    });
+  });
 }
 
 /* ==========================================================================
@@ -564,25 +656,41 @@ function listeleriKur() {
    ========================================================================== */
 let acikTalepNo = null;
 
+/* Talep penceresinde ve gönderim öncesi özette aynı bilgi listesi kullanılır */
+function bilgiListesi(talep) {
+  const bilgiler = {
+    "Başvuran": talep.ad + (talep.kullanici ? "" : " (Misafir)"), "Bölüm/Görev": talep.gorev,
+    "Telefon": talep.telefon, "E-posta": talep.eposta, "Yanıt tercihi": talep.yanit, "Öncelik": talep.oncelik || "Normal",
+    "Kategori": talep.kategori, "Sorumlu birim": talep.birim, "Konu": talep.konu, ...talep.bilgiler
+  };
+  return Object.entries(bilgiler).filter(([, deger]) => deger)
+    .map(([ad, deger]) => `<div><dt>${guvenli(ad)}</dt><dd>${guvenli(deger)}</dd></div>`).join("");
+}
+
 function talebiDoldur() {
   const talep = talepBul(acikTalepNo);
   const pencere = bul("#talep-penceresi");
-  const satir = ([ad, deger]) => `<div><dt>${guvenli(ad)}</dt><dd>${guvenli(deger)}</dd></div>`;
-  const bilgiler = {
-    "Başvuran": talep.ad + (talep.kullanici ? "" : " (Misafir)"), "Bölüm/Görev": talep.gorev, "Telefon": talep.telefon,
-    "Kategori": talep.kategori, "Sorumlu birim": talep.birim, ...talep.bilgiler
-  };
 
   bul("#talep-penceresi-baslik").textContent = `#${talep.no} · ${talep.konu}`;
   bul("[data-talep-ayrinti]", pencere).innerHTML =
     `<p>${durumRozeti(durumu(talep))}</p>
-    <h3>Talep bilgileri</h3><dl class="meta">${Object.entries(bilgiler).map(satir).join("")}</dl>
+    <h3>Talep bilgileri</h3><dl class="meta">${bilgiListesi(talep)}</dl>
     <h3>İşlem geçmişi</h3><ol class="timeline">${talep.gecmis.map((oge) =>
       `<li><div>${durumRozeti(oge.durum)}${oge.not ? `<p>${guvenli(oge.not)}</p>` : ""}
       <p class="help">${guvenli(oge.kim)} · ${tarihYaz(oge.tarih, true)}</p></div></li>`).join("")}</ol>`;
 
+  /* Başvuran: bekleyen talebini geri çeker, düzeltme istenen talebini düzenler */
+  const islemler = bul("[data-basvuran-islemleri]", pencere);
+  if (islemler) {
+    const cekilebilir = durumu(talep) === "Bekliyor";
+    const duzenlenebilir = durumu(talep) === "Düzeltme İsteniyor" && Boolean(talep.alanlar);
+    bul("[data-geri-cek]", islemler).hidden = !cekilebilir;
+    bul("[data-duzenle]", islemler).hidden = !duzenlenebilir;
+    islemler.hidden = !cekilebilir && !duzenlenebilir;
+    return;
+  }
+
   const durumFormu = bul('[data-form="durum"]', pencere);
-  if (!durumFormu) return; /* Talep Oluştur sayfasında yalnız ayrıntı gösterilir */
   const yonlendirFormu = bul('[data-form="yonlendir"]', pencere);
   const sonraki = DURUMLAR[durumu(talep)].sonraki;
 
@@ -606,8 +714,7 @@ function talepPenceresiniKur() {
     const dugme = olay.target.closest("[data-talep-ac]");
     if (!dugme) return;
     acikTalepNo = Number(dugme.dataset.talepAc);
-    const sonuc = bul("[data-islem-sonucu]", pencere);
-    if (sonuc) sonuc.innerHTML = "";
+    bul("[data-islem-sonucu]", pencere).innerHTML = "";
     talebiDoldur();
     pencere.showModal();
     pencere.scrollTop = 0;
@@ -616,8 +723,21 @@ function talepPenceresiniKur() {
 
   /* Liste yeniden çizilmiş olabilir: odak aynı talebin düğmesine, yoksa başlığa döner */
   pencere.addEventListener("close", () => {
+    if (duzenlenenNo) return; /* odak, düzenleme formuna taşındı */
     (bul(`[data-talep-ac="${acikTalepNo}"]`) || bul("#gelen-baslik, #taleplerim-baslik")).focus();
   });
+
+  const geriCek = bul("[data-geri-cek]", pencere);
+  if (geriCek) {
+    geriCek.addEventListener("click", () => {
+      islemUygula("İptal Edildi", "Başvuran tarafından geri çekildi.", {
+        kim: talepBul(acikTalepNo).ad, baslik: "Talebiniz geri çekildi.", metin: "Fikrinizi değiştirirseniz işlemi geri alabilirsiniz."
+      });
+    });
+    bul("[data-duzenle]", pencere).addEventListener("click", () => {
+      duzenlemeyiBaslat(acikTalepNo);
+    });
+  }
 
   const yeniDurum = bul("#yeni-durum");
   if (yeniDurum) {
@@ -628,19 +748,22 @@ function talepPenceresiniKur() {
 }
 
 /* Talebe yeni bir adım ekler ve "Geri Al" seçeneği sunar */
-function islemUygula(durum, not, degisiklik = {}) {
+function islemUygula(durum, not, {
+  degisiklik = {}, kim = HESAPLAR.yonetici.ad, baslik = `Talep durumu “${durum}” olarak güncellendi.`,
+  metin = "Başvuran, yeni durumu “Taleplerim” listesinde görür."
+} = {}) {
   const onceki = talepler;
   const kutu = bul("[data-islem-sonucu]");
-  const goster = (baslik, secenek) => {
+  const goster = (ileti, secenek) => {
     talebiDoldur();
-    iletiGoster(kutu, baslik, secenek);
+    iletiGoster(kutu, ileti, secenek);
     bul(".alert", kutu).focus();
   };
 
   talepleriKaydet(talepler.map((talep) => (talep.no !== acikTalepNo ? talep
-    : { ...talep, ...degisiklik, gecmis: [...talep.gecmis, adim(durum, HESAPLAR.yonetici.ad, simdi(), not)] })));
-  goster(`Talep durumu “${durum}” olarak güncellendi.`, {
-    metin: "Başvuran, yeni durumu “Taleplerim” listesinde görür.",
+    : { ...talep, ...degisiklik, gecmis: [...talep.gecmis, adim(durum, kim, simdi(), not)] })));
+  goster(baslik, {
+    metin,
     geriAl: () => {
       talepleriKaydet(onceki);
       goster("İşlem geri alındı.");
@@ -693,6 +816,15 @@ function hataBul(alan) {
   }
   if (alan.type === "tel" && (!/^\+?[\d\s()-]+$/.test(deger) || deger.replace(/\D/g, "").length < 10)) {
     return `${etiket} en az 10 rakam içermeli (ör. 0555 000 00 00).`;
+  }
+  if (alan.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(deger)) {
+    return `${etiket} “ad@alan.uzantı” biçiminde olmalı (ör. ad.soyad@kampus.edu.tr).`;
+  }
+  if (alan.type === "number" && (!Number.isInteger(Number(deger)) || Number(deger) < Number(alan.min) || Number(deger) > Number(alan.max))) {
+    return `${etiket} ${alan.min} ile ${alan.max} arasında bir tam sayı olmalı.`;
+  }
+  if ("gecmis" in alan.dataset && deger > simdi().slice(0, 10)) {
+    return `${etiket} bugünden sonra olamaz. Bugünün ya da geçmiş bir günün tarihini seçin.`;
   }
   if ("mac" in alan.dataset && !/^([\da-f]{2}[:-]){5}[\da-f]{2}$/i.test(deger)) {
     return `${etiket} ikişerli 6 gruptan oluşmalı (ör. 3C:52:82:4A:1F:90).`;
@@ -770,7 +902,11 @@ function ozetiGoster(ozet, hatalar) {
 
 function formlariKur() {
   /* Doğrulama geçince her formun yapacağı iş */
-  const GONDER = { giris: girisYap, talep: talepGonder, durum: durumGuncelle, yonlendir: talebiYonlendir };
+  const GONDER = { giris: girisYap, talep: talebiOnayaSun, durum: durumGuncelle, yonlendir: talebiYonlendir };
+
+  let basili = false;
+  document.addEventListener("pointerdown", () => { basili = true; }, true);
+  ["pointerup", "pointercancel"].forEach((tur) => document.addEventListener(tur, () => { basili = false; }, true));
 
   hepsi("form[data-form]").forEach((form) => {
     form.noValidate = true; /* tarayıcı balonları yerine kalıcı, erişilebilir iletiler */
@@ -797,9 +933,13 @@ function formlariKur() {
       GONDER[form.dataset.form](form);
     });
 
-    /* Hatalı alan düzeltilince ileti hemen kalkar */
+    /* Hatalı alan düzeltilince ileti kalkar. Kişi o sırada başka bir yere basıyorsa
+       tıklama bitene kadar beklenir; yoksa alanlar kayar ve tıklama boşa gider. */
     form.addEventListener("change", (olay) => {
-      if (olay.target.getAttribute("aria-invalid") === "true") alaniDenetle(olay.target);
+      if (olay.target.getAttribute("aria-invalid") !== "true") return;
+      const denetle = () => alaniDenetle(olay.target);
+      if (basili) document.addEventListener("pointerup", () => setTimeout(denetle), { once: true });
+      else denetle();
     });
   });
 }
@@ -819,8 +959,9 @@ function girisYap(form) {
     return;
   }
   depoyaYaz(OTURUM_ANAHTARI, kullanici);
-  sonrakiSayfadaGoster(`Hoş geldiniz, ${hesap.ad}.`);
-  location.href = hesap.sayfa;
+  sonrakiSayfadaGoster(`Hoş geldiniz, ${hesap.ad}.`, "success", true);
+  bul('[type="submit"]', form).textContent = "Oturum açılıyor…";
+  sayfayaGec(hesap.sayfa);
 }
 
 /* Giriş yapan kişinin bildiğimiz bilgileri yeniden istenmez (WCAG 3.3.7) */
@@ -830,33 +971,36 @@ function kimligiDoldur() {
   bul("#ad-soyad").value = hesap.ad;
   bul("#unvan").value = hesap.gorev;
   bul("#telefon").value = hesap.telefon;
+  bul("#eposta").value = hesap.eposta;
 }
 
-/* "Bilgi İşlem Desteği" seçilince o kategoriye özgü alanlar gösterilir.
+/* Bazı kategoriler kendine özgü alanlar açar: data-alanlar="kategori".
+   "temel" alanlar, Bilgi İşlem Desteği dışındaki bütün kategorilerde görünür.
    Seçim yalnız alanları değiştirir, formu göndermez (WCAG 3.2.2). */
 function kategoriyiKur() {
   const kategori = bul("#kategori");
   if (!kategori) return;
   const birim = bul("[data-sorumlu-birim]");
   const bosBirim = birim.textContent;
+  const gorunurMu = (grup) => (grup === "temel" ? kategori.value !== "bilgi-islem" : grup === kategori.value);
 
   function alanlariGoster() {
     birim.textContent = kategori.value ? kategori.selectedOptions[0].dataset.birim : bosBirim;
-    const ozel = kategori.value === "bilgi-islem";
-    if (bul('[data-alanlar="temel"]').hidden === ozel) return;
-    hepsi("[data-alanlar]").forEach((grup) => { grup.hidden = (grup.dataset.alanlar === "bilgi-islem") !== ozel; });
+    const degisen = hepsi("[data-alanlar]").filter((grup) => grup.hidden === gorunurMu(grup.dataset.alanlar));
+    if (!degisen.length) return;
+    degisen.forEach((grup) => { grup.hidden = !grup.hidden; });
     hatalariTemizle(kategori.form); /* gizlenen alanların hataları listede kalmaz */
-    duyur(ozel ? "Bilgi İşlem Desteği alanları gösteriliyor." : "Temel talep alanları gösteriliyor.");
+    duyur("Form alanları seçtiğiniz kategoriye göre güncellendi.");
   }
   kategori.addEventListener("change", alanlariGoster);
   alanlariGoster(); /* tarayıcı geri gelince seçimi hatırlayabilir */
 }
 
 /* Seçilen kategorideki dolu alanları "etiket: değer" olarak toplar */
-function bilgileriTopla(grup) {
+function bilgileriTopla() {
   const bilgiler = {};
   if (bul("#bina").value.trim()) bilgiler["Bina / Oda"] = bul("#bina").value.trim();
-  hepsi(`[data-alanlar="${grup}"] :is(input, select, textarea)`).forEach((alan) => {
+  hepsi("[data-alanlar]:not([hidden]) :is(input, select, textarea)").forEach((alan) => {
     if (alan.id === "konu" || (alan.type === "radio" && !alan.checked)) return;
     let deger = alan.value.trim();
     if (alan.type === "file") deger = alan.files[0] ? alan.files[0].name : "";
@@ -867,47 +1011,115 @@ function bilgileriTopla(grup) {
   return bilgiler;
 }
 
-function talepGonder(form) {
+let duzenlenenNo = null; /* düzeltilip yeniden gönderilen talebin numarası */
+
+function formdanTalep(form) {
   const secenek = bul("#kategori").selectedOptions[0];
   const ozel = secenek.value === "bilgi-islem";
-  const ad = bul("#ad-soyad").value.trim();
-  const talep = {
-    no: Math.max(...talepler.map((oge) => oge.no)) + 1,
+  return {
     kullanici: oturum() === MISAFIR ? "" : oturum(), buTarayicidan: true,
-    ad, gorev: bul("#unvan").value.trim(), telefon: bul("#telefon").value.trim(),
+    ad: bul("#ad-soyad").value.trim(), gorev: bul("#unvan").value.trim(),
+    telefon: bul("#telefon").value.trim(), eposta: bul("#eposta").value.trim(),
+    yanit: form.elements.yanit.value, oncelik: form.elements.oncelik.value,
     kategori: secenek.text, birim: secenek.dataset.birim,
     konu: ozel ? `Bilgi İşlem Desteği: ${bul("#bi-sorun").value}` : bul("#konu").value.trim(),
-    bilgiler: bilgileriTopla(ozel ? "bilgi-islem" : "temel"),
-    gecmis: [adim("Bekliyor", ad, simdi())]
+    bilgiler: bilgileriTopla(), alanlar: alanlariOku(form)
   };
-  talepleriKaydet([talep, ...talepler]);
+}
+
+/* Gönderimden önce bilgiler gözden geçirilir ve onaylanır (WCAG 3.3.4) */
+function talebiOnayaSun(form) {
+  const pencere = bul("#onay-penceresi");
+  bul("[data-onay-bilgileri]", pencere).innerHTML = bilgiListesi(formdanTalep(form));
+  pencere.showModal();
+  pencere.scrollTop = 0;
+  bul("#onay-penceresi-baslik").focus();
+}
+
+function onayiKur() {
+  const pencere = bul("#onay-penceresi");
+  if (!pencere) return;
+  const form = bul('[data-form="talep"]');
+  bul("[data-onay-don]", pencere).addEventListener("click", () => pencere.close());
+  bul("[data-onayla]", pencere).addEventListener("click", () => {
+    pencere.close();
+    talebiKaydet(form);
+  });
+  bul("[data-duzenleme-iptal]").addEventListener("click", () => {
+    formuSifirla(form);
+    bul("#taleplerim-baslik").focus();
+  });
+}
+
+function talebiKaydet(form) {
+  const yeni = formdanTalep(form);
+  const duzeltme = Boolean(duzenlenenNo);
+  const no = duzenlenenNo || Math.max(...talepler.map((oge) => oge.no)) + 1;
+
+  if (duzeltme) {
+    const sonAdim = adim("Bekliyor", yeni.ad, simdi(), "Düzeltilerek yeniden gönderildi.");
+    talepleriKaydet(talepler.map((talep) => (talep.no !== no ? talep : { ...talep, ...yeni, gecmis: [...talep.gecmis, sonAdim] })));
+  } else {
+    talepleriKaydet([{ no, ...yeni, gecmis: [adim("Bekliyor", yeni.ad, simdi())] }, ...talepler]);
+    taslagiSil();
+  }
 
   const kutu = bul("[data-talep-sonucu]");
   kutu.innerHTML =
     `<section class="result card" aria-labelledby="sonuc-baslik">
       <span class="result-icon">${simge("onay")}</span>
-      <h2 id="sonuc-baslik" tabindex="-1">Talebiniz alındı</h2>
-      <p>Takip numaranız: <strong>#${talep.no}</strong></p>
-      <p>Talebiniz incelenmek üzere ilgili birime iletildi: ${guvenli(talep.birim)}</p>
+      <h2 id="sonuc-baslik" tabindex="-1">${duzeltme ? "Talebiniz yeniden gönderildi" : "Talebiniz alındı"}</h2>
+      <p>Takip numaranız: <strong>#${no}</strong></p>
+      <p>Talebiniz incelenmek üzere ilgili birime iletildi: ${guvenli(yeni.birim)}</p>
       <div class="cluster cluster-center">
         <a class="btn" href="#taleplerim-baslik">Taleplerime Git</a>
         <button type="button" class="btn btn-secondary" data-yeni-talep>${simge("arti")}Yeni Talep Oluştur</button>
       </div>
     </section>`;
+  formuSifirla(form);
   form.hidden = true;
   /* Form gizlendiği için odak kaybolmasın: sonuç başlığına taşınır (WCAG 2.4.3) */
   bul("#sonuc-baslik").focus();
 
   bul("[data-yeni-talep]", kutu).addEventListener("click", () => {
-    form.reset();
-    kimligiDoldur();
-    hatalariTemizle(form);
-    hepsi(".file-chip", form).forEach((dosya) => dosya.remove());
-    bul("#kategori").dispatchEvent(new Event("change"));
-    kutu.innerHTML = "";
-    form.hidden = false;
+    formuAc(form);
     bul("#kategori").focus();
   });
+}
+
+function formuAc(form) {
+  bul("[data-talep-sonucu]").innerHTML = "";
+  form.hidden = false;
+}
+
+function formuSifirla(form) {
+  duzenlenenNo = null;
+  form.reset();
+  kimligiDoldur();
+  hatalariTemizle(form);
+  hepsi(".file-chip", form).forEach((dosya) => dosya.remove());
+  bul("#kategori").dispatchEvent(new Event("change"));
+  formBasliginiYaz(form);
+  taslagiYukle(form); /* düzenlemeden önce yarım kalan form varsa geri gelir */
+  sayaclariYaz(form);
+}
+
+function formBasliginiYaz(form) {
+  bul("#form-baslik").textContent = duzenlenenNo ? `Talebi Düzenle · #${duzenlenenNo}` : "Yeni Talep";
+  bul("[data-duzenleme-iptal]", form).hidden = !duzenlenenNo;
+}
+
+/* Düzeltme istenen talep, bilgileri yeniden yazdırmadan forma yüklenir (WCAG 3.3.7) */
+function duzenlemeyiBaslat(no) {
+  const form = bul('[data-form="talep"]');
+  formuSifirla(form);
+  duzenlenenNo = no;
+  bul("#talep-penceresi").close();
+  formuAc(form);
+  alanlariYaz(form, talepBul(no).alanlar);
+  bul("[data-taslak]").hidden = true;
+  formBasliginiYaz(form);
+  bul("#form-baslik").focus();
 }
 
 function durumGuncelle() {
@@ -917,14 +1129,104 @@ function durumGuncelle() {
 function talebiYonlendir() {
   const birim = bul("#yeni-birim").value;
   const not = bul("#yonlendirme-notu").value.trim();
-  islemUygula("Yönlendirildi", `${birim} birimine yönlendirildi.${not ? ` Not: ${not}` : ""}`, { birim });
+  islemUygula("Yönlendirildi", `${birim} birimine yönlendirildi.${not ? ` Not: ${not}` : ""}`, { degisiklik: { birim } });
 }
 
 /* ==========================================================================
-   12. Dosya seçimi
-   Sürükleme isteğe bağlıdır; dosya, tıklayarak ya da klavyeyle de seçilir
-   (WCAG 2.5.7).
+   12. Form kolaylıkları: taslak, karakter sayacı, dosya seçimi
    ========================================================================== */
+const TASLAK_ANAHTARI = "ktm.taslak";
+
+/* Alan değerlerini { alan: değer } olarak okur; dosya ve onay kutusu saklanmaz */
+function alanlariOku(form) {
+  const degerler = {};
+  hepsi("input, select, textarea", form).forEach((alan) => {
+    if (alan.type === "file" || alan.type === "checkbox" || (alan.type === "radio" && !alan.checked)) return;
+    if (alan.value) degerler[alan.name] = alan.value;
+  });
+  return degerler;
+}
+
+function alanlariYaz(form, degerler) {
+  hepsi("input, select, textarea", form).forEach((alan) => {
+    if (alan.type === "file" || alan.type === "checkbox" || !(alan.name in degerler)) return;
+    if (alan.type === "radio") alan.checked = alan.value === degerler[alan.name];
+    else alan.value = degerler[alan.name];
+  });
+  bul("#kategori").dispatchEvent(new Event("change"));
+  sayaclariYaz(form);
+}
+
+function taslagiSil() {
+  depoyaYaz(TASLAK_ANAHTARI, { ...depodanOku(TASLAK_ANAHTARI), [oturum()]: null });
+}
+
+function taslakNotu(metin) {
+  bul("[data-taslak-metni]").textContent = metin;
+  bul("[data-taslak]").hidden = !metin;
+}
+
+function taslagiYukle(form) {
+  const taslak = (depodanOku(TASLAK_ANAHTARI) || {})[oturum()];
+  taslakNotu(taslak ? `Taslağınız geri yüklendi (${taslak.saat}).` : "");
+  if (taslak) alanlariYaz(form, taslak.alanlar);
+}
+
+/* Yarım kalan form, kişinin kendi oturumu için bu tarayıcıda saklanır */
+function taslagiKur() {
+  const form = bul('[data-form="talep"]');
+  if (!form) return;
+  let bekleyen;
+  form.addEventListener("input", () => {
+    if (duzenlenenNo) return;
+    clearTimeout(bekleyen);
+    bekleyen = setTimeout(() => {
+      if (duzenlenenNo || form.hidden) return;
+      const saat = simdi().slice(11);
+      depoyaYaz(TASLAK_ANAHTARI, { ...depodanOku(TASLAK_ANAHTARI), [oturum()]: { alanlar: alanlariOku(form), saat } });
+      taslakNotu(`Taslak kaydedildi (${saat}).`);
+    }, 500);
+  });
+
+  bul("[data-taslak-sil]").addEventListener("click", () => {
+    const onceki = alanlariOku(form);
+    const kutu = bul("[data-sayfa-iletisi]");
+    clearTimeout(bekleyen);
+    taslagiSil();
+    formuSifirla(form);
+    iletiGoster(kutu, "Taslak silindi.", {
+      geriAl: () => {
+        alanlariYaz(form, onceki);
+        form.dispatchEvent(new Event("input"));
+        iletiGoster(kutu, "Taslak geri getirildi.");
+        bul(".alert", kutu).focus();
+      }
+    });
+    bul(".alert", kutu).focus();
+  });
+  taslagiYukle(form);
+}
+
+/* Karakter sayacı: yazarken görünür, sınıra yaklaşınca ekran okuyucuya duyurulur */
+function sayaclariYaz(kapsam) {
+  hepsi("[data-sayac]", kapsam).forEach((alan) => {
+    bul(`#${alan.id}-sayac`).textContent = `${alan.value.length} / ${alan.maxLength}`;
+  });
+}
+
+function sayaclariKur() {
+  hepsi("[data-sayac]").forEach((alan) => {
+    bul(`#${alan.id}-yardim`).insertAdjacentHTML("afterend", `<p class="help counter" id="${alan.id}-sayac"></p>`);
+    alan.addEventListener("input", () => {
+      sayaclariYaz(alan.parentElement);
+      const kalan = alan.maxLength - alan.value.length;
+      if (kalan === 20 || kalan === 0) duyur(`${kalan} karakter kaldı.`);
+    });
+  });
+  sayaclariYaz(document);
+}
+
+/* Sürükleme isteğe bağlıdır; dosya, tıklayarak ya da klavyeyle de seçilir (WCAG 2.5.7) */
 function dosyalariKur() {
   hepsi(".upload").forEach((kutu) => {
     const alan = bul('input[type="file"]', kutu);
@@ -970,5 +1272,8 @@ document.addEventListener("DOMContentLoaded", () => {
   formlariKur();
   kimligiDoldur();
   kategoriyiKur();
+  sayaclariKur();
+  taslagiKur();
+  onayiKur();
   dosyalariKur();
 });
