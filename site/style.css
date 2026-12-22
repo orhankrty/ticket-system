@@ -411,6 +411,10 @@ p a[href]:not(.btn, [href^="mailto:"]) {
   white-space: nowrap; /* ok, sözcükten ayrılıp alt satıra düşmez */
 }
 
+:root[data-text-size="200"] p a[href]:not(.btn) {
+  white-space: normal;
+}
+
 p a[href]:not(.btn, [href^="mailto:"])::after,
 .form-summary a::after {
   content: "";
