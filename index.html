@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giriş · Kampüs Talep Merkezi</title>
-  <meta name="description" content="Karadeniz Kampüsü Talep Yönetim Sistemi giriş sayfası.">
+  <title>Ana Sayfa · Kampüs Talep Merkezi</title>
+  <meta name="description" content="Kampüs Talep Merkezi: akademik ve idari taleplerin tek yerden iletildiği ve takip edildiği öğrenci projesi.">
   <meta name="theme-color" content="#b3262e">
   <link rel="icon" type="image/svg+xml" href="assets/img/amblem.svg">
   <link rel="stylesheet" href="css/tokens.css">
@@ -50,42 +50,81 @@
       </div>
     </div>
   </header>
-  <main class="public-main is-centered" id="icerik" tabindex="-1">
-    <div class="auth-card">
+  <main class="public-main wide home" id="icerik" tabindex="-1">
+    <div class="home-hero">
+      <section class="home-intro" aria-labelledby="sayfa-baslik">
+        <p class="overline">Karadeniz Kampüsü</p>
+        <h1 id="sayfa-baslik" class="display">Talep Yönetim Sistemi</h1>
+        <p class="lead">Akademik ve idari tüm taleplerini tek bir yerden ilet; hangi birimde olduğunu, ne zaman sonuçlandığını adım adım takip et.</p>
+        <div class="cluster home-actions">
+          <a class="btn" href="talep-kategorileri.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12H19M12 19L19 12L12 5"/></svg>Talep Kategorilerini İncele</a>
+          <a class="btn btn-secondary" href="misafir-talep.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8C16 10.20 14.20 12 12 12C9.79 12 8 10.20 8 8C8 5.79 9.79 4 12 4C14.20 4 16 5.79 16 8Z"/><path d="M4 21C4 18.87 4.84 16.84 6.34 15.34C7.84 13.84 9.87 13 12 13C14.12 13 16.15 13.84 17.65 15.34C19.15 16.84 20 18.87 20 21"/></svg>Misafir Talebi Oluştur</a>
+        </div>
+        <img class="home-hero-img" src="assets/img/gorsel-01-talep-merkezi.svg" width="480" height="320" alt="Bilgisayar ekranında talep durumlarını gösteren pano ve onay bildirimi">
+      </section>
+      <section class="auth-card home-login" aria-labelledby="giris-baslik">
         <header>
-          <h1>Hoş Geldiniz</h1>
-          <p>Sisteme giriş yapmak için bilgilerinizi girin.</p>
+          <h2 id="giris-baslik">Oturum Aç</h2>
+          <p>Kullanıcı adın ve şifrenle giriş yap. Rolüne göre başvuran ya da yönetici paneli açılır.</p>
         </header>
 
         <form class="form" action="panel/genel-bakis.html" method="get" data-validate data-success="panel/genel-bakis.html" data-success-admin="yonetim/panel.html">
-          <div class="form-summary" tabindex="-1" hidden data-intro="Giriş yapılamadı. Lütfen bilgilerinizi kontrol edin."></div>
+          <div class="form-summary" tabindex="-1" hidden data-intro="Giriş yapılamadı. Lütfen aşağıdaki alanları kontrol edin."></div>
+          <div class="alert alert-info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 16V12M12 8H12.01"/></svg><div class="alert-body"><p>Bu site bir öğrenci projesidir; gerçek bir kuruma ait değildir.</p></div></div>
           <div class="field">
-            <label class="label" for="eposta">Üniversite E-postası <span class="req" aria-hidden="true">*</span></label>
+            <label class="label" for="kullanici-adi">Kullanıcı adı <span class="req" aria-hidden="true">*</span></label>
             <div class="input-wrap">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4H20C21.10 4 22 4.89 22 6V18C22 19.10 21.10 20 20 20H4C2.89 20 2 19.10 2 18V6C2 4.89 2.89 4 4 4Z"/><path d="M22 7L12 13L2 7"/></svg>
-              <input class="input" type="email" id="eposta" name="eposta" required autocomplete="email" placeholder="ornek@kampus.edu.tr" data-uni-email data-admin-match="^(selin\.arslan|yonetici)@">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8C16 10.20 14.20 12 12 12C9.79 12 8 10.20 8 8C8 5.79 9.79 4 12 4C14.20 4 16 5.79 16 8Z"/><path d="M4 21C4 18.87 4.84 16.84 6.34 15.34C7.84 13.84 9.87 13 12 13C14.12 13 16.15 13.84 17.65 15.34C19.15 16.84 20 18.87 20 21"/></svg>
+              <input class="input" type="text" id="kullanici-adi" name="kullanici-adi" required minlength="3" maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="kullanici-adi-yardim" data-username data-admin-match="^(selin\.arslan|yonetici)$">
             </div>
+            <p class="help" id="kullanici-adi-yardim">Örnek: elif.kaya</p>
           </div>
           <div class="field">
             <label class="label" for="sifre">Şifre <span class="req" aria-hidden="true">*</span></label>
             <div class="input-wrap">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 11H19C20.10 11 21 11.89 21 13V20C21 21.10 20.10 22 19 22H5C3.89 22 3 21.10 3 20V13C3 11.89 3.89 11 5 11Z"/><path d="M7 11V7C7 5.67 7.52 4.40 8.46 3.46C9.40 2.52 10.67 2 12 2C13.32 2 14.59 2.52 15.53 3.46C16.47 4.40 17 5.67 17 7V11"/></svg>
-              <input class="input" type="password" id="sifre" name="sifre" required minlength="6" autocomplete="current-password">
+              <input class="input" type="password" id="sifre" name="sifre" required minlength="6" autocomplete="current-password" aria-describedby="sifre-yardim">
               <button type="button" class="icon-btn input-action" data-password-toggle aria-controls="sifre" aria-pressed="false" aria-label="Şifreyi göster"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12C2 12 5.5 5 12 5C18.5 5 22 12 22 12C22 12 18.5 19 12 19C5.5 19 2 12 2 12Z"/><path d="M15 12C15 13.65 13.65 15 12 15C10.34 15 9 13.65 9 12C9 10.34 10.34 9 12 9C13.65 9 15 10.34 15 12Z"/></svg></button>
             </div>
-
+            <p class="help" id="sifre-yardim">En az 6 karakter. Şifreni yapıştırabilir, göz simgesiyle görebilirsin.</p>
           </div>
-          <p class="form-meta"><a href="sifremi-unuttum.html">Şifremi unuttum</a></p>
           <button type="submit" class="btn btn-block" data-busy="Giriş yapılıyor…"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3H19C19.53 3 20.03 3.21 20.41 3.58C20.78 3.96 21 4.46 21 5V19C21 19.53 20.78 20.03 20.41 20.41C20.03 20.78 19.53 21 19 21H15"/><path d="M10 7L15 12L10 17M15 12H3"/></svg>Giriş Yap</button>
-          <p class="divider">veya</p>
-          <a class="btn btn-secondary btn-block" href="misafir-talep.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8C16 10.20 14.20 12 12 12C9.79 12 8 10.20 8 8C8 5.79 9.79 4 12 4C14.20 4 16 5.79 16 8Z"/><path d="M4 21C4 18.87 4.84 16.84 6.34 15.34C7.84 13.84 9.87 13 12 13C14.12 13 16.15 13.84 17.65 15.34C19.15 16.84 20 18.87 20 21"/></svg>E-postası Olmayan Personel İçin Talep Oluştur</a>
-          <p class="demo-note">Örnek hesaplar (gösterim amaçlı, veri gönderilmez): öğrenci <code>elif.kaya@kampus.edu.tr</code>, yönetici <code>selin.arslan@kampus.edu.tr</code>; şifre en az 6 karakter.</p>
+          <div class="login-links">
+            <a href="sifremi-unuttum.html">Şifremi unuttum</a>
+            <p>Hesabın yok mu? <a href="kayit.html">Kayıt ol</a></p>
+          </div>
+          <p class="demo-note">Örnek kullanıcı adları (veri gönderilmez): başvuran <code>elif.kaya</code>, yönetici <code>selin.arslan</code>; şifre en az 6 karakter.</p>
         </form>
-        <div class="auth-links">
-          <p>Hesabın yok mu? <a href="kayit.html">Kayıt ol</a></p>
-          <a href="erisilebilirlik.html">Erişilebilirlik beyanı</a>
-        </div>
+      </section>
     </div>
+    <section class="home-steps" aria-labelledby="adimlar-baslik">
+      <h2 id="adimlar-baslik">Nasıl çalışır?</h2>
+      <ol class="step-grid">
+        <li class="step-card">
+          <img src="assets/img/gorsel-02-talep-olustur.svg" width="240" height="160" alt="Form dolduran kalem">
+          <h3>1. Talebini oluştur</h3>
+          <p>Uygun kategoriyi seç, formu doldur ve istersen bir dosya ekle.</p>
+          <a href="talep-kategorileri.html">Talep kategorilerini incele</a>
+        </li>
+        <li class="step-card">
+          <img src="assets/img/gorsel-03-birim-inceler.svg" width="240" height="160" alt="Belgeyi inceleyen büyüteç ve onay işareti">
+          <h3>2. Birim inceler</h3>
+          <p>Talebin ilgili birimin yöneticisine iletilir; gerekirse başka birime yönlendirilir.</p>
+        </li>
+        <li class="step-card">
+          <img src="assets/img/gorsel-04-sonucu-takip-et.svg" width="240" height="160" alt="Durum adımlarını ve bildirimi gösteren telefon">
+          <h3>3. Sonucu takip et</h3>
+          <p>Her durum değişikliğinde bildirim alırsın; eksik bilgi istenirse düzeltip yeniden gönderirsin.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="home-band" aria-labelledby="misafir-baslik">
+      <div>
+        <h2 id="misafir-baslik" class="h3">E-postası olmayan personel misin?</h2>
+        <p>Hesap açmadan, iletişim bilgilerinle misafir talebi oluşturabilirsin.</p>
+      </div>
+      <a class="btn" href="misafir-talep.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12H19M12 19L19 12L12 5"/></svg>Misafir Talebi Oluştur</a>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">

@@ -29,13 +29,14 @@ ardından `http://localhost:8000` adresine gidin (VS Code “Live Server” de o
 
 ### Örnek hesaplar
 
-Giriş formu gerçek doğrulama yapmaz. Biçimi doğru her `@kampus.edu.tr` veya `@ogr.kampus.edu.tr` adresi ve en az 6 karakterli
-bir şifre kabul edilir.
+Ana Sayfadaki oturum açma formu **kullanıcı adı + şifre** ister ve yalnız ön yüzde doğrulama yapar: harf, rakam, nokta,
+tire veya alt çizgiden oluşan en az 3 karakterli her kullanıcı adı ve en az 6 karakterli bir şifre kabul edilir. Şifre
+alanına yapıştırma engellenmez, göz simgesiyle şifre gösterilebilir; bulmaca veya ezber testi yoktur.
 
-| E-posta | Açılan ekran |
+| Kullanıcı adı | Açılan ekran |
 |---|---|
-| `selin.arslan@kampus.edu.tr` veya `yonetici@kampus.edu.tr` | Yönetici Paneli (`yonetim/panel.html`) |
-| `elif.kaya@kampus.edu.tr` veya başka bir adres | Başvuran · Genel Bakış (`panel/genel-bakis.html`) |
+| `selin.arslan` veya `yonetici` | Yönetici Paneli (`yonetim/panel.html`) |
+| `elif.kaya` veya başka bir kullanıcı adı | Başvuran · Genel Bakış (`panel/genel-bakis.html`) |
 
 Hesap gerektirmeyen yol: **Misafir olarak talep oluştur** (`misafir-talep.html`).
 

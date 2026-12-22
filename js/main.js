@@ -419,6 +419,8 @@
       msg = "Geçerli bir e-posta adresi girin (ör. ad.soyad@kampus.edu.tr).";
     } else if (v && input.hasAttribute("data-uni-email") && !/@(ogr\.)?kampus\.edu\.tr$/i.test(v)) {
       msg = "Üniversite e-posta adresinizi girin (@kampus.edu.tr).";
+    } else if (v && input.hasAttribute("data-username") && !/^[a-z0-9._-]+$/i.test(v)) {
+      msg = "Kullanıcı adı yalnız harf, rakam, nokta, tire ve alt çizgi içerebilir (ör. elif.kaya).";
     } else if (v && input.type === "tel" && !/^\+?[0-9\s()-]{10,}$/.test(v)) {
       msg = input.getAttribute("data-msg-pattern") || "Geçersiz veya eksik numara formatı";
     } else if (v && input.minLength > 0 && v.length < input.minLength) {
@@ -458,7 +460,8 @@
     if (field) field.classList.toggle("has-error", !!msg);
     if (err) {
       err.innerHTML = msg ? icon("x-circle", "icon-sm") + "<span></span>" : "";
-      if (msg) $("span", err).textContent = msg;
+      /* Hata yalnız renkle değil, "Hata:" öneki, simge ve metinle bildirilir (WCAG 1.4.1, 3.3.1) */
+      if (msg) $("span", err).textContent = "Hata: " + msg;
     }
   }
 
