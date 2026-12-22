@@ -2023,6 +2023,21 @@ main[tabindex="-1"]:focus {
   white-space: normal;
 }
 
+/* 320 px genişlikte %200 yazıda bile pencere yana taşmaz */
+.request-layout,
+.request-detail {
+  overflow-wrap: anywhere;
+}
+
+.request-detail .status {
+  max-width: 100%;
+  white-space: normal;
+}
+
+:root[data-text-size="200"] .dialog-inner {
+  padding: min(var(--space-6), 5vw);
+}
+
 .request-layout h3,
 .request-detail h3 {
   font-size: var(--text-lg);
@@ -2042,7 +2057,8 @@ main[tabindex="-1"]:focus {
 }
 
 .meta dt {
-  flex: 0 0 8.5rem;
+  flex: 0 1 8.5rem;
+  min-width: 0;
   color: var(--color-text-secondary);
 }
 
