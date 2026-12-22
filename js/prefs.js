@@ -6,7 +6,7 @@
  */
 (function () {
   "use strict";
-  var KEY = "samu.a11y";
+  var KEY = "ktm.a11y";
   var ALLOWED = {
     theme: ["light", "dark", "contrast"],
     textSize: ["100", "125", "150", "200"],
@@ -48,7 +48,7 @@
     var reduce = prefs.motion === "reduce" ||
       (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     var forced = /[?&]acilis(=|&|$)/.test(window.location.search);
-    if (forced || (!reduce && !sessionStorage.getItem("samu.preloaded"))) {
+    if (forced || (!reduce && !sessionStorage.getItem("ktm.preloaded"))) {
       root.classList.add("is-preloading");
     }
   } catch (e) { /* sessionStorage kapalıysa açılış ekranı gösterilmez */ }

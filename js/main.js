@@ -187,6 +187,38 @@
   }
 
   /* ------------------------------------------------------------------
+   * 1b. Herkese açık sayfalarda üst menü (960px altı aç/kapa)
+   * Menü her sayfada aynı yerdedir; dar ekranda "Menü" düğmesi açar,
+   * Esc veya düğme kapatır ve odak düğmeye döner (WCAG 2.1.1, 3.2.3).
+   * ------------------------------------------------------------------ */
+  var navToggle = $("[data-nav-toggle]");
+  var siteMenu = $("#site-menu");
+
+  function setNavOpen(open, returnFocus) {
+    if (!navToggle || !siteMenu) return;
+    navToggle.setAttribute("aria-expanded", String(open));
+    siteMenu.classList.toggle("is-open", open);
+    var label = $("[data-nav-toggle-label]", navToggle);
+    if (label) label.textContent = open ? "Kapat" : "Menü";
+    if (!open && returnFocus) navToggle.focus();
+  }
+
+  if (navToggle && siteMenu) {
+    navToggle.addEventListener("click", function () {
+      setNavOpen(navToggle.getAttribute("aria-expanded") !== "true", false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") setNavOpen(false, true);
+    });
+    document.addEventListener("click", function (e) {
+      if (navToggle.getAttribute("aria-expanded") === "true" && !e.target.closest(".site-header")) setNavOpen(false, false);
+    });
+    window.matchMedia("(min-width: 960px)").addEventListener("change", function (mq) {
+      if (mq.matches) setNavOpen(false, false);
+    });
+  }
+
+  /* ------------------------------------------------------------------
    * 2. Açılır menüler (kullanıcı menüsü)
    * ------------------------------------------------------------------ */
   $$("[data-menu-toggle]").forEach(function (btn) {
@@ -666,9 +698,9 @@
   });
 
   /* ------------------------------------------------------------------
-   * 11. Erişilebilirlik ayarları (localStorage "samu.a11y")
+   * 11. Erişilebilirlik ayarları (localStorage "ktm.a11y")
    * ------------------------------------------------------------------ */
-  var A11Y_KEY = "samu.a11y";
+  var A11Y_KEY = "ktm.a11y";
   var ATTR = {
     theme: "data-theme",
     textSize: "data-text-size",
@@ -855,7 +887,7 @@
   /* ------------------------------------------------------------------
    * Açılış ekranı (preloader): sayfa açılışından itibaren 2,4 sn görünür,
    * 0,3 sn'de solar (toplam 2,7 sn). Herhangi bir tuş veya tıklama atlar.
-   * Oturum başına bir kez gösterilir (sessionStorage "samu.preloaded").
+   * Oturum başına bir kez gösterilir (sessionStorage "ktm.preloaded").
    * ------------------------------------------------------------------ */
   (function preloader() {
     var root = document.documentElement;
@@ -866,7 +898,7 @@
     function finish() {
       if (done) return;
       done = true;
-      try { sessionStorage.setItem("samu.preloaded", "1"); } catch (e) { /* yok say */ }
+      try { sessionStorage.setItem("ktm.preloaded", "1"); } catch (e) { /* yok say */ }
       el.classList.add("is-leaving");
       window.setTimeout(function () {
         root.classList.remove("is-preloading");

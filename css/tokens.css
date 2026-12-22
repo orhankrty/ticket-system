@@ -120,6 +120,7 @@
   --sidebar-width: 16.5rem; /* 264 */
   --topbar-height: 4rem; /* 64 */
   --content-max: 82rem;
+  --site-max: 78rem; /* herkese açık sayfalar: 1200px içerik + kenar boşluğu */
   --focus-width: 2px;
   --focus-offset: 2px;
   --focus-ring: 0 0 0 var(--focus-offset) var(--color-bg-surface),

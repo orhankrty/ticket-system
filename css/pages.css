@@ -83,11 +83,6 @@
   color: var(--color-text-primary);
 }
 
-/* ---------- Herkese açık üst bilgi ---------- */
-.public-header .brand {
-  margin-right: auto;
-}
-
 /* ---------- Sonuç ekranı (gönderildi / oturum bitti) ---------- */
 .result {
   display: flex;
@@ -151,32 +146,6 @@
 @media (max-width: 639px) {
   .form-actions .btn {
     flex: 1 1 100%;
-  }
-}
-
-/* ---------- Giriş ekranı üst araçları (tema, erişilebilirlik) ---------- */
-.auth-main {
-  position: relative;
-  flex-direction: column;
-}
-
-.auth-tools {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  display: flex;
-  gap: var(--space-2);
-}
-
-.auth-brand .display {
-  color: inherit;
-}
-
-@media (max-width: 639px) {
-  .auth-tools {
-    position: static;
-    align-self: flex-end;
-    margin-bottom: var(--space-2);
   }
 }
 
@@ -584,8 +553,7 @@ main[tabindex="-1"]:focus {
   dialog,
   form.card,
   .site-footer,
-  .public-header,
-  .auth-tools {
+  .site-header {
     display: none !important;
   }
 
