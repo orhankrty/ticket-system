@@ -306,6 +306,7 @@ body {
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-wrap: break-word; /* uzun sözcükler dar ekranda taşmaz */
 }
 
 img,
@@ -347,6 +348,7 @@ h1 {
   line-height: calc(var(--leading-h1) * var(--leading-scale));
   font-weight: var(--weight-bold);
   letter-spacing: calc(-0.5px + var(--letter-spacing-extra));
+  overflow-wrap: anywhere;
 }
 
 h2 {
@@ -562,6 +564,12 @@ main[tabindex="-1"]:focus {
   border-bottom: 1px solid var(--color-border-default);
 }
 
+/* Büyük yazıda üst bilgi uzar; sabit kalmaz ki odaklanan öğeyi örtmesin (WCAG 2.4.11) */
+:root[data-text-size="150"] .site-header,
+:root[data-text-size="200"] .site-header {
+  position: static;
+}
+
 .site-header-inner,
 .site-footer-inner {
   width: 100%;
@@ -578,6 +586,10 @@ main[tabindex="-1"]:focus {
   min-height: 4.5rem;
 }
 
+.brand > span {
+  min-width: 0;
+}
+
 .site-header .brand {
   flex-shrink: 0;
   padding: 0;
@@ -586,16 +598,19 @@ main[tabindex="-1"]:focus {
 .site-menu {
   display: flex;
   flex: 1;
+  min-width: 0;
   align-items: center;
   gap: var(--space-4);
 }
 
 .site-nav {
   flex: 1;
+  min-width: 0;
 }
 
 .site-nav ul {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-2);
   margin: 0;
@@ -726,6 +741,7 @@ main[tabindex="-1"]:focus {
 
 .site-footer a {
   display: inline-block;
+  overflow-wrap: anywhere;
   padding: 2px 0;
   text-decoration: underline;
 }
@@ -805,6 +821,8 @@ main[tabindex="-1"]:focus {
   }
 
   .site-header .brand {
+    flex-shrink: 1;
+    min-width: 0;
     gap: var(--space-2);
   }
 
@@ -1064,6 +1082,7 @@ main[tabindex="-1"]:focus {
 }
 
 .input:focus-visible,
+.input:focus-within,
 .select:focus-visible,
 .textarea:focus-visible {
   outline: 2px solid transparent; /* zorlanmış renk modunda görünür olur */
@@ -1470,6 +1489,8 @@ main[tabindex="-1"]:focus {
 
 .accordion-trigger span {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .accordion-trigger .icon {
@@ -1682,6 +1703,18 @@ main[tabindex="-1"]:focus {
 
 .home-band .btn {
   flex-shrink: 0;
+}
+
+/* Yazı boyutu ayarla büyütülünce iki sütun alt alta geçer (WCAG 1.4.4) */
+:root[data-text-size="150"] .home-hero,
+:root[data-text-size="200"] .home-hero,
+:root[data-text-size="150"] .guest-layout,
+:root[data-text-size="200"] .guest-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-text-size="200"] .step-grid {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (max-width: 1023px) {

@@ -16,6 +16,19 @@ Web Erişilebilirliği dersi projesidir.
 - Sistem kuralları (roller, durum geçişleri, yetkiler) referans sistemle birebir aynıdır.
 - Tasarım kaynağı: Figma (sayfa 25–32).
 
+## Teslim sürümü: `site/`
+
+OYG207 yönergesine göre teslim edilen üç sayfalık site `site/` klasöründedir ve tek başına çalışır:
+`site/index.html` dosyasını çift tıklayarak açmak yeterlidir.
+
+- `index.html`: tanıtım, oturum açma formu, üç adım
+- `talep-kategorileri.html`: kategori tablosu ve sıkça sorulan sorular (akordeon)
+- `misafir-talep.html`: başvuru formu
+- `style.css`, `script.js`: üç sayfanın ortak stil ve betik dosyası
+- `assets/`: amblem, beş özgün görsel ve Inter yazı tipi
+
+Aşağıdaki bölümler, repoda duran tam sistemi (kök klasör) anlatır.
+
 ## Çalıştırma
 
 Derleme adımı yoktur. `index.html` dosyasını tarayıcıda açmak yeterlidir.
