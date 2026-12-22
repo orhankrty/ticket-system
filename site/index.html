@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-yetki="oturum">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Talep Oluştur · Kampüs Talep Merkezi</title>
-  <meta name="description" content="Talep oluşturma formu ve gönderdiğin taleplerin güncel durumu.">
+  <meta name="description" content="Talep oluşturma formu ve gönderilen taleplerin güncel durumu.">
   <meta name="theme-color" content="#b3262e">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' width='96' height='96'%3E%3Ccircle cx='48' cy='48' r='48' fill='%23fff'/%3E%3Ccircle cx='48' cy='48' r='44' fill='%23b3262e'/%3E%3Ccircle cx='48' cy='48' r='38' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M48 22 L70 33 L48 44 L26 33 Z' fill='%23fff'/%3E%3Cpath d='M34 38 V50 C34 56 62 56 62 50 V38 L48 45 Z' fill='%23fff'/%3E%3Crect x='68' y='33' width='2.5' height='14' rx='1' fill='%23fff'/%3E%3Cpath d='M26 64 C32 60 37 68 43 64 S54 60 60 64 S66 68 70 64' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M30 71 C35 67 40 75 45 71 S55 67 60 71 S64 74 66 71' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -18,42 +18,81 @@
         <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' width='96' height='96'%3E%3Ccircle cx='48' cy='48' r='48' fill='%23fff'/%3E%3Ccircle cx='48' cy='48' r='44' fill='%23b3262e'/%3E%3Ccircle cx='48' cy='48' r='38' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M48 22 L70 33 L48 44 L26 33 Z' fill='%23fff'/%3E%3Cpath d='M34 38 V50 C34 56 62 56 62 50 V38 L48 45 Z' fill='%23fff'/%3E%3Crect x='68' y='33' width='2.5' height='14' rx='1' fill='%23fff'/%3E%3Cpath d='M26 64 C32 60 37 68 43 64 S54 60 60 64 S66 68 70 64' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M30 71 C35 67 40 75 45 71 S55 67 60 71 S64 74 66 71' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" alt="" width="40" height="40">
         <span><span class="brand-name">Karadeniz Kampüsü</span><span class="brand-sub">Talep Yönetim Sistemi</span></span>
       </a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" data-nav-toggle><svg class="icon nav-icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6H20M4 12H20M4 18H20"/></svg><svg class="icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg><span data-nav-toggle-label>Menü</span></button>
-      <div class="site-menu" id="site-menu">
-        <nav class="site-nav" aria-label="Ana menü">
+      <div class="menu-box">
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" data-nav-toggle><svg class="icon nav-icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6H20M4 12H20M4 18H20"/></svg><svg class="icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg><span data-nav-toggle-label>Menü</span></button>
+        <nav class="site-nav" id="site-menu" aria-label="Ana menü">
           <ul>
             <li><a href="index.html" aria-current="page">Talep Oluştur</a></li>
             <li><a href="admin.html">Talep Yönetimi</a></li>
-            <li><a href="login.html">Giriş</a></li>
+            <li><a href="login.html">Giriş ve Yardım</a></li>
           </ul>
         </nav>
-        <div class="site-tools">
-          <p class="user-name" data-kullanici hidden></p>
-          <button type="button" class="btn btn-neutral btn-sm" data-cikis hidden>Çıkış Yap</button>
-          <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Koyu tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 3V21C14.38 21 16.67 20.05 18.36 18.36C20.05 16.67 21 14.38 21 12C21 9.61 20.05 7.32 18.36 5.63C16.67 3.94 14.38 3 12 3Z" fill="currentColor"/></svg></button>
-          <button type="button" class="icon-btn" data-dialog-open="erisilebilirlik-ayarlari" aria-label="Erişilebilirlik ayarları"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg></button>
+      </div>
+      <div class="site-tools">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Koyu tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 3V21C14.38 21 16.67 20.05 18.36 18.36C20.05 16.67 21 14.38 21 12C21 9.61 20.05 7.32 18.36 5.63C16.67 3.94 14.38 3 12 3Z" fill="currentColor"/></svg></button>
+        <button type="button" class="icon-btn" data-dialog-open="erisilebilirlik-ayarlari" aria-label="Erişilebilirlik ayarları"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg></button>
+        <div class="user-box" data-kullanici-kutusu hidden>
+          <p class="user-name"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><span class="sr-only">Oturum: </span><span data-kullanici></span></p>
+          <button type="button" class="btn btn-neutral btn-sm" data-cikis>Çıkış Yap</button>
         </div>
       </div>
     </div>
   </header>
-  <main class="public-main wide request" id="icerik" tabindex="-1">
+  <main class="public-main" id="icerik" tabindex="-1">
     <div class="page-message" role="status" data-sayfa-iletisi></div>
+    <noscript><p>Bu sistemde oturum açmak ve talep göndermek için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
     <header class="page-intro">
-      <p class="overline">Karadeniz Kampüsü · Talep Yönetim Sistemi</p>
-      <h1>Talep Oluştur</h1>
-      <p class="lead">Talebini tek bir yerden ilet, durumunu bu sayfadan takip et. Giriş yapmadan da gönderebilirsin.</p>
+      <div>
+        <h1>Talep Oluştur</h1>
+        <p class="lead">Talebinizi ilgili birime iletin, durumunu bu sayfadan takip edin.</p>
+      </div>
+      <a class="btn btn-secondary" href="#taleplerim-baslik">Taleplerime Git</a>
     </header>
-    <div class="guest-layout">
-      <div class="guest-main">
-        <div class="form-status" role="status" data-talep-sonucu></div>
-        <form class="card card-lg form guest-form" action="index.html" method="post" data-form="talep" aria-labelledby="form-baslik">
-          <h2 id="form-baslik">Talep bilgileri</h2>
-          <div class="form-summary" tabindex="-1" hidden data-intro="Talep gönderilemedi. Aşağıdaki alanları düzelt."></div>
-          <p class="help">Zorunlu alanlar <span class="req" aria-hidden="true">*</span><span class="sr-only">yıldız</span> ile işaretlidir.</p>
-          <div class="field">
-            <label class="label" for="kategori">Talep Kategorisi <span class="req" aria-hidden="true">*</span></label>
-            <select class="select" id="kategori" name="kategori" required aria-describedby="kategori-yardim">
-            <option value="">Seç...</option>
+    <div class="form-status" role="status" data-talep-sonucu></div>
+    <form class="card form request-form" action="index.html" method="post" data-form="talep" aria-labelledby="form-baslik">
+      <div class="card-head">
+        <h2 id="form-baslik">Yeni Talep</h2>
+        <p class="help">Zorunlu alanlar <span class="req" aria-hidden="true">*</span><span class="sr-only">yıldız</span> ile işaretlidir.</p>
+      </div>
+      <div class="form-summary" tabindex="-1" hidden data-intro="Talep gönderilemedi. Aşağıdaki alanları düzeltin."></div>
+          <fieldset class="form-section">
+            <legend>Başvuran bilgileri</legend>
+            <p class="section-note">Size ulaşabilmemiz için gereklidir.</p>
+            <div class="section-fields">
+              <div class="form-row">
+                <div class="field">
+                  <label class="label" for="ad-soyad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="ad-soyad" required name="ad-soyad" autocomplete="name">
+                </div>
+                <div class="field">
+                  <label class="label" for="unvan">Bölüm/Görev <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="unvan" required aria-describedby="unvan-yardim" name="unvan" autocomplete="organization-title">
+                  <p class="help" id="unvan-yardim">Örn: Bilgisayar Mühendisliği, Temizlik Personeli</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label class="label" for="telefon">Telefon Numarası <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="tel" id="telefon" required aria-describedby="telefon-yardim" name="telefon" autocomplete="tel">
+                  <p class="help" id="telefon-yardim">En az 10 rakam. Örn: 0555 000 00 00</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="bina">Bina / Oda Bilgisi <span class="optional">(isteğe bağlı)</span></label>
+                  <input class="input" type="text" id="bina" aria-describedby="bina-yardim" name="bina">
+                  <p class="help" id="bina-yardim">Örn: Mühendislik Fakültesi kantini</p>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="form-section">
+            <legend>Talep bilgileri</legend>
+            <p class="section-note">Talebiniz, seçtiğiniz kategorinin sorumlu birimine iletilir.</p>
+            <div class="section-fields">
+              <div class="form-row">
+                <div class="field">
+                  <label class="label" for="kategori">Talep Kategorisi <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="kategori" name="kategori" required aria-describedby="kategori-yardim">
+            <option value="">Seçiniz</option>
             <option value="diger" data-birim="Sistem Yöneticisi">Diğer</option>
             <option value="akademik-itiraz" data-birim="Öğrenci İşleri Daire Bşk.">Akademik İtiraz</option>
             <option value="bap" data-birim="BAP Koordinatörlüğü">BAP Proje Destek Başvurusu</option>
@@ -80,124 +119,114 @@
             <option value="yatay-gecis" data-birim="Öğrenci İşleri Daire Bşk.">Yatay Geçiş, Çift Anadal ve Muafiyet İşlemleri</option>
             <option value="yemekhane" data-birim="Sağlık, Kültür ve Spor Daire Bşk.">Yemekhane, Beslenme ve Sağlık</option>
             <option value="yurt" data-birim="Sağlık, Kültür ve Spor Daire Bşk.">Yurt, Barınma ve Konaklama Hizmetleri</option>
-            </select>
-            <p class="help" id="kategori-yardim">Uygun kategori yoksa “Diğer” seçeneğini kullan.</p>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label class="label" for="ad-soyad">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" type="text" id="ad-soyad" required name="ad-soyad" autocomplete="name">
-            </div>
-            <div class="field">
-              <label class="label" for="unvan">Bölüm/Görev <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" type="text" id="unvan" required aria-describedby="unvan-yardim" name="unvan" autocomplete="organization-title">
-              <p class="help" id="unvan-yardim">Örn: Bilgisayar Mühendisliği, Temizlik Personeli</p>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label class="label" for="telefon">Telefon Numarası <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" type="tel" id="telefon" required aria-describedby="telefon-yardim" name="telefon" autocomplete="tel">
-              <p class="help" id="telefon-yardim">En az 10 rakam. Örn: 0555 000 00 00</p>
-            </div>
-            <div class="field">
-              <label class="label" for="bina">Bina / Oda Bilgisi <span class="optional">(isteğe bağlı)</span></label>
-              <input class="input" type="text" id="bina" aria-describedby="bina-yardim" name="bina">
-              <p class="help" id="bina-yardim">Örn: Mühendislik Fakültesi kantini</p>
-            </div>
-          </div>
-          <div class="stack" id="temel-alanlar">
-            <div class="field">
-              <label class="label" for="konu">Konu <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" type="text" id="konu" required aria-describedby="konu-yardim" name="konu" maxlength="200">
-              <p class="help" id="konu-yardim">En fazla 200 karakter</p>
-            </div>
-            <div class="field">
-              <label class="label" for="gerekce">Neden İhtiyaç Duyuldu? <span class="req" aria-hidden="true">*</span></label>
-              <textarea class="textarea" id="gerekce" required aria-describedby="gerekce-yardim" name="gerekce" rows="3" maxlength="1000"></textarea>
-              <p class="help" id="gerekce-yardim">Talebinin gerekçesini kısaca yaz.</p>
-            </div>
-            <div class="field">
-              <label class="label" for="aciklama">Detaylı Açıklama <span class="req" aria-hidden="true">*</span></label>
-              <textarea class="textarea" id="aciklama" required name="aciklama" rows="5" maxlength="4000"></textarea>
-            </div>
-            <div class="field">
-              <label class="label" for="ek-dosya">Ek Dosya <span class="optional">(isteğe bağlı)</span></label>
-              <div class="upload" data-output="ek-dosya-sonuc">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15V19C21 19.53 20.78 20.03 20.41 20.41C20.03 20.78 19.53 21 19 21H5C4.46 21 3.96 20.78 3.58 20.41C3.21 20.03 3 19.53 3 19V15"/><path d="M7 8L12 3L17 8M12 3V15"/></svg>
-                <span class="upload-title">Dosyayı sürükle veya bilgisayardan seç</span>
-                <span class="help" id="ek-dosya-yardim">Tek dosya · en fazla 10 MB (JPG, PNG, PDF, DOC, DOCX, XLS, XLSX)</span>
-                <input type="file" id="ek-dosya" name="ek-dosya" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" aria-describedby="ek-dosya-yardim">
+                  </select>
+                  <p class="help" id="kategori-yardim">Uygun kategori yoksa “Diğer” seçeneğini kullanın.</p>
+                </div>
+                <div class="field">
+                  <span class="label" id="birim-etiket">Sorumlu Birim</span>
+                  <output class="readout" for="kategori" aria-labelledby="birim-etiket" data-sorumlu-birim>Kategori seçildiğinde gösterilir</output>
+                  <p class="help"><button type="button" class="link-btn" data-dialog-open="kategori-tablosu">Kategori tablosunu aç</button></p>
+                </div>
               </div>
-              <div id="ek-dosya-sonuc" aria-live="polite"></div>
-            </div>
-          </div>
-          <div class="stack" id="bilgi-islem-alanlari" hidden>
-            <div class="alert alert-info"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 16V12M12 8H12.01"/></svg><div class="alert-body"><p>Bilgi İşlem Desteği için cihaz ve bağlantı bilgilerini de soruyoruz.</p></div></div>
-            <div class="form-row">
-              <div class="field">
-                <label class="label" for="bi-mac">Cihaz MAC Adresi <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" type="text" id="bi-mac" required aria-describedby="bi-mac-yardim" name="bi-mac" autocapitalize="characters" spellcheck="false" data-mac>
-                <p class="help" id="bi-mac-yardim">Cihazın ağ ayarlarında yazar. Örn: 3C:52:82:4A:1F:90</p>
+              <div class="stack" data-alanlar="temel">
+                <div class="field">
+                  <label class="label" for="konu">Konu <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="konu" required aria-describedby="konu-yardim" name="konu" maxlength="200">
+                  <p class="help" id="konu-yardim">En fazla 200 karakter</p>
+                </div>
+              <div class="form-row">
+                <div class="field">
+                  <label class="label" for="gerekce">Neden İhtiyaç Duyuldu? <span class="req" aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="gerekce" required aria-describedby="gerekce-yardim" name="gerekce" rows="4" maxlength="1000"></textarea>
+                  <p class="help" id="gerekce-yardim">Talebinizin gerekçesini kısaca yazın.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="aciklama">Detaylı Açıklama <span class="req" aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="aciklama" required aria-describedby="aciklama-yardim" name="aciklama" rows="4" maxlength="4000"></textarea>
+                  <p class="help" id="aciklama-yardim">Birimin bilmesi gereken ayrıntıları ekleyin.</p>
+                </div>
               </div>
-              <div class="field">
-                <label class="label" for="bi-sorun">Sorun Türü <span class="req" aria-hidden="true">*</span></label>
-                <select class="select" id="bi-sorun" required name="bi-sorun"><option value="">Seç...</option><option>Ağ / Wi-Fi</option><option>E-posta</option><option>Yazılım</option><option>Donanım</option></select>
               </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label class="label" for="bi-tarih">Sorunun Başladığı Tarih <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" type="date" id="bi-tarih" required name="bi-tarih">
+              <div class="stack" data-alanlar="bilgi-islem" hidden>
+              <div class="form-row">
+                <div class="field">
+                  <label class="label" for="bi-mac">Cihaz MAC Adresi <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="text" id="bi-mac" required aria-describedby="bi-mac-yardim" name="bi-mac" autocapitalize="characters" spellcheck="false" data-mac>
+                  <p class="help" id="bi-mac-yardim">Cihazın ağ ayarlarında yazar. Örn: 3C:52:82:4A:1F:90</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="bi-sorun">Sorun Türü <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="bi-sorun" required name="bi-sorun"><option value="">Seçiniz</option><option>Ağ / Wi-Fi</option><option>E-posta</option><option>Yazılım</option><option>Donanım</option></select>
+                </div>
               </div>
-              <div class="field">
-                <label class="label" for="bi-saat">Uygun Görüşme Saati <span class="optional">(isteğe bağlı)</span></label>
-                <input class="input" type="time" id="bi-saat" name="bi-saat">
+              <div class="form-row">
+                <div class="field">
+                  <label class="label" for="bi-tarih">Sorunun Başladığı Tarih <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="date" id="bi-tarih" required name="bi-tarih">
+                </div>
+                <div class="field">
+                  <label class="label" for="bi-saat">Uygun Görüşme Saati <span class="optional">(isteğe bağlı)</span></label>
+                  <input class="input" type="time" id="bi-saat" name="bi-saat">
+                </div>
+              </div>
+                <fieldset class="fieldset field">
+                  <legend class="label">Bağlantı Tipi <span class="req" aria-hidden="true">*</span></legend>
+                  <div class="choice-group">
+                    <label class="choice"><input type="radio" id="bi-baglanti-1" name="bi-baglanti" value="Kablolu" required> Kablolu</label>
+                    <label class="choice"><input type="radio" id="bi-baglanti-2" name="bi-baglanti" value="Kablosuz" required> Kablosuz</label>
+                    <label class="choice"><input type="radio" id="bi-baglanti-3" name="bi-baglanti" value="VPN" required> VPN</label>
+                  </div>
+                </fieldset>
+                <div class="field">
+                  <label class="label" for="bi-aciklama">Sorun Açıklaması <span class="req" aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="bi-aciklama" required name="bi-aciklama" rows="4" maxlength="4000"></textarea>
+                </div>
+                <fieldset class="fieldset field">
+                  <legend class="label">Kişisel Verilerin Korunması <span class="req" aria-hidden="true">*</span></legend>
+                  <label class="choice"><input type="checkbox" id="bi-kvkk" name="bi-kvkk" required> <span>Cihaz bilgilerimin KVKK kapsamında işlenmesini onaylıyorum</span></label>
+                </fieldset>
               </div>
             </div>
-            <fieldset class="fieldset field">
-              <legend class="label">Bağlantı Tipi <span class="req" aria-hidden="true">*</span></legend>
-              <div class="choice-group">
-                <label class="choice"><input type="radio" id="bi-baglanti-1" name="bi-baglanti" value="Kablolu" required> Kablolu</label>
-                <label class="choice"><input type="radio" id="bi-baglanti-2" name="bi-baglanti" value="Kablosuz" required> Kablosuz</label>
-                <label class="choice"><input type="radio" id="bi-baglanti-3" name="bi-baglanti" value="VPN" required> VPN</label>
+          </fieldset>
+          <fieldset class="form-section">
+            <legend>Ek dosya</legend>
+            <p class="section-note">Talebinizi destekleyen bir belge ekleyebilirsiniz.</p>
+            <div class="section-fields">
+              <div data-alanlar="temel">
+                <div class="field">
+                  <label class="label" for="ek-dosya">Ek Dosya <span class="optional">(isteğe bağlı)</span></label>
+                  <div class="upload" data-output="ek-dosya-sonuc">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15V19C21 19.53 20.78 20.03 20.41 20.41C20.03 20.78 19.53 21 19 21H5C4.46 21 3.96 20.78 3.58 20.41C3.21 20.03 3 19.53 3 19V15"/><path d="M7 8L12 3L17 8M12 3V15"/></svg>
+                    <span class="upload-title">Dosyayı sürükleyin veya bilgisayardan seçin</span>
+                    <span class="help" id="ek-dosya-yardim">Tek dosya · en fazla 10 MB (JPG, PNG, PDF, DOC, DOCX, XLS, XLSX)</span>
+                    <input type="file" id="ek-dosya" name="ek-dosya" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" aria-describedby="ek-dosya-yardim">
+                  </div>
+                  <div id="ek-dosya-sonuc" aria-live="polite"></div>
+                </div>
               </div>
-            </fieldset>
-            <div class="field">
-              <label class="label" for="bi-aciklama">Sorun Açıklaması <span class="req" aria-hidden="true">*</span></label>
-              <textarea class="textarea" id="bi-aciklama" required name="bi-aciklama" rows="4" maxlength="4000"></textarea>
-            </div>
-            <div class="field">
-              <label class="label" for="bi-ekran">Ekran Görüntüsü <span class="optional">(isteğe bağlı)</span></label>
-              <div class="upload" data-output="bi-ekran-sonuc">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15V19C21 19.53 20.78 20.03 20.41 20.41C20.03 20.78 19.53 21 19 21H5C4.46 21 3.96 20.78 3.58 20.41C3.21 20.03 3 19.53 3 19V15"/><path d="M7 8L12 3L17 8M12 3V15"/></svg>
-                <span class="upload-title">Dosyayı sürükle veya bilgisayardan seç</span>
-                <span class="help" id="bi-ekran-yardim">Tek dosya · en fazla 10 MB (JPG, PNG, PDF, DOC, DOCX, XLS, XLSX)</span>
-                <input type="file" id="bi-ekran" name="bi-ekran" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" aria-describedby="bi-ekran-yardim">
+              <div data-alanlar="bilgi-islem" hidden>
+                <div class="field">
+                  <label class="label" for="bi-ekran">Ekran Görüntüsü <span class="optional">(isteğe bağlı)</span></label>
+                  <div class="upload" data-output="bi-ekran-sonuc">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15V19C21 19.53 20.78 20.03 20.41 20.41C20.03 20.78 19.53 21 19 21H5C4.46 21 3.96 20.78 3.58 20.41C3.21 20.03 3 19.53 3 19V15"/><path d="M7 8L12 3L17 8M12 3V15"/></svg>
+                    <span class="upload-title">Dosyayı sürükleyin veya bilgisayardan seçin</span>
+                    <span class="help" id="bi-ekran-yardim">Tek dosya · en fazla 10 MB (JPG, PNG, PDF, DOC, DOCX, XLS, XLSX)</span>
+                    <input type="file" id="bi-ekran" name="bi-ekran" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" aria-describedby="bi-ekran-yardim">
+                  </div>
+                  <div id="bi-ekran-sonuc" aria-live="polite"></div>
+                </div>
               </div>
-              <div id="bi-ekran-sonuc" aria-live="polite"></div>
             </div>
-            <fieldset class="fieldset field">
-              <legend class="label">KVKK kapsamında cihaz bilgilerimin işlenmesini onaylıyorum <span class="req" aria-hidden="true">*</span></legend>
-              <label class="choice"><input type="checkbox" id="bi-kvkk" name="bi-kvkk" required> <span>Evet, onaylıyorum</span></label>
-            </fieldset>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2L15 22L11 13L2 9L22 2Z"/><path d="M22 2L11 13"/></svg>Talebi Gönder</button>
-          </div>
-        </form>
+          </fieldset>
+      <div class="form-actions">
+        <button type="submit" class="btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2L15 22L11 13L2 9L22 2Z"/><path d="M22 2L11 13"/></svg>Talebi Gönder</button>
       </div>
-      <aside class="card guest-aside" aria-labelledby="yardim-baslik">
-        <img src="data:image/svg+xml,%3Csvg width='320' height='220' viewBox='0 0 320 220' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M300 0H20C8.9543 0 0 8.9543 0 20V200C0 211.046 8.9543 220 20 220H300C311.046 220 320 211.046 320 200V20C320 8.9543 311.046 0 300 0Z' fill='%23FDF2F2'/%3E%3Cpath d='M120 120C138.778 120 154 104.778 154 86C154 67.2223 138.778 52 120 52C101.222 52 86 67.2223 86 86C86 104.778 101.222 120 120 120Z' fill='%23646B78'/%3E%3Cpath d='M142 128H98C80.3269 128 66 142.327 66 160C66 177.673 80.3269 192 98 192H142C159.673 192 174 177.673 174 160C174 142.327 159.673 128 142 128Z' fill='%23B3262E'/%3E%3Cpath d='M82 86C82 75.9218 86.0036 66.2563 93.1299 59.1299C100.256 52.0036 109.922 48 120 48C130.078 48 139.744 52.0036 146.87 59.1299C153.996 66.2563 158 75.9218 158 86' stroke-width='7' stroke-linecap='round' stroke='%2314171C'/%3E%3Cpath d='M88 86C88 82.6863 85.3137 80 82 80C78.6863 80 76 82.6863 76 86V96C76 99.3137 78.6863 102 82 102C85.3137 102 88 99.3137 88 96V86Z' fill='%2314171C'/%3E%3Cpath d='M164 86C164 82.6863 161.314 80 158 80C154.686 80 152 82.6863 152 86V96C152 99.3137 154.686 102 158 102C161.314 102 164 99.3137 164 96V86Z' fill='%2314171C'/%3E%3Cpath d='M158 100C158 112 150 118.667 134 120' stroke-width='4' stroke-linecap='round' stroke='%2314171C'/%3E%3Cpath d='M132 124C134.209 124 136 122.209 136 120C136 117.791 134.209 116 132 116C129.791 116 128 117.791 128 120C128 122.209 129.791 124 132 124Z' fill='%2314171C'/%3E%3Cpath d='M282 52H198C192.477 52 188 56.4772 188 62V162C188 167.523 192.477 172 198 172H282C287.523 172 292 167.523 292 162V62C292 56.4772 287.523 52 282 52Z' fill='white' stroke-width='2' stroke='%23DEE0E4'/%3E%3Cpath d='M252 44H228C224.686 44 222 46.6863 222 50V54C222 57.3137 224.686 60 228 60H252C255.314 60 258 57.3137 258 54V50C258 46.6863 255.314 44 252 44Z' fill='%23646B78'/%3E%3Cpath d='M248 76H206C203.791 76 202 77.7909 202 80C202 82.2091 203.791 84 206 84H248C250.209 84 252 82.2091 252 80C252 77.7909 250.209 76 248 76Z' fill='%23B3262E'/%3E%3Cpath d='M275 94H205C203.343 94 202 95.3431 202 97C202 98.6569 203.343 100 205 100H275C276.657 100 278 98.6569 278 97C278 95.3431 276.657 94 275 94Z' fill='%23DEE0E4'/%3E%3Cpath d='M263 108H205C203.343 108 202 109.343 202 111C202 112.657 203.343 114 205 114H263C264.657 114 266 112.657 266 111C266 109.343 264.657 108 263 108Z' fill='%23DEE0E4'/%3E%3Cpath d='M275 122H205C203.343 122 202 123.343 202 125C202 126.657 203.343 128 205 128H275C276.657 128 278 126.657 278 125C278 123.343 276.657 122 275 122Z' fill='%23DEE0E4'/%3E%3Cpath d='M212 158C217.523 158 222 153.523 222 148C222 142.477 217.523 138 212 138C206.477 138 202 142.477 202 148C202 153.523 206.477 158 212 158Z' fill='%2315803D'/%3E%3Cpath d='M207 148L211 152L218 144' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' stroke='white'/%3E%3Cpath d='M264 144H232C229.791 144 228 145.791 228 148C228 150.209 229.791 152 232 152H264C266.209 152 268 150.209 268 148C268 145.791 266.209 144 264 144Z' fill='%2314171C'/%3E%3C/svg%3E" width="320" height="220" alt="Kulaklıklı destek personeli ve onaylanmış başvuru formu">
-        <h2 id="yardim-baslik" class="h3">Hangi kategoriyi seçmeliyim?</h2>
-        <p>Tabloda her kategorinin hangi birime gittiği yazar.</p>
-        <button type="button" class="btn btn-secondary" data-dialog-open="kategori-tablosu">Kategori Tablosunu Aç</button>
-        <p>Sorularının yanıtı <a href="login.html#sss-baslik">Giriş ve Yardım</a> sayfasında.</p>
-      </aside>
-    </div>
-    <section class="page-section" aria-labelledby="taleplerim-baslik">
-      <h2 id="taleplerim-baslik" tabindex="-1">Taleplerim</h2>
-      <p class="text-secondary" data-taleplerim-aciklama></p>
+    </form>
+    <section class="card table-card" aria-labelledby="taleplerim-baslik">
+      <div class="card-head">
+        <h2 id="taleplerim-baslik" tabindex="-1">Taleplerim</h2>
+        <p class="help" data-taleplerim-aciklama></p>
+      </div>
       <div class="table-wrap" role="region" aria-labelledby="taleplerim-tablosu" tabindex="0">
         <table class="table request-table">
           <caption class="sr-only" id="taleplerim-tablosu">Gönderdiğim talepler, en yeni önce</caption>
@@ -215,42 +244,57 @@
       </div>
     </section>
     <section class="page-section" aria-labelledby="adimlar-baslik">
-      <h2 id="adimlar-baslik">Nasıl çalışır?</h2>
+      <h2 id="adimlar-baslik">Talep süreci</h2>
       <ol class="step-grid">
         <li class="step-card">
           <img src="data:image/svg+xml,%3Csvg width='240' height='160' viewBox='0 0 240 160' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M224 0H16C7.16344 0 0 7.16344 0 16V144C0 152.837 7.16344 160 16 160H224C232.837 160 240 152.837 240 144V16C240 7.16344 232.837 0 224 0Z' fill='%23FDF2F2'/%3E%3Cpath d='M160 22H80C75.5817 22 72 25.5817 72 30V134C72 138.418 75.5817 142 80 142H160C164.418 142 168 138.418 168 134V30C168 25.5817 164.418 22 160 22Z' fill='white' stroke-width='2' stroke='%23DEE0E4'/%3E%3Cpath d='M126 38H90C87.7909 38 86 39.7909 86 42C86 44.2091 87.7909 46 90 46H126C128.209 46 130 44.2091 130 42C130 39.7909 128.209 38 126 38Z' fill='%23B3262E'/%3E%3Cpath d='M151 56H89C87.3431 56 86 57.3431 86 59V63C86 64.6569 87.3431 66 89 66H151C152.657 66 154 64.6569 154 63V59C154 57.3431 152.657 56 151 56Z' fill='%23EEEFF1' stroke-width='1.5' stroke='%23646B78'/%3E%3Cpath d='M151 76H89C87.3431 76 86 77.3431 86 79V83C86 84.6569 87.3431 86 89 86H151C152.657 86 154 84.6569 154 83V79C154 77.3431 152.657 76 151 76Z' fill='%23EEEFF1' stroke-width='1.5' stroke='%23646B78'/%3E%3Cpath d='M151 96H89C87.3431 96 86 97.3431 86 99V115C86 116.657 87.3431 118 89 118H151C152.657 118 154 116.657 154 115V99C154 97.3431 152.657 96 151 96Z' fill='%23EEEFF1' stroke-width='1.5' stroke='%23646B78'/%3E%3Cpath d='M117 124H91C88.2386 124 86 126.239 86 129C86 131.761 88.2386 134 91 134H117C119.761 134 122 131.761 122 129C122 126.239 119.761 124 117 124Z' fill='%23B3262E'/%3E%3Cpath d='M159.011 76.3093L152.457 71.7207C151.1 70.7704 149.23 71.1002 148.279 72.4575L116.159 118.33C115.209 119.687 115.539 121.558 116.896 122.508L123.449 127.097C124.806 128.047 126.677 127.717 127.627 126.36L159.747 80.4875C160.698 79.1303 160.368 77.2597 159.011 76.3093Z' fill='%23B45309'/%3E%3Cpath d='M114.438 120.787L112.142 136.27L125.906 128.817L114.438 120.787Z' fill='%2314171C'/%3E%3Cpath d='M159.011 76.3093L152.457 71.7207C151.1 70.7704 149.23 71.1002 148.279 72.4575L145.985 75.7341C145.035 77.0913 145.364 78.9619 146.722 79.9122L153.275 84.5009C154.632 85.4512 156.503 85.1214 157.453 83.7641L159.747 80.4875C160.698 79.1303 160.368 77.2597 159.011 76.3093Z' fill='%23931E25'/%3E%3C/svg%3E" width="240" height="160" alt="Form dolduran kalem">
-          <h3>1. Talebini oluştur</h3>
-          <p>Kategoriyi seç, formu doldur ve istersen bir dosya ekle.</p>
+          <div>
+            <h3>1. Talep oluşturma</h3>
+            <p>Kategoriyi seçin, formu doldurun ve gerekiyorsa dosya ekleyin.</p>
+          </div>
         </li>
         <li class="step-card">
           <img src="data:image/svg+xml,%3Csvg width='240' height='160' viewBox='0 0 240 160' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M224 0H16C7.16344 0 0 7.16344 0 16V144C0 152.837 7.16344 160 16 160H224C232.837 160 240 152.837 240 144V16C240 7.16344 232.837 0 224 0Z' fill='%23EFF6FF'/%3E%3Cpath d='M120 34H52C47.5817 34 44 37.5817 44 42V122C44 126.418 47.5817 130 52 130H120C124.418 130 128 126.418 128 122V42C128 37.5817 124.418 34 120 34Z' fill='white' stroke-width='2' stroke='%23DEE0E4'/%3E%3Cpath d='M92 48H60C57.7909 48 56 49.7909 56 52C56 54.2091 57.7909 56 60 56H92C94.2091 56 96 54.2091 96 52C96 49.7909 94.2091 48 92 48Z' fill='%231D4ED8'/%3E%3Cpath d='M111 64H59C57.3431 64 56 65.3431 56 67C56 68.6569 57.3431 70 59 70H111C112.657 70 114 68.6569 114 67C114 65.3431 112.657 64 111 64Z' fill='%23DEE0E4'/%3E%3Cpath d='M103 76H59C57.3431 76 56 77.3431 56 79C56 80.6569 57.3431 82 59 82H103C104.657 82 106 80.6569 106 79C106 77.3431 104.657 76 103 76Z' fill='%23DEE0E4'/%3E%3Cpath d='M111 88H59C57.3431 88 56 89.3431 56 91C56 92.6569 57.3431 94 59 94H111C112.657 94 114 92.6569 114 91C114 89.3431 112.657 88 111 88Z' fill='%23DEE0E4'/%3E%3Cpath d='M87 100H59C57.3431 100 56 101.343 56 103C56 104.657 57.3431 106 59 106H87C88.6569 106 90 104.657 90 103C90 101.343 88.6569 100 87 100Z' fill='%23DEE0E4'/%3E%3Cpath d='M140 114C156.569 114 170 100.569 170 84C170 67.4315 156.569 54 140 54C123.431 54 110 67.4315 110 84C110 100.569 123.431 114 140 114Z' fill='white' fill-opacity='0.85' stroke-width='8' stroke='%2314171C'/%3E%3Cpath d='M162.757 109.858C160.024 107.124 155.592 107.124 152.858 109.858C150.124 112.592 150.124 117.024 152.858 119.757L171.243 138.142C173.976 140.876 178.409 140.876 181.142 138.142C183.876 135.408 183.876 130.976 181.142 128.243L162.757 109.858Z' fill='%2314171C'/%3E%3Cpath d='M128 84L136 92L152 74' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' stroke='%2315803D'/%3E%3C/svg%3E" width="240" height="160" alt="Belgeyi inceleyen büyüteç ve onay işareti">
-          <h3>2. Birim inceler</h3>
-          <p>Talebin sorumlu birime iletilir; gerekirse başka bir birime yönlendirilir.</p>
+          <div>
+            <h3>2. Birim incelemesi</h3>
+            <p>Talebiniz sorumlu birimce incelenir, gerekirse başka bir birime yönlendirilir.</p>
+          </div>
         </li>
         <li class="step-card">
           <img src="data:image/svg+xml,%3Csvg width='240' height='160' viewBox='0 0 240 160' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M224 0H16C7.16344 0 0 7.16344 0 16V144C0 152.837 7.16344 160 16 160H224C232.837 160 240 152.837 240 144V16C240 7.16344 232.837 0 224 0Z' fill='%23ECFDF3'/%3E%3Cpath d='M144 16H96C89.3726 16 84 21.3726 84 28V132C84 138.627 89.3726 144 96 144H144C150.627 144 156 138.627 156 132V28C156 21.3726 150.627 16 144 16Z' fill='%2314171C'/%3E%3Cpath d='M146 28H94C91.7909 28 90 29.7909 90 32V128C90 130.209 91.7909 132 94 132H146C148.209 132 150 130.209 150 128V32C150 29.7909 148.209 28 146 28Z' fill='white'/%3E%3Cpath d='M102 52C105.314 52 108 49.3137 108 46C108 42.6863 105.314 40 102 40C98.6863 40 96 42.6863 96 46C96 49.3137 98.6863 52 102 52Z' fill='%23B45309'/%3E%3Cpath d='M139 43H115C113.343 43 112 44.3431 112 46C112 47.6569 113.343 49 115 49H139C140.657 49 142 47.6569 142 46C142 44.3431 140.657 43 139 43Z' fill='%23DEE0E4'/%3E%3Cpath d='M102 76C105.314 76 108 73.3137 108 70C108 66.6863 105.314 64 102 64C98.6863 64 96 66.6863 96 70C96 73.3137 98.6863 76 102 76Z' fill='%231D4ED8'/%3E%3Cpath d='M139 67H115C113.343 67 112 68.3431 112 70C112 71.6569 113.343 73 115 73H139C140.657 73 142 71.6569 142 70C142 68.3431 140.657 67 139 67Z' fill='%23DEE0E4'/%3E%3Cpath d='M102 100C105.314 100 108 97.3137 108 94C108 90.6863 105.314 88 102 88C98.6863 88 96 90.6863 96 94C96 97.3137 98.6863 100 102 100Z' fill='%2315803D'/%3E%3Cpath d='M139 91H115C113.343 91 112 92.3431 112 94C112 95.6569 113.343 97 115 97H139C140.657 97 142 95.6569 142 94C142 92.3431 140.657 91 139 91Z' fill='%23DEE0E4'/%3E%3Cpath d='M103 52H101V64H103V52Z' fill='%23DEE0E4'/%3E%3Cpath d='M103 76H101V88H103V76Z' fill='%23DEE0E4'/%3E%3Cpath d='M178 36C168 36 166 46 166 54L162 62H194L190 54C190 46 188 36 178 36Z' fill='%23B3262E'/%3E%3Cpath d='M178 70C180.209 70 182 68.2091 182 66C182 63.7909 180.209 62 178 62C175.791 62 174 63.7909 174 66C174 68.2091 175.791 70 178 70Z' fill='%23B3262E'/%3E%3Cpath d='M191 42C194.314 42 197 39.3137 197 36C197 32.6863 194.314 30 191 30C187.686 30 185 32.6863 185 36C185 39.3137 187.686 42 191 42Z' fill='%23B45309'/%3E%3C/svg%3E" width="240" height="160" alt="Durum adımlarını ve bildirimi gösteren telefon">
-          <h3>3. Sonucu takip et</h3>
-          <p>Durum değişince yeni hâlini “Taleplerim” listesinde görürsün.</p>
+          <div>
+            <h3>3. Sonuç</h3>
+            <p>Talebinizin güncel durumunu “Taleplerim” listesinden takip edersiniz.</p>
+          </div>
         </li>
       </ol>
+    </section>
+    <section class="card help-band" aria-labelledby="yardim-baslik">
+      <img src="data:image/svg+xml,%3Csvg width='320' height='220' viewBox='0 0 320 220' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M300 0H20C8.9543 0 0 8.9543 0 20V200C0 211.046 8.9543 220 20 220H300C311.046 220 320 211.046 320 200V20C320 8.9543 311.046 0 300 0Z' fill='%23FDF2F2'/%3E%3Cpath d='M120 120C138.778 120 154 104.778 154 86C154 67.2223 138.778 52 120 52C101.222 52 86 67.2223 86 86C86 104.778 101.222 120 120 120Z' fill='%23646B78'/%3E%3Cpath d='M142 128H98C80.3269 128 66 142.327 66 160C66 177.673 80.3269 192 98 192H142C159.673 192 174 177.673 174 160C174 142.327 159.673 128 142 128Z' fill='%23B3262E'/%3E%3Cpath d='M82 86C82 75.9218 86.0036 66.2563 93.1299 59.1299C100.256 52.0036 109.922 48 120 48C130.078 48 139.744 52.0036 146.87 59.1299C153.996 66.2563 158 75.9218 158 86' stroke-width='7' stroke-linecap='round' stroke='%2314171C'/%3E%3Cpath d='M88 86C88 82.6863 85.3137 80 82 80C78.6863 80 76 82.6863 76 86V96C76 99.3137 78.6863 102 82 102C85.3137 102 88 99.3137 88 96V86Z' fill='%2314171C'/%3E%3Cpath d='M164 86C164 82.6863 161.314 80 158 80C154.686 80 152 82.6863 152 86V96C152 99.3137 154.686 102 158 102C161.314 102 164 99.3137 164 96V86Z' fill='%2314171C'/%3E%3Cpath d='M158 100C158 112 150 118.667 134 120' stroke-width='4' stroke-linecap='round' stroke='%2314171C'/%3E%3Cpath d='M132 124C134.209 124 136 122.209 136 120C136 117.791 134.209 116 132 116C129.791 116 128 117.791 128 120C128 122.209 129.791 124 132 124Z' fill='%2314171C'/%3E%3Cpath d='M282 52H198C192.477 52 188 56.4772 188 62V162C188 167.523 192.477 172 198 172H282C287.523 172 292 167.523 292 162V62C292 56.4772 287.523 52 282 52Z' fill='white' stroke-width='2' stroke='%23DEE0E4'/%3E%3Cpath d='M252 44H228C224.686 44 222 46.6863 222 50V54C222 57.3137 224.686 60 228 60H252C255.314 60 258 57.3137 258 54V50C258 46.6863 255.314 44 252 44Z' fill='%23646B78'/%3E%3Cpath d='M248 76H206C203.791 76 202 77.7909 202 80C202 82.2091 203.791 84 206 84H248C250.209 84 252 82.2091 252 80C252 77.7909 250.209 76 248 76Z' fill='%23B3262E'/%3E%3Cpath d='M275 94H205C203.343 94 202 95.3431 202 97C202 98.6569 203.343 100 205 100H275C276.657 100 278 98.6569 278 97C278 95.3431 276.657 94 275 94Z' fill='%23DEE0E4'/%3E%3Cpath d='M263 108H205C203.343 108 202 109.343 202 111C202 112.657 203.343 114 205 114H263C264.657 114 266 112.657 266 111C266 109.343 264.657 108 263 108Z' fill='%23DEE0E4'/%3E%3Cpath d='M275 122H205C203.343 122 202 123.343 202 125C202 126.657 203.343 128 205 128H275C276.657 128 278 126.657 278 125C278 123.343 276.657 122 275 122Z' fill='%23DEE0E4'/%3E%3Cpath d='M212 158C217.523 158 222 153.523 222 148C222 142.477 217.523 138 212 138C206.477 138 202 142.477 202 148C202 153.523 206.477 158 212 158Z' fill='%2315803D'/%3E%3Cpath d='M207 148L211 152L218 144' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' stroke='white'/%3E%3Cpath d='M264 144H232C229.791 144 228 145.791 228 148C228 150.209 229.791 152 232 152H264C266.209 152 268 150.209 268 148C268 145.791 266.209 144 264 144Z' fill='%2314171C'/%3E%3C/svg%3E" width="320" height="220" alt="Kulaklıklı destek personeli ve onaylanmış başvuru formu">
+      <div>
+        <h2 id="yardim-baslik" class="h3">Yardıma mı ihtiyacınız var?</h2>
+        <p>Sık sorulan soruların yanıtları <a href="login.html#sss-baslik">Giriş ve Yardım</a> sayfasındadır.</p>
+      </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <nav aria-label="Alt bilgi">
-        <ul>
-          <li><a href="index.html">Talep Oluştur</a></li>
-          <li><a href="admin.html">Talep Yönetimi</a></li>
-          <li><a href="login.html">Giriş</a></li>
-        </ul>
-      </nav>
-      <p>İletişim: <a href="mailto:talep.destek@kampus.edu.tr">talep.destek@kampus.edu.tr</a></p>
-      <p class="footer-note">Bu site bir öğrenci projesidir; gerçek bir kuruma ait değildir.</p>
-      <p class="footer-copy">© 2026 Kampüs Talep Merkezi · Web Erişebilirliği (OYG207) dönem projesi</p>
+      <div>
+        <p class="footer-note">Bu site bir öğrenci projesidir; gerçek bir kuruma ait değildir.</p>
+        <p class="footer-copy">© 2026 Kampüs Talep Merkezi · Web Erişebilirliği (OYG207) dönem projesi</p>
+      </div>
+      <div>
+        <nav aria-label="Alt bilgi">
+          <ul>
+            <li><a href="index.html">Talep Oluştur</a></li>
+            <li><a href="admin.html">Talep Yönetimi</a></li>
+            <li><a href="login.html">Giriş ve Yardım</a></li>
+          </ul>
+        </nav>
+        <p>İletişim: <a href="mailto:talep.destek@kampus.edu.tr">talep.destek@kampus.edu.tr</a></p>
+      </div>
     </div>
   </footer>
-
-
   <dialog class="dialog dialog-wide" id="kategori-tablosu" aria-labelledby="kategori-tablosu-baslik">
     <div class="dialog-inner">
       <div class="dialog-head">
