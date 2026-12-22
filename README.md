@@ -1,6 +1,9 @@
-# SAMÜ Talep Yönetim Sistemi · Ön Yüz
+# Kampüs Talep Merkezi · Ön Yüz
 
-Samsun Üniversitesi için rol tabanlı talep yönetim sisteminin **ön yüz (front-end)** çalışması.
+Kurgusal "Karadeniz Kampüsü" için rol tabanlı talep yönetim sisteminin **ön yüz (front-end)** çalışması.
+
+> Bu site bir öğrenci projesidir; gerçek bir kuruma ait değildir. Kurum adı, amblem ve tüm kişiler kurgusaldır.
+
 Web Erişilebilirliği dersi projesidir.
 
 - Yalnızca **HTML5, CSS3 ve sade JavaScript** kullanılır. Çerçeve, derleme aracı, API veya veritabanı yoktur.
@@ -26,13 +29,13 @@ ardından `http://localhost:8000` adresine gidin (VS Code “Live Server” de o
 
 ### Örnek hesaplar
 
-Giriş formu gerçek doğrulama yapmaz. Biçimi doğru her `@samsun.edu.tr` veya `@ogr.samsun.edu.tr` adresi ve en az 6 karakterli
+Giriş formu gerçek doğrulama yapmaz. Biçimi doğru her `@kampus.edu.tr` veya `@ogr.kampus.edu.tr` adresi ve en az 6 karakterli
 bir şifre kabul edilir.
 
 | E-posta | Açılan ekran |
 |---|---|
-| `selin.arslan@samsun.edu.tr` veya `yonetici@samsun.edu.tr` | Yönetici Paneli (`yonetim/panel.html`) |
-| `elif.kaya@samsun.edu.tr` veya başka bir adres | Başvuran · Genel Bakış (`panel/genel-bakis.html`) |
+| `selin.arslan@kampus.edu.tr` veya `yonetici@kampus.edu.tr` | Yönetici Paneli (`yonetim/panel.html`) |
+| `elif.kaya@kampus.edu.tr` veya başka bir adres | Başvuran · Genel Bakış (`panel/genel-bakis.html`) |
 
 Hesap gerektirmeyen yol: **Misafir olarak talep oluştur** (`misafir-talep.html`).
 
@@ -56,7 +59,7 @@ devre dışı bırakma) · Bildirimler · Profil
 
 ## Açılış ekranı (preloader)
 
-Oturumun ilk sayfasında 2,7 saniyelik kurumsal açılış ekranı gösterilir: logo çevresinde dolan halka, kurum adı ve
+Oturumun ilk sayfasında 2,7 saniyelik kurumsal açılış ekranı gösterilir: amblem çevresinde dolan halka, kurum adı ve
 “Sistem hazırlanıyor” göstergesi (2,4 sn görünür + 0,3 sn solma). Aynı oturumda tekrar gösterilmez
 (`sessionStorage`). Herhangi bir tuş veya tıklama ekranı hemen kapatır; “Hareketi azalt” tercihinde ve JavaScript
 kapalıyken hiç gösterilmez. Ekran yalnızca görseldir (`aria-hidden`), klavye odağını engellemez.
@@ -84,5 +87,5 @@ panel/                Başvuran (öğrenci, akademik ve idari personel) sayfalar
 yonetim/              Yönetici sayfaları
 css/                  tokens · base · layout · components · pages
 js/                   prefs.js (tercihleri ilk boyamadan önce uygular) · main.js (arayüz davranışları)
-assets/               logo, ikon sprite'ı, Inter yazı tipi (OFL)
+assets/               kurgusal amblem (SVG), ikon sprite'ı, Inter yazı tipi (OFL)
 ```

@@ -615,7 +615,7 @@ main[tabindex="-1"]:focus {
   }
 
   .content::before {
-    content: "Samsun Üniversitesi · Talep Yönetim Sistemi";
+    content: "Karadeniz Kampüsü · Kampüs Talep Merkezi (öğrenci projesi)";
     display: block;
     margin-bottom: 12pt;
     padding-bottom: 6pt;

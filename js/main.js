@@ -384,9 +384,9 @@
     } else if (input.required && !v) {
       msg = input.getAttribute("data-msg-required") || "Bu alan zorunludur.";
     } else if (v && input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
-      msg = "Geçerli bir e-posta adresi girin (ör. ad.soyad@samsun.edu.tr).";
-    } else if (v && input.hasAttribute("data-uni-email") && !/@(ogr\.)?samsun\.edu\.tr$/i.test(v)) {
-      msg = "Üniversite e-posta adresinizi girin (@samsun.edu.tr).";
+      msg = "Geçerli bir e-posta adresi girin (ör. ad.soyad@kampus.edu.tr).";
+    } else if (v && input.hasAttribute("data-uni-email") && !/@(ogr\.)?kampus\.edu\.tr$/i.test(v)) {
+      msg = "Üniversite e-posta adresinizi girin (@kampus.edu.tr).";
     } else if (v && input.type === "tel" && !/^\+?[0-9\s()-]{10,}$/.test(v)) {
       msg = input.getAttribute("data-msg-pattern") || "Geçersiz veya eksik numara formatı";
     } else if (v && input.minLength > 0 && v.length < input.minLength) {
