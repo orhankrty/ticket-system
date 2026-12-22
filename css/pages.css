@@ -712,6 +712,76 @@ main[tabindex="-1"]:focus {
   }
 }
 
+/* ---------- Talep Kategorileri: tablo ve SSS ---------- */
+.public-main.categories {
+  gap: var(--space-10);
+}
+
+.page-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.category-table {
+  min-width: 40rem;
+}
+
+.category-table caption {
+  padding: var(--space-4) var(--space-5);
+}
+
+.category-table th,
+.category-table td {
+  padding: var(--space-3) var(--space-5);
+  vertical-align: top;
+}
+
+.category-table tbody th {
+  min-width: 14rem;
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.category-table td {
+  color: var(--color-text-secondary);
+}
+
+.category-table td:nth-child(2) {
+  min-width: 12rem;
+}
+
+.category-table td:nth-child(3) {
+  min-width: 18rem;
+}
+
+.table-hint {
+  display: none;
+  margin-bottom: calc(var(--space-8) * -1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 767px) {
+  .table-hint {
+    display: block;
+  }
+}
+
+.category-table tbody tr:nth-child(even) {
+  background: var(--color-bg-canvas);
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.next-step {
+  color: var(--color-text-secondary);
+}
+
 @media print {
   @page {
     margin: 16mm;
