@@ -407,6 +407,10 @@ p a[href]:not(.btn),
   font-weight: var(--weight-semibold);
 }
 
+p a[href]:not(.btn, [href^="mailto:"]) {
+  white-space: nowrap; /* ok, sözcükten ayrılıp alt satıra düşmez */
+}
+
 p a[href]:not(.btn, [href^="mailto:"])::after,
 .form-summary a::after {
   content: "";
