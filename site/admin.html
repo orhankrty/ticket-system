@@ -18,22 +18,22 @@
         <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' width='96' height='96'%3E%3Ccircle cx='48' cy='48' r='48' fill='%23fff'/%3E%3Ccircle cx='48' cy='48' r='44' fill='%23b3262e'/%3E%3Ccircle cx='48' cy='48' r='38' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M48 22 L70 33 L48 44 L26 33 Z' fill='%23fff'/%3E%3Cpath d='M34 38 V50 C34 56 62 56 62 50 V38 L48 45 Z' fill='%23fff'/%3E%3Crect x='68' y='33' width='2.5' height='14' rx='1' fill='%23fff'/%3E%3Cpath d='M26 64 C32 60 37 68 43 64 S54 60 60 64 S66 68 70 64' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M30 71 C35 67 40 75 45 71 S55 67 60 71 S64 74 66 71' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" alt="" width="40" height="40">
         <span><span class="brand-name">Karadeniz Kampüsü</span><span class="brand-sub">Talep Yönetim Sistemi</span></span>
       </a>
-      <div class="menu-box">
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" data-nav-toggle><svg class="icon nav-icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6H20M4 12H20M4 18H20"/></svg><svg class="icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg><span data-nav-toggle-label>Menü</span></button>
-        <nav class="site-nav" id="site-menu" aria-label="Ana menü">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" data-nav-toggle><svg class="icon nav-icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6H20M4 12H20M4 18H20"/></svg><svg class="icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6L6 18M6 6L18 18"/></svg><span data-nav-toggle-label>Menü</span></button>
+      <div class="menu-panel" id="site-menu">
+        <nav class="site-nav" aria-label="Ana menü">
           <ul>
-            <li><a href="index.html">Talep Oluştur</a></li>
-            <li><a href="admin.html" aria-current="page">Talep Yönetimi</a></li>
-            <li><a href="login.html">Giriş ve Yardım</a></li>
+            <li><a href="login.html">Giriş</a></li>
+            <li><a href="index.html">Talep</a></li>
+            <li><a href="admin.html" aria-current="page">Yönetim</a></li>
           </ul>
         </nav>
-      </div>
-      <div class="site-tools">
-        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Koyu tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 3V21C14.38 21 16.67 20.05 18.36 18.36C20.05 16.67 21 14.38 21 12C21 9.61 20.05 7.32 18.36 5.63C16.67 3.94 14.38 3 12 3Z" fill="currentColor"/></svg></button>
-        <button type="button" class="icon-btn" data-dialog-open="erisilebilirlik-ayarlari" aria-label="Erişilebilirlik ayarları"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg></button>
-        <div class="user-box" data-kullanici-kutusu hidden>
-          <p class="user-name"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><span class="sr-only">Oturum: </span><span data-kullanici></span></p>
-          <button type="button" class="btn btn-neutral btn-sm" data-cikis>Çıkış Yap</button>
+        <div class="site-tools">
+          <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Koyu tema"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12C21 16.97 16.97 21 12 21C7.02 21 3 16.97 3 12C3 7.02 7.02 3 12 3C16.97 3 21 7.02 21 12Z"/><path d="M12 3V21C14.38 21 16.67 20.05 18.36 18.36C20.05 16.67 21 14.38 21 12C21 9.61 20.05 7.32 18.36 5.63C16.67 3.94 14.38 3 12 3Z" fill="currentColor"/></svg></button>
+          <button type="button" class="icon-btn" data-dialog-open="erisilebilirlik-ayarlari" aria-label="Erişilebilirlik ayarları"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4C14 5.10 13.10 6 12 6C10.89 6 10 5.10 10 4C10 2.89 10.89 2 12 2C13.10 2 14 2.89 14 4Z"/><path d="M4 8L12 10M12 10L20 8M12 10V15M12 15L9 22M12 15L15 22"/></svg></button>
+          <div class="user-box" data-kullanici-kutusu hidden>
+            <p class="user-name"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg><span class="sr-only">Oturum: </span><span data-kullanici></span></p>
+            <button type="button" class="btn btn-neutral btn-sm" data-cikis>Çıkış Yap</button>
+          </div>
         </div>
       </div>
     </div>
@@ -49,13 +49,13 @@
       <a class="btn btn-secondary" href="index.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5V19M5 12H19"/></svg>Yeni Talep Oluştur</a>
     </header>
     <section aria-labelledby="ozet-baslik">
-      <h2 id="ozet-baslik" class="sr-only">Özet</h2>
-      <dl class="stat-grid">
-        <div class="card stat stat-pending"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path d="M12 7v5l3 2"/></svg>Bekleyen</dt><dd data-sayi="bekleyen">0</dd></div>
-        <div class="card stat stat-progress"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11C18 14.86 14.86 18 11 18C7.13 18 4 14.86 4 11C4 7.13 7.13 4 11 4C14.86 4 18 7.13 18 11Z"/><path d="M21 21L16.7 16.7"/></svg>İşlemde</dt><dd data-sayi="islemde">0</dd></div>
-        <div class="card stat stat-success"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path d="M8 12l3 3 5-6"/></svg>Onaylanan</dt><dd data-sayi="biten">0</dd></div>
-        <div class="card stat stat-danger"><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path d="M15 9l-6 6M9 9l6 6"/></svg>Ret ve iptal</dt><dd data-sayi="olumsuz">0</dd></div>
-      </dl>
+      <h2 id="ozet-baslik" class="sr-only">Özet: bir sayaca basınca liste o duruma göre süzülür</h2>
+      <ul class="stat-grid">
+        <li><button type="button" class="card stat stat-pending" aria-pressed="false" data-sayac-grubu="bekleyen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path d="M12 7v5l3 2"/></svg><span class="stat-name">Bekleyen</span><span class="stat-value" data-sayi="bekleyen">0</span></button></li>
+        <li><button type="button" class="card stat stat-progress" aria-pressed="false" data-sayac-grubu="islemde"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11C18 14.86 14.86 18 11 18C7.13 18 4 14.86 4 11C4 7.13 7.13 4 11 4C14.86 4 18 7.13 18 11Z"/><path d="M21 21L16.7 16.7"/></svg><span class="stat-name">İşlemde</span><span class="stat-value" data-sayi="islemde">0</span></button></li>
+        <li><button type="button" class="card stat stat-success" aria-pressed="false" data-sayac-grubu="biten"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path d="M8 12l3 3 5-6"/></svg><span class="stat-name">Onaylanan</span><span class="stat-value" data-sayi="biten">0</span></button></li>
+        <li><button type="button" class="card stat stat-danger" aria-pressed="false" data-sayac-grubu="olumsuz"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/><path d="M15 9l-6 6M9 9l6 6"/></svg><span class="stat-name">Ret ve iptal</span><span class="stat-value" data-sayi="olumsuz">0</span></button></li>
+      </ul>
     </section>
     <section class="card table-card" aria-labelledby="gelen-baslik">
       <div class="card-head">
@@ -78,6 +78,10 @@
           <label class="label" for="filtre-basvuran">Başvuran</label>
           <select class="select" id="filtre-basvuran" name="basvuran"><option value="">Tümü</option><option value="uye">Kayıtlı kullanıcılar</option><option value="misafir">Misafirler</option></select>
         </div>
+        <div class="field">
+          <label class="label" for="filtre-sira">Sıralama</label>
+          <select class="select" id="filtre-sira" name="sira"><option value="yeni">En yeni önce</option><option value="eski">En eski önce</option><option value="acil">Acil olanlar önce</option></select>
+        </div>
         <div class="filter-actions">
           <button type="submit" class="btn">Filtrele</button>
           <button type="reset" class="btn btn-neutral">Temizle</button>
@@ -85,7 +89,7 @@
       </form>
       <div class="table-wrap" role="region" aria-labelledby="gelen-tablosu" tabindex="0">
         <table class="table request-table">
-          <caption class="sr-only" id="gelen-tablosu">Gelen talepler, en yeni önce</caption>
+          <caption class="sr-only" id="gelen-tablosu">Gelen talepler tablosu</caption>
           <thead>
             <tr>
               <th scope="col">Başvuran</th>
@@ -110,9 +114,9 @@
       <div>
         <nav aria-label="Alt bilgi">
           <ul>
-            <li><a href="index.html">Talep Oluştur</a></li>
-            <li><a href="admin.html">Talep Yönetimi</a></li>
-            <li><a href="login.html">Giriş ve Yardım</a></li>
+            <li><a href="login.html">Giriş</a></li>
+            <li><a href="index.html">Talep</a></li>
+            <li><a href="admin.html">Yönetim</a></li>
           </ul>
         </nav>
         <p>İletişim: <a href="mailto:talep.destek@kampus.edu.tr">talep.destek@kampus.edu.tr</a></p>
