@@ -313,9 +313,14 @@ a {
 
 a[href]:hover { color: var(--color-bg-brand-hover); }
 
-/* Metin içindeki bağlantı yalnız renkle ayrılmaz: kalın yazılır, yanında ok bulunur (WCAG 1.4.1) */
+/* Metin içindeki bağlantı yalnız renkle ayrılmaz: altı ince çizgili ve kalındır, yanında ok bulunur (WCAG 1.4.1) */
 p a[href]:not(.btn),
-.form-summary a { font-weight: var(--weight-semibold); }
+.form-summary a,
+.link-btn {
+  font-weight: var(--weight-semibold);
+  text-decoration: underline 1px;
+  text-underline-offset: 3px;
+}
 
 p a[href]:not(.btn, [href^="mailto:"]) {
   white-space: nowrap; /* ok, sözcükten ayrılıp alt satıra düşmez */
