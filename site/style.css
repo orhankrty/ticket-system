@@ -1023,7 +1023,7 @@ main,
 
 /* Yan yana duran metin alanıyla aynı yükseklik */
 .form-row .choice-group { min-height: var(--control-height); }
-.choice-group.vertical { flex-direction: column; }
+.choice-group.vertical { flex-direction: column; align-items: flex-start; }
 
 .choice {
   display: inline-flex;
@@ -1981,6 +1981,14 @@ main,
 
 /* Windows Yüksek Karşıtlık modu: kenarlık ve seçim işaretleri kaybolmaz */
 @media (forced-colors: active) {
+  /* Etkin sayfa ve seçili sayaç kalın çerçeveyle ayrılır */
+  .site-nav a[aria-current="page"],
+  .stat[aria-pressed="true"] { border: 3px solid Highlight; }
+
+  /* Bağlantı oku görünür kalır; bağlantı yalnız renge dayanmaz (WCAG 1.4.1) */
+  p a[href]:not(.btn, [href^="mailto:"])::after,
+  .form-summary a::after { forced-color-adjust: none; background: LinkText; }
+
   .btn { border: 1px solid CanvasText; }
   .choice input { appearance: auto; }
   .choice input::before { display: none; }
